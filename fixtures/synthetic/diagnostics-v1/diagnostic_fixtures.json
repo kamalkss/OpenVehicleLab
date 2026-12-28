@@ -1,0 +1,381 @@
+{
+  "schema_version": "1.0",
+  "fixture_id": "ovl.synthetic.diagnostics.v1",
+  "description": "Independently specified offline SAE J1979/J2012 diagnostic responses and synthetic anomaly test cases.",
+  "cases": [
+    {
+      "id": "known_standard_dtc",
+      "description": "Known standardized powertrain DTC P0118 paired with -40 degC ECT and freeze-frame RPM.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 3, "raw_hex": "43 01 01 18", "note": "Service 03 stored P0118" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 05 00", "note": "Service 01 PID 05 ECT = -40 degC" },
+        { "source_ecu": "7E8", "service_id": 2, "raw_hex": "42 0C 00 0C 80", "note": "Service 02 frame 00 PID 0C RPM = 800.00" }
+      ],
+      "expected": {
+        "dtcs": [
+          { "code": "P0118", "namespace": "SaeJ2012Standard", "status": "Stored", "ecu": "7E8", "raw_hex": "0118" }
+        ],
+        "knowledge_codes": ["P0118"],
+        "measurements": [
+          { "signal_id": "obd.coolant_temp", "availability": "Supported", "validity": "Valid", "mantissa": -40, "scale_exponent": 0, "unit": "degC", "frame": null },
+          { "signal_id": "obd.engine_speed", "availability": "Supported", "validity": "Valid", "mantissa": 80000, "scale_exponent": -2, "unit": "rpm", "frame": 0 }
+        ],
+        "malformed_count": 0,
+        "finding_rule_ids": ["ovl.rule.demo.ect_out_of_range"]
+      }
+    },
+    {
+      "id": "unknown_standard_dtc",
+      "description": "Syntactically valid SAE J2012 standard code without an entry in the local generic knowledge table.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 3, "raw_hex": "43 01 09 99", "note": "Service 03 stored P0999" }
+      ],
+      "expected": {
+        "dtcs": [
+          { "code": "P0999", "namespace": "SaeJ2012Standard", "status": "Stored", "ecu": "7E8", "raw_hex": "0999" }
+        ],
+        "knowledge_codes": [],
+        "measurements": [],
+        "malformed_count": 0,
+        "finding_rule_ids": []
+      }
+    },
+    {
+      "id": "manufacturer_specific_dtc",
+      "description": "Manufacturer-specific P1xxx code without a verified OEM definition remains unmapped.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 3, "raw_hex": "43 01 14 00", "note": "Service 03 stored P1400" }
+      ],
+      "expected": {
+        "dtcs": [
+          { "code": "P1400", "namespace": "ManufacturerSpecific", "status": "Stored", "ecu": "7E8", "raw_hex": "1400" }
+        ],
+        "knowledge_codes": [],
+        "measurements": [],
+        "malformed_count": 0,
+        "finding_rule_ids": []
+      }
+    },
+    {
+      "id": "multi_ecu_dtcs",
+      "description": "Multiple ECUs reporting stored (7E8) and pending (7E9) diagnostic codes.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 3, "raw_hex": "43 01 01 18", "note": "ECM stored P0118" },
+        { "source_ecu": "7E9", "service_id": 7, "raw_hex": "47 01 07 00", "note": "TCM pending P0700" }
+      ],
+      "expected": {
+        "dtcs": [
+          { "code": "P0118", "namespace": "SaeJ2012Standard", "status": "Stored", "ecu": "7E8", "raw_hex": "0118" },
+          { "code": "P0700", "namespace": "SaeJ2012Standard", "status": "Pending", "ecu": "7E9", "raw_hex": "0700" }
+        ],
+        "knowledge_codes": ["P0118", "P0700"],
+        "measurements": [],
+        "malformed_count": 0,
+        "finding_rule_ids": []
+      }
+    },
+    {
+      "id": "valid_current_sensors",
+      "description": "PID 00 support bitmask and valid Service 01 measurements for PIDs 05, 0C, 0D, 0F, 10.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 00 08 1B 00 00", "note": "Supported PIDs 05,0C,0D,0F,10" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 05 82", "note": "ECT = 90 degC" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 0C 1A F8", "note": "RPM = 1726.00 rpm" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 0D 3C", "note": "VSS = 60 km/h" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 0F 3F", "note": "IAT = 23 degC" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 10 04 D2", "note": "MAF = 12.34 g/s" }
+      ],
+      "expected": {
+        "dtcs": [],
+        "knowledge_codes": [],
+        "measurements": [
+          { "signal_id": "obd.coolant_temp", "availability": "Supported", "validity": "Valid", "mantissa": 90, "scale_exponent": 0, "unit": "degC", "frame": null },
+          { "signal_id": "obd.engine_speed", "availability": "Supported", "validity": "Valid", "mantissa": 172600, "scale_exponent": -2, "unit": "rpm", "frame": null },
+          { "signal_id": "obd.vehicle_speed", "availability": "Supported", "validity": "Valid", "mantissa": 60, "scale_exponent": 0, "unit": "km/h", "frame": null },
+          { "signal_id": "obd.intake_air_temp", "availability": "Supported", "validity": "Valid", "mantissa": 23, "scale_exponent": 0, "unit": "degC", "frame": null },
+          { "signal_id": "obd.maf_air_flow", "availability": "Supported", "validity": "Valid", "mantissa": 1234, "scale_exponent": -2, "unit": "g/s", "frame": null }
+        ],
+        "malformed_count": 0,
+        "finding_rule_ids": []
+      }
+    },
+    {
+      "id": "unsupported_sensor",
+      "description": "PID 00 marks PID 10 unsupported; zeroed payload bytes must never become Valid(0).",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 00 08 1A 00 00", "note": "Supported PIDs 05,0C,0D,0F (PID 10 bit clear)" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 10 00 00", "expected_pid": 16, "note": "Unsupported PID 10 must not yield 0 g/s" }
+      ],
+      "expected": {
+        "dtcs": [],
+        "knowledge_codes": [],
+        "measurements": [
+          { "signal_id": "obd.maf_air_flow", "availability": "Unsupported", "validity": "Missing", "mantissa": null, "scale_exponent": null, "unit": "g/s", "frame": null }
+        ],
+        "malformed_count": 0,
+        "finding_rule_ids": []
+      }
+    },
+    {
+      "id": "missing_sensor_response",
+      "description": "Negative response 7F 01 12 preserves Missing validity with null numeric value.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "7F 01 12", "expected_pid": 16, "note": "SubFunctionNotSupported" }
+      ],
+      "expected": {
+        "dtcs": [],
+        "knowledge_codes": [],
+        "measurements": [
+          { "signal_id": "obd.maf_air_flow", "availability": "Unsupported", "validity": "Missing", "mantissa": null, "scale_exponent": null, "unit": "g/s", "frame": null }
+        ],
+        "malformed_count": 0,
+        "finding_rule_ids": []
+      }
+    },
+    {
+      "id": "freeze_frame_evidence",
+      "description": "Service 02 freeze-frame 00 responses decode alongside frame metadata.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 2, "raw_hex": "42 05 00 7D", "note": "Freeze-frame 00 ECT = 85 degC" },
+        { "source_ecu": "7E8", "service_id": 2, "raw_hex": "42 0C 00 0E 10", "note": "Freeze-frame 00 RPM = 900.00 rpm" }
+      ],
+      "expected": {
+        "dtcs": [],
+        "knowledge_codes": [],
+        "measurements": [
+          { "signal_id": "obd.coolant_temp", "availability": "Supported", "validity": "Valid", "mantissa": 85, "scale_exponent": 0, "unit": "degC", "frame": 0 },
+          { "signal_id": "obd.engine_speed", "availability": "Supported", "validity": "Valid", "mantissa": 90000, "scale_exponent": -2, "unit": "rpm", "frame": 0 }
+        ],
+        "malformed_count": 0,
+        "finding_rule_ids": []
+      }
+    },
+    {
+      "id": "malformed_response",
+      "description": "Truncated Service 03 and Service 01 responses are flagged malformed without crashing.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 3, "raw_hex": "43 01 01", "note": "Truncated DTC word" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 0C 1A", "note": "Truncated 1-byte PID 0C" }
+      ],
+      "expected": {
+        "dtcs": [],
+        "knowledge_codes": [],
+        "measurements": [
+          { "signal_id": "obd.engine_speed", "availability": "Unknown", "validity": "Invalid", "mantissa": null, "scale_exponent": null, "unit": "rpm", "frame": null }
+        ],
+        "malformed_count": 2,
+        "finding_rule_ids": []
+      }
+    },
+    {
+      "id": "synthetic_abnormal_sensor_with_dtc",
+      "description": "Synthetic abnormal ECT (-40 degC) accompanied by P0118.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 3, "raw_hex": "43 01 01 18", "note": "Stored P0118" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 05 00", "note": "ECT = -40 degC" }
+      ],
+      "expected": {
+        "dtcs": [
+          { "code": "P0118", "namespace": "SaeJ2012Standard", "status": "Stored", "ecu": "7E8", "raw_hex": "0118" }
+        ],
+        "knowledge_codes": ["P0118"],
+        "measurements": [
+          { "signal_id": "obd.coolant_temp", "availability": "Supported", "validity": "Valid", "mantissa": -40, "scale_exponent": 0, "unit": "degC", "frame": null }
+        ],
+        "malformed_count": 0,
+        "finding_rule_ids": ["ovl.rule.demo.ect_out_of_range"]
+      }
+    },
+    {
+      "id": "sensor_anomaly_without_dtc",
+      "description": "Zero DTCs reported while running engine shows flat 20 degC coolant reading across four observations.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 3, "raw_hex": "43 00", "note": "Zero stored DTCs" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 0C 0D 48", "note": "Sample 1 RPM = 850.00" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 05 3C", "note": "Sample 1 ECT = 20 degC" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 0C 0D 48", "note": "Sample 2 RPM = 850.00" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 05 3C", "note": "Sample 2 ECT = 20 degC" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 0C 0D 48", "note": "Sample 3 RPM = 850.00" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 05 3C", "note": "Sample 3 ECT = 20 degC" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 0C 0D 48", "note": "Sample 4 RPM = 850.00" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 05 3C", "note": "Sample 4 ECT = 20 degC" }
+      ],
+      "expected": {
+        "dtcs": [],
+        "knowledge_codes": [],
+        "measurements": [
+          { "signal_id": "obd.engine_speed", "availability": "Supported", "validity": "Valid", "mantissa": 85000, "scale_exponent": -2, "unit": "rpm", "frame": null },
+          { "signal_id": "obd.coolant_temp", "availability": "Supported", "validity": "Valid", "mantissa": 20, "scale_exponent": 0, "unit": "degC", "frame": null },
+          { "signal_id": "obd.engine_speed", "availability": "Supported", "validity": "Valid", "mantissa": 85000, "scale_exponent": -2, "unit": "rpm", "frame": null },
+          { "signal_id": "obd.coolant_temp", "availability": "Supported", "validity": "Valid", "mantissa": 20, "scale_exponent": 0, "unit": "degC", "frame": null },
+          { "signal_id": "obd.engine_speed", "availability": "Supported", "validity": "Valid", "mantissa": 85000, "scale_exponent": -2, "unit": "rpm", "frame": null },
+          { "signal_id": "obd.coolant_temp", "availability": "Supported", "validity": "Valid", "mantissa": 20, "scale_exponent": 0, "unit": "degC", "frame": null },
+          { "signal_id": "obd.engine_speed", "availability": "Supported", "validity": "Valid", "mantissa": 85000, "scale_exponent": -2, "unit": "rpm", "frame": null },
+          { "signal_id": "obd.coolant_temp", "availability": "Supported", "validity": "Valid", "mantissa": 20, "scale_exponent": 0, "unit": "degC", "frame": null }
+        ],
+        "malformed_count": 0,
+        "finding_rule_ids": ["ovl.rule.demo.stuck_ect_during_run"]
+      }
+    },
+    {
+      "id": "correlation_mismatch_unrelated",
+      "description": "Valid OBD responses targeting a different service or PID are classified UnrelatedResponse and never accepted as requested data.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 1, "expected_pid": 5, "raw_hex": "41 0C 0D 48", "note": "Requested PID 05, received PID 0C" },
+        { "source_ecu": "7E8", "service_id": 3, "raw_hex": "47 01 07 00", "note": "Requested Service 03, received Service 07" }
+      ],
+      "expected": {
+        "dtcs": [],
+        "knowledge_codes": [],
+        "measurements": [
+          { "signal_id": "obd.engine_speed", "availability": "Unknown", "validity": "Missing", "mantissa": null, "scale_exponent": null, "unit": "rpm", "frame": null, "query_outcome": "UnrelatedResponse" }
+        ],
+        "malformed_count": 2,
+        "finding_rule_ids": []
+      }
+    },
+    {
+      "id": "expanded_pids_and_valid_zero",
+      "description": "Expanded SAE J1979 catalog PIDs including exact STFT, Load, MAP, Timing, Battery V, Oil Temp, and valid zero speed.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 04 80", "note": "Load 128 -> 50.20%" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 06 80", "note": "STFT B1 128 -> 0.00000% (valid zero)" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 0B 65", "note": "MAP = 101 kPa" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 0D 00", "note": "VSS = 0 km/h (valid zero)" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 0E 94", "note": "Timing advance 148 -> 10.0 deg" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 42 37 2D", "note": "Voltage = 14.125 V" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 5C 84", "note": "Oil temp = 92 degC" }
+      ],
+      "expected": {
+        "dtcs": [],
+        "knowledge_codes": [],
+        "measurements": [
+          { "signal_id": "obd.calculated_engine_load", "availability": "Supported", "validity": "Valid", "mantissa": 5020, "scale_exponent": -2, "unit": "%", "frame": null },
+          { "signal_id": "obd.short_term_fuel_trim_bank1", "availability": "Supported", "validity": "Valid", "mantissa": 0, "scale_exponent": -5, "unit": "%", "frame": null },
+          { "signal_id": "obd.intake_manifold_abs_pressure", "availability": "Supported", "validity": "Valid", "mantissa": 101, "scale_exponent": 0, "unit": "kPa", "frame": null },
+          { "signal_id": "obd.vehicle_speed", "availability": "Supported", "validity": "Valid", "mantissa": 0, "scale_exponent": 0, "unit": "km/h", "frame": null },
+          { "signal_id": "obd.timing_advance", "availability": "Supported", "validity": "Valid", "mantissa": 100, "scale_exponent": -1, "unit": "deg", "frame": null },
+          { "signal_id": "obd.control_module_voltage", "availability": "Supported", "validity": "Valid", "mantissa": 14125, "scale_exponent": -3, "unit": "V", "frame": null },
+          { "signal_id": "obd.engine_oil_temp", "availability": "Supported", "validity": "Valid", "mantissa": 92, "scale_exponent": 0, "unit": "degC", "frame": null }
+        ],
+        "malformed_count": 0,
+        "finding_rule_ids": []
+      }
+    },
+    {
+      "id": "multi_bitmap_and_conflict",
+      "description": "Out-of-order range 0x20 before 0x00, supported-but-undecoded PID 0x14, and bitmap conflict on PID 0x10.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 20 00 00 20 00", "note": "PID 20 bitmap marks 0x33 supported" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 00 08 1A 10 01", "note": "PID 00 marks 05,0C,0D,0F,14,20 supported; 10 unsupported" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 33 65", "note": "Baro = 101 kPa" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 14 80 FF", "note": "PID 14 supported by ECU but undecoded" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 10 04 D2", "note": "Positive PID 10 contradicts bitmap 0x00" }
+      ],
+      "expected": {
+        "dtcs": [],
+        "knowledge_codes": [],
+        "measurements": [
+          { "signal_id": "obd.barometric_pressure", "availability": "Supported", "validity": "Valid", "mantissa": 101, "scale_exponent": 0, "unit": "kPa", "frame": null },
+          { "signal_id": "obd.pid_0x14", "availability": "Supported", "validity": "Missing", "mantissa": null, "scale_exponent": null, "unit": null, "frame": null },
+          { "signal_id": "obd.maf_air_flow", "availability": "Unsupported", "validity": "Missing", "mantissa": null, "scale_exponent": null, "unit": "g/s", "frame": null }
+        ],
+        "malformed_count": 0,
+        "finding_rule_ids": [],
+        "capability_conflict_count": 1
+      }
+    },
+    {
+      "id": "dtc_namespace_boundaries",
+      "description": "SAE J2012 boundary classification across P, C, B, U standard, manufacturer-specific, and reserved ranges.",
+      "manual_dtcs": ["P2000", "P3000", "P3400", "P3A00", "C2000", "C3000", "B2000", "B3000", "U2000", "U3000"],
+      "responses": [],
+      "expected": {
+        "dtcs": [
+          { "code": "P2000", "namespace": "SaeJ2012Standard", "status": "ManualEntry", "ecu": null, "raw_hex": "2000" },
+          { "code": "P3000", "namespace": "ManufacturerSpecific", "status": "ManualEntry", "ecu": null, "raw_hex": "3000" },
+          { "code": "P3400", "namespace": "SaeJ2012Standard", "status": "ManualEntry", "ecu": null, "raw_hex": "3400" },
+          { "code": "P3A00", "namespace": "Reserved", "status": "ManualEntry", "ecu": null, "raw_hex": "3A00" },
+          { "code": "C2000", "namespace": "ManufacturerSpecific", "status": "ManualEntry", "ecu": null, "raw_hex": "6000" },
+          { "code": "C3000", "namespace": "Reserved", "status": "ManualEntry", "ecu": null, "raw_hex": "7000" },
+          { "code": "B2000", "namespace": "ManufacturerSpecific", "status": "ManualEntry", "ecu": null, "raw_hex": "A000" },
+          { "code": "B3000", "namespace": "Reserved", "status": "ManualEntry", "ecu": null, "raw_hex": "B000" },
+          { "code": "U2000", "namespace": "ManufacturerSpecific", "status": "ManualEntry", "ecu": null, "raw_hex": "E000" },
+          { "code": "U3000", "namespace": "Reserved", "status": "ManualEntry", "ecu": null, "raw_hex": "F000" }
+        ],
+        "knowledge_codes": [],
+        "measurements": [],
+        "malformed_count": 0,
+        "finding_rule_ids": []
+      }
+    },
+    {
+      "id": "freeze_frame_with_dtc_and_monitors",
+      "description": "Service 01 PID 01 MIL status, Service 02 PID 02 FreezeDTC association (P0171), and Service 06 raw monitor result.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 01 81 07 65 00", "note": "MIL ON, 1 DTC" },
+        { "source_ecu": "7E8", "service_id": 2, "raw_hex": "42 02 00 01 71", "note": "FreezeDTC P0171" },
+        { "source_ecu": "7E8", "service_id": 2, "raw_hex": "42 05 00 7D", "note": "Freeze ECT 85 degC" },
+        { "source_ecu": "7E8", "service_id": 6, "raw_hex": "46 01 01 0A 00 64 00 00 00 C8", "note": "Raw Service 06 MID 01 TID 01" }
+      ],
+      "expected": {
+        "dtcs": [],
+        "knowledge_codes": [],
+        "measurements": [
+          { "signal_id": "obd.coolant_temp", "availability": "Supported", "validity": "Valid", "mantissa": 85, "scale_exponent": 0, "unit": "degC", "frame": 0 }
+        ],
+        "malformed_count": 0,
+        "finding_rule_ids": [],
+        "freeze_frame_dtc": "P0171",
+        "monitor_status_count": 1,
+        "service06_count": 1
+      }
+    },
+    {
+      "id": "cross_ecu_and_insufficient_context",
+      "description": "Split ECT/RPM observations across 7E8 and 7E9 must remain isolated and not fire stuck-ECT rule.",
+      "manual_dtcs": [],
+      "responses": [
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 0C 0D 48", "note": "7E8 RPM 1" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 05 3C", "note": "7E8 ECT 1" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 0C 0D 48", "note": "7E8 RPM 2" },
+        { "source_ecu": "7E8", "service_id": 1, "raw_hex": "41 05 3C", "note": "7E8 ECT 2" },
+        { "source_ecu": "7E9", "service_id": 1, "raw_hex": "41 0C 0D 48", "note": "7E9 RPM 1" },
+        { "source_ecu": "7E9", "service_id": 1, "raw_hex": "41 05 3C", "note": "7E9 ECT 1" },
+        { "source_ecu": "7E9", "service_id": 1, "raw_hex": "41 0C 0D 48", "note": "7E9 RPM 2" },
+        { "source_ecu": "7E9", "service_id": 1, "raw_hex": "41 05 3C", "note": "7E9 ECT 2" }
+      ],
+      "expected": {
+        "dtcs": [],
+        "knowledge_codes": [],
+        "measurements": [
+          { "signal_id": "obd.engine_speed", "availability": "Supported", "validity": "Valid", "mantissa": 85000, "scale_exponent": -2, "unit": "rpm", "frame": null },
+          { "signal_id": "obd.coolant_temp", "availability": "Supported", "validity": "Valid", "mantissa": 20, "scale_exponent": 0, "unit": "degC", "frame": null },
+          { "signal_id": "obd.engine_speed", "availability": "Supported", "validity": "Valid", "mantissa": 85000, "scale_exponent": -2, "unit": "rpm", "frame": null },
+          { "signal_id": "obd.coolant_temp", "availability": "Supported", "validity": "Valid", "mantissa": 20, "scale_exponent": 0, "unit": "degC", "frame": null },
+          { "signal_id": "obd.engine_speed", "availability": "Supported", "validity": "Valid", "mantissa": 85000, "scale_exponent": -2, "unit": "rpm", "frame": null },
+          { "signal_id": "obd.coolant_temp", "availability": "Supported", "validity": "Valid", "mantissa": 20, "scale_exponent": 0, "unit": "degC", "frame": null },
+          { "signal_id": "obd.engine_speed", "availability": "Supported", "validity": "Valid", "mantissa": 85000, "scale_exponent": -2, "unit": "rpm", "frame": null },
+          { "signal_id": "obd.coolant_temp", "availability": "Supported", "validity": "Valid", "mantissa": 20, "scale_exponent": 0, "unit": "degC", "frame": null }
+        ],
+        "malformed_count": 0,
+        "finding_rule_ids": []
+      }
+    }
+  ]
+}

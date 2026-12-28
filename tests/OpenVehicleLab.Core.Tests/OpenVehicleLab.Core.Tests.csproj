@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <AssemblyName>OpenVehicleLab.Core.Tests</AssemblyName>
+        <RootNamespace>OpenVehicleLab.Core.Tests</RootNamespace>
+        <IsPackable>false</IsPackable>
+        <IsTestProject>true</IsTestProject>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\OpenVehicleLab.Core\OpenVehicleLab.Core.csproj" />
+        <!-- Build-order dependency only: ensures ovl.dll is built for the matching configuration without referencing CLI types -->
+        <ProjectReference
+            Include="..\..\src\OpenVehicleLab.Cli\OpenVehicleLab.Cli.csproj"
+            ReferenceOutputAssembly="false"
+            OutputItemType="None"
+        />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" />
+        <PackageReference Include="NUnit" />
+        <PackageReference Include="NUnit3TestAdapter" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <AssemblyMetadata
+            Include="OpenVehicleLab.RepositoryRoot"
+            Value="$(MSBuildThisFileDirectory)../../"
+        />
+        <AssemblyMetadata
+            Include="OpenVehicleLab.CliAssemblyPath"
+            Value="$(MSBuildThisFileDirectory)../../src/OpenVehicleLab.Cli/bin/$(Configuration)/$(TargetFramework)/ovl.dll"
+        />
+        <AssemblyMetadata Include="OpenVehicleLab.BuildConfiguration" Value="$(Configuration)" />
+    </ItemGroup>
+</Project>

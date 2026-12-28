@@ -1,0 +1,17 @@
+menu "OpenVehicleLab car reader"
+
+    config OVL_CAR_ACTIVE_READS
+        bool "Allow approved read requests on the bus (Gate G3 decision D-1)"
+        default n
+        help
+            Off: the image contains no transmit call and can only listen.
+            Turn on only after the owner has accepted ADR 0004 and the electrical design has been reviewed.
+
+    config OVL_CAR_FLOW_CONTROL
+        bool "Allow flow control for long replies (decision D-3)"
+        depends on OVL_CAR_ACTIVE_READS
+        default n
+        help
+            Needed to read more than about two fault codes per module.
+
+endmenu

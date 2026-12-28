@@ -1,0 +1,674 @@
+{
+  "formatVersion": "ovl.car-faults.v1",
+  "car": "lexus-is250-2011",
+  "version": "lexus-is250-2011.v3",
+  "reviewStatus": "CuratedForCar_NotVehicleVerified",
+  "sources": [
+    {
+      "id": "lexus-tip-2015",
+      "publisher": "Lexus (US)",
+      "title": "Tech Tip L-TT-0192-15: engine misfire duplication procedure",
+      "document": "https://static.nhtsa.gov/odi/tsbs/2015/MC-10152274-9999.pdf",
+      "revision": "2015-12-08",
+      "read": "2026-12-24",
+      "market": "United States",
+      "appliesTo": "IS250 2006-2010, IS250C 2010 and GS300 2006, US market",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "MakerBulletin",
+      "claim": "When the misfire comes and goes, and which cars"
+    },
+    {
+      "id": "lexus-tip-2013",
+      "publisher": "Lexus (US)",
+      "title": "Tech Tip L-TT-0093-12: engine misfire duplication procedure",
+      "document": "https://static.nhtsa.gov/odi/tsbs/2013/MC-10132188-9999.pdf",
+      "revision": "2013-09-09",
+      "read": "2026-12-24",
+      "market": "United States",
+      "appliesTo": "IS250 2006-2010, IS250C 2010 and GS300 2006, US market",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "MakerBulletin",
+      "claim": "When the misfire comes and goes, and which cars"
+    },
+    {
+      "id": "toyota-2019",
+      "publisher": "Toyota (US)",
+      "title": "Bulletin T-SB-0166-19: extended crank",
+      "document": "https://static.nhtsa.gov/odi/tsbs/2020/MC-10171454-9999.pdf",
+      "revision": "2020-01-23",
+      "read": "2026-12-24",
+      "market": "United States",
+      "appliesTo": "Sequoia 2009-2018 and Tundra 2009-2019, US market",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "MakerBulletin",
+      "claim": "Meaning of P1604"
+    },
+    {
+      "id": "kbb-p1604",
+      "publisher": "Kelley Blue Book",
+      "title": "P1604: startability malfunction",
+      "document": "https://www.kbb.com/obd-ii/p1604/",
+      "revision": "no date given",
+      "read": "2026-12-24",
+      "market": "United States",
+      "appliesTo": "Mostly Toyota vehicles",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "CodeDefinition",
+      "claim": "Meaning of P1604"
+    },
+    {
+      "id": "delaware-dmv",
+      "publisher": "Delaware Division of Motor Vehicles",
+      "title": "On-Board Diagnostic Trouble Codes",
+      "document": "https://www.dmv.de.gov/vehicleservices/inspections/pdfs/dtc_list.pdf",
+      "revision": "2004-02-26",
+      "read": "2026-12-24",
+      "market": "United States",
+      "appliesTo": "Fault codes with a general meaning; not checked for any single car",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "CodeDefinition",
+      "claim": "Meaning of the code"
+    },
+    {
+      "id": "hella-p",
+      "publisher": "HELLA",
+      "title": "List of P codes",
+      "document": "https://www.hella.com/hotsecdocs/OBDII/dtc_db/codelists/en_p-codes.htm",
+      "revision": "no date given",
+      "read": "2026-12-24",
+      "market": "International",
+      "appliesTo": "Fault codes with a general meaning; not checked for any single car",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "CodeDefinition",
+      "claim": "Meaning of the code"
+    },
+    {
+      "id": "toyota-iq",
+      "publisher": "Toyota (US)",
+      "title": "Bulletin S-SB-0008-16: rough idle",
+      "document": "https://static.nhtsa.gov/odi/tsbs/2016/MC-10132874-9999.pdf",
+      "revision": "2016-10-20",
+      "read": "2026-12-28",
+      "market": "United States",
+      "appliesTo": "Toyota iQ 2012-2013, US market",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "MakerBulletin",
+      "claim": "Which codes come with a rough idle from carbon on the pistons"
+    },
+    {
+      "id": "toyota-flex",
+      "publisher": "Toyota (US)",
+      "title": "Bulletin T-SB-0058-13: flex fuel extended crank",
+      "document": "https://static.nhtsa.gov/odi/tsbs/2014/MC-10132332-9999.pdf",
+      "revision": "2014-12-11",
+      "read": "2026-12-28",
+      "market": "United States",
+      "appliesTo": "Toyota Sequoia and Tundra 2012-2015 with the 3UR-FBE engine, US market",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "MakerBulletin",
+      "claim": "Name of the code"
+    },
+    {
+      "id": "autocodes-p1603",
+      "publisher": "AutoCodes",
+      "title": "Code P1603 Toyota",
+      "document": "https://www.autocodes.com/p1603_toyota.html",
+      "revision": "no date given",
+      "read": "2026-12-28",
+      "market": "International",
+      "appliesTo": "Toyota",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "CodeDefinition",
+      "claim": "Meaning of the code"
+    },
+    {
+      "id": "tat-p1603",
+      "publisher": "TaT",
+      "title": "P1603 Toyota",
+      "document": "https://www.tat.net.au/scandata/codes/code-view.php?id=7997",
+      "revision": "no date given",
+      "read": "2026-12-28",
+      "market": "International",
+      "appliesTo": "Toyota",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "CodeDefinition",
+      "claim": "Meaning of the code"
+    },
+    {
+      "id": "ovl-guidance",
+      "publisher": "OpenVehicleLab",
+      "title": "General workshop hints of this project",
+      "document": "Our own words: possible causes, first checks and safety notes. Not a document about your car, and not checked by a car maker",
+      "revision": "2026-12",
+      "read": "2026-12-24",
+      "market": "International",
+      "appliesTo": "Petrol cars in general",
+      "access": "Written for this project",
+      "claimType": "DiagnosticProcedure",
+      "claim": "Possible causes and first checks"
+    }
+  ],
+  "faults": [
+    {
+      "code": "P0300",
+      "title": "Misfire in several or changing cylinders",
+      "meaning": "The engine misses: fuel is not burned properly in more than one cylinder, or in a cylinder that changes.",
+      "scope": "Same meaning on every car that uses this code. How the computer tests it, and its limits, differ per car. Lexus wrote about this code for the US market: IS250 of 2006 to 2010 and IS250C of 2010. A car of 2011 or for another country is not in that list, so it may not apply.",
+      "possibleCauses": [
+        "Air leak in the intake",
+        "Worn spark plugs or weak ignition coils",
+        "Low fuel pressure or bad fuel",
+        "Wrong valve timing or low compression"
+      ],
+      "parts": [
+        "Spark plugs and ignition coils",
+        "Fuel supply and injectors",
+        "Intake hoses and gaskets"
+      ],
+      "relatedSensors": [
+        "obd.engine_speed",
+        "obd.coolant_temp",
+        "obd.calculated_engine_load",
+        "obd.short_term_fuel_trim_bank1",
+        "obd.long_term_fuel_trim_bank1",
+        "obd.short_term_fuel_trim_bank2",
+        "obd.long_term_fuel_trim_bank2"
+      ],
+      "whenToTest": [
+        "When it happens most: cold start, idle or under load"
+      ],
+      "supports": [
+        "Uneven idle, or misfire counts for several cylinders in the self-test results"
+      ],
+      "speaksAgainst": [
+        "The misfire counters of the self-test stay at zero in several drives"
+      ],
+      "stillNeeded": [
+        "Misfire counts per cylinder",
+        "A compression test"
+      ],
+      "firstChecks": [
+        "Note when it happens. Lexus describes rough running that comes and goes: at idle after stopping with a warm engine, or after a cold start.",
+        "Check the oil level and write down how much oil it uses. For the US cars, Lexus links these misfires to a bulletin that also covers oil use.",
+        "Look at the freeze frame: was the engine cold, idling or under load when the code was stored?",
+        "Look for fuel, airflow or camshaft codes and solve those first.",
+        "Ask how old the spark plugs are."
+      ],
+      "safety": [
+        "If the engine lamp flashes, reduce load at once and stop soon: unburned fuel can destroy the catalytic converter."
+      ],
+      "sources": [
+        "lexus-tip-2015",
+        "lexus-tip-2013",
+        "delaware-dmv",
+        "hella-p",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "code": "P0301",
+      "title": "Misfire in cylinder 1",
+      "meaning": "The engine misses in cylinder 1: its fuel is not burned properly.",
+      "scope": "Same meaning on every car that uses this code. How the computer tests it, and its limits, differ per car. Cylinder numbering differs per engine. Lexus wrote about this code for the US market: IS250 of 2006 to 2010 and IS250C of 2010. A car of 2011 or for another country is not in that list, so it may not apply.",
+      "possibleCauses": [
+        "Worn spark plug or faulty ignition coil of cylinder 1",
+        "Faulty fuel injector of cylinder 1, or its wiring",
+        "Air leak near cylinder 1",
+        "Low compression in cylinder 1"
+      ],
+      "parts": [
+        "Spark plug and ignition coil of cylinder 1",
+        "Fuel injector of cylinder 1"
+      ],
+      "relatedSensors": [
+        "obd.engine_speed",
+        "obd.coolant_temp",
+        "obd.calculated_engine_load",
+        "obd.short_term_fuel_trim_bank1",
+        "obd.long_term_fuel_trim_bank1",
+        "obd.short_term_fuel_trim_bank2",
+        "obd.long_term_fuel_trim_bank2"
+      ],
+      "whenToTest": [
+        "When it happens most: cold start, idle or under load"
+      ],
+      "supports": [
+        "Misfire counts mostly for cylinder 1 in the self-test results"
+      ],
+      "speaksAgainst": [
+        "The misfire counters of the self-test stay at zero in several drives"
+      ],
+      "stillNeeded": [
+        "Misfire counts per cylinder",
+        "A compression test of cylinder 1"
+      ],
+      "firstChecks": [
+        "Note when it happens. Lexus describes rough running that comes and goes: at idle after stopping with a warm engine, or after a cold start.",
+        "Check the oil level and write down how much oil it uses. For the US cars, Lexus links these misfires to a bulletin that also covers oil use.",
+        "Look at the freeze frame: was the engine cold, idling or under load when the code was stored?",
+        "See whether a coil code (P0351) or an injector code (P0201) is stored too.",
+        "A workshop can swap the coil or spark plug of cylinder 1 with another cylinder. If the misfire moves along, that part is faulty."
+      ],
+      "safety": [
+        "If the engine lamp flashes, reduce load at once and stop soon: unburned fuel can destroy the catalytic converter.",
+        "Ignition parts carry dangerous voltage while the engine runs. Do not touch them."
+      ],
+      "sources": [
+        "lexus-tip-2015",
+        "lexus-tip-2013",
+        "delaware-dmv",
+        "hella-p",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "code": "P0302",
+      "title": "Misfire in cylinder 2",
+      "meaning": "The engine misses in cylinder 2: its fuel is not burned properly.",
+      "scope": "Same meaning on every car that uses this code. How the computer tests it, and its limits, differ per car. Cylinder numbering differs per engine. Lexus wrote about this code for the US market: IS250 of 2006 to 2010 and IS250C of 2010. A car of 2011 or for another country is not in that list, so it may not apply.",
+      "possibleCauses": [
+        "Worn spark plug or faulty ignition coil of cylinder 2",
+        "Faulty fuel injector of cylinder 2, or its wiring",
+        "Air leak near cylinder 2",
+        "Low compression in cylinder 2"
+      ],
+      "parts": [
+        "Spark plug and ignition coil of cylinder 2",
+        "Fuel injector of cylinder 2"
+      ],
+      "relatedSensors": [
+        "obd.engine_speed",
+        "obd.coolant_temp",
+        "obd.calculated_engine_load",
+        "obd.short_term_fuel_trim_bank1",
+        "obd.long_term_fuel_trim_bank1",
+        "obd.short_term_fuel_trim_bank2",
+        "obd.long_term_fuel_trim_bank2"
+      ],
+      "whenToTest": [
+        "When it happens most: cold start, idle or under load"
+      ],
+      "supports": [
+        "Misfire counts mostly for cylinder 2 in the self-test results"
+      ],
+      "speaksAgainst": [
+        "The misfire counters of the self-test stay at zero in several drives"
+      ],
+      "stillNeeded": [
+        "Misfire counts per cylinder",
+        "A compression test of cylinder 2"
+      ],
+      "firstChecks": [
+        "Note when it happens. Lexus describes rough running that comes and goes: at idle after stopping with a warm engine, or after a cold start.",
+        "Check the oil level and write down how much oil it uses. For the US cars, Lexus links these misfires to a bulletin that also covers oil use.",
+        "Look at the freeze frame: was the engine cold, idling or under load when the code was stored?",
+        "See whether a coil code (P0352) or an injector code (P0202) is stored too.",
+        "A workshop can swap the coil or spark plug of cylinder 2 with another cylinder. If the misfire moves along, that part is faulty."
+      ],
+      "safety": [
+        "If the engine lamp flashes, reduce load at once and stop soon: unburned fuel can destroy the catalytic converter.",
+        "Ignition parts carry dangerous voltage while the engine runs. Do not touch them."
+      ],
+      "sources": [
+        "lexus-tip-2015",
+        "lexus-tip-2013",
+        "delaware-dmv",
+        "hella-p",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "code": "P0303",
+      "title": "Misfire in cylinder 3",
+      "meaning": "The engine misses in cylinder 3: its fuel is not burned properly.",
+      "scope": "Same meaning on every car that uses this code. How the computer tests it, and its limits, differ per car. Cylinder numbering differs per engine. Lexus wrote about this code for the US market: IS250 of 2006 to 2010 and IS250C of 2010. A car of 2011 or for another country is not in that list, so it may not apply.",
+      "possibleCauses": [
+        "Worn spark plug or faulty ignition coil of cylinder 3",
+        "Faulty fuel injector of cylinder 3, or its wiring",
+        "Air leak near cylinder 3",
+        "Low compression in cylinder 3"
+      ],
+      "parts": [
+        "Spark plug and ignition coil of cylinder 3",
+        "Fuel injector of cylinder 3"
+      ],
+      "relatedSensors": [
+        "obd.engine_speed",
+        "obd.coolant_temp",
+        "obd.calculated_engine_load",
+        "obd.short_term_fuel_trim_bank1",
+        "obd.long_term_fuel_trim_bank1",
+        "obd.short_term_fuel_trim_bank2",
+        "obd.long_term_fuel_trim_bank2"
+      ],
+      "whenToTest": [
+        "When it happens most: cold start, idle or under load"
+      ],
+      "supports": [
+        "Misfire counts mostly for cylinder 3 in the self-test results"
+      ],
+      "speaksAgainst": [
+        "The misfire counters of the self-test stay at zero in several drives"
+      ],
+      "stillNeeded": [
+        "Misfire counts per cylinder",
+        "A compression test of cylinder 3"
+      ],
+      "firstChecks": [
+        "Note when it happens. Lexus describes rough running that comes and goes: at idle after stopping with a warm engine, or after a cold start.",
+        "Check the oil level and write down how much oil it uses. For the US cars, Lexus links these misfires to a bulletin that also covers oil use.",
+        "Look at the freeze frame: was the engine cold, idling or under load when the code was stored?",
+        "See whether a coil code (P0353) or an injector code (P0203) is stored too.",
+        "A workshop can swap the coil or spark plug of cylinder 3 with another cylinder. If the misfire moves along, that part is faulty."
+      ],
+      "safety": [
+        "If the engine lamp flashes, reduce load at once and stop soon: unburned fuel can destroy the catalytic converter.",
+        "Ignition parts carry dangerous voltage while the engine runs. Do not touch them."
+      ],
+      "sources": [
+        "lexus-tip-2015",
+        "lexus-tip-2013",
+        "delaware-dmv",
+        "hella-p",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "code": "P0304",
+      "title": "Misfire in cylinder 4",
+      "meaning": "The engine misses in cylinder 4: its fuel is not burned properly.",
+      "scope": "Same meaning on every car that uses this code. How the computer tests it, and its limits, differ per car. Cylinder numbering differs per engine. Lexus wrote about this code for the US market: IS250 of 2006 to 2010 and IS250C of 2010. A car of 2011 or for another country is not in that list, so it may not apply.",
+      "possibleCauses": [
+        "Worn spark plug or faulty ignition coil of cylinder 4",
+        "Faulty fuel injector of cylinder 4, or its wiring",
+        "Air leak near cylinder 4",
+        "Low compression in cylinder 4"
+      ],
+      "parts": [
+        "Spark plug and ignition coil of cylinder 4",
+        "Fuel injector of cylinder 4"
+      ],
+      "relatedSensors": [
+        "obd.engine_speed",
+        "obd.coolant_temp",
+        "obd.calculated_engine_load",
+        "obd.short_term_fuel_trim_bank1",
+        "obd.long_term_fuel_trim_bank1",
+        "obd.short_term_fuel_trim_bank2",
+        "obd.long_term_fuel_trim_bank2"
+      ],
+      "whenToTest": [
+        "When it happens most: cold start, idle or under load"
+      ],
+      "supports": [
+        "Misfire counts mostly for cylinder 4 in the self-test results"
+      ],
+      "speaksAgainst": [
+        "The misfire counters of the self-test stay at zero in several drives"
+      ],
+      "stillNeeded": [
+        "Misfire counts per cylinder",
+        "A compression test of cylinder 4"
+      ],
+      "firstChecks": [
+        "Note when it happens. Lexus describes rough running that comes and goes: at idle after stopping with a warm engine, or after a cold start.",
+        "Check the oil level and write down how much oil it uses. For the US cars, Lexus links these misfires to a bulletin that also covers oil use.",
+        "Look at the freeze frame: was the engine cold, idling or under load when the code was stored?",
+        "See whether a coil code (P0354) or an injector code (P0204) is stored too.",
+        "A workshop can swap the coil or spark plug of cylinder 4 with another cylinder. If the misfire moves along, that part is faulty."
+      ],
+      "safety": [
+        "If the engine lamp flashes, reduce load at once and stop soon: unburned fuel can destroy the catalytic converter.",
+        "Ignition parts carry dangerous voltage while the engine runs. Do not touch them."
+      ],
+      "sources": [
+        "lexus-tip-2015",
+        "lexus-tip-2013",
+        "delaware-dmv",
+        "hella-p",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "code": "P0305",
+      "title": "Misfire in cylinder 5",
+      "meaning": "The engine misses in cylinder 5: its fuel is not burned properly.",
+      "scope": "Same meaning on every car that uses this code. How the computer tests it, and its limits, differ per car. Cylinder numbering differs per engine. Lexus wrote about this code for the US market: IS250 of 2006 to 2010 and IS250C of 2010. A car of 2011 or for another country is not in that list, so it may not apply.",
+      "possibleCauses": [
+        "Worn spark plug or faulty ignition coil of cylinder 5",
+        "Faulty fuel injector of cylinder 5, or its wiring",
+        "Air leak near cylinder 5",
+        "Low compression in cylinder 5"
+      ],
+      "parts": [
+        "Spark plug and ignition coil of cylinder 5",
+        "Fuel injector of cylinder 5"
+      ],
+      "relatedSensors": [
+        "obd.engine_speed",
+        "obd.coolant_temp",
+        "obd.calculated_engine_load",
+        "obd.short_term_fuel_trim_bank1",
+        "obd.long_term_fuel_trim_bank1",
+        "obd.short_term_fuel_trim_bank2",
+        "obd.long_term_fuel_trim_bank2"
+      ],
+      "whenToTest": [
+        "When it happens most: cold start, idle or under load"
+      ],
+      "supports": [
+        "Misfire counts mostly for cylinder 5 in the self-test results"
+      ],
+      "speaksAgainst": [
+        "The misfire counters of the self-test stay at zero in several drives"
+      ],
+      "stillNeeded": [
+        "Misfire counts per cylinder",
+        "A compression test of cylinder 5"
+      ],
+      "firstChecks": [
+        "Note when it happens. Lexus describes rough running that comes and goes: at idle after stopping with a warm engine, or after a cold start.",
+        "Check the oil level and write down how much oil it uses. For the US cars, Lexus links these misfires to a bulletin that also covers oil use.",
+        "Look at the freeze frame: was the engine cold, idling or under load when the code was stored?",
+        "See whether a coil code (P0355) or an injector code (P0205) is stored too.",
+        "A workshop can swap the coil or spark plug of cylinder 5 with another cylinder. If the misfire moves along, that part is faulty."
+      ],
+      "safety": [
+        "If the engine lamp flashes, reduce load at once and stop soon: unburned fuel can destroy the catalytic converter.",
+        "Ignition parts carry dangerous voltage while the engine runs. Do not touch them."
+      ],
+      "sources": [
+        "lexus-tip-2015",
+        "lexus-tip-2013",
+        "delaware-dmv",
+        "hella-p",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "code": "P0306",
+      "title": "Misfire in cylinder 6",
+      "meaning": "The engine misses in cylinder 6: its fuel is not burned properly.",
+      "scope": "Same meaning on every car that uses this code. How the computer tests it, and its limits, differ per car. Cylinder numbering differs per engine. Lexus wrote about this code for the US market: IS250 of 2006 to 2010 and IS250C of 2010. A car of 2011 or for another country is not in that list, so it may not apply.",
+      "possibleCauses": [
+        "Worn spark plug or faulty ignition coil of cylinder 6",
+        "Faulty fuel injector of cylinder 6, or its wiring",
+        "Air leak near cylinder 6",
+        "Low compression in cylinder 6"
+      ],
+      "parts": [
+        "Spark plug and ignition coil of cylinder 6",
+        "Fuel injector of cylinder 6"
+      ],
+      "relatedSensors": [
+        "obd.engine_speed",
+        "obd.coolant_temp",
+        "obd.calculated_engine_load",
+        "obd.short_term_fuel_trim_bank1",
+        "obd.long_term_fuel_trim_bank1",
+        "obd.short_term_fuel_trim_bank2",
+        "obd.long_term_fuel_trim_bank2"
+      ],
+      "whenToTest": [
+        "When it happens most: cold start, idle or under load"
+      ],
+      "supports": [
+        "Misfire counts mostly for cylinder 6 in the self-test results"
+      ],
+      "speaksAgainst": [
+        "The misfire counters of the self-test stay at zero in several drives"
+      ],
+      "stillNeeded": [
+        "Misfire counts per cylinder",
+        "A compression test of cylinder 6"
+      ],
+      "firstChecks": [
+        "Note when it happens. Lexus describes rough running that comes and goes: at idle after stopping with a warm engine, or after a cold start.",
+        "Check the oil level and write down how much oil it uses. For the US cars, Lexus links these misfires to a bulletin that also covers oil use.",
+        "Look at the freeze frame: was the engine cold, idling or under load when the code was stored?",
+        "See whether a coil code (P0356) or an injector code (P0206) is stored too.",
+        "A workshop can swap the coil or spark plug of cylinder 6 with another cylinder. If the misfire moves along, that part is faulty."
+      ],
+      "safety": [
+        "If the engine lamp flashes, reduce load at once and stop soon: unburned fuel can destroy the catalytic converter.",
+        "Ignition parts carry dangerous voltage while the engine runs. Do not touch them."
+      ],
+      "sources": [
+        "lexus-tip-2015",
+        "lexus-tip-2013",
+        "delaware-dmv",
+        "hella-p",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "code": "P1603",
+      "title": "The engine stalled (history)",
+      "meaning": "The engine computer noted that the engine stopped by itself, without the ignition being switched off.",
+      "scope": "A maker's own code. Toyota wrote about it for the US market: the iQ of 2012 to 2013. This car is not in the list, so it may not apply, and it may never set this code.",
+      "possibleCauses": [
+        "Carbon build-up in the engine, which Toyota names for the iQ",
+        "Fuel supply problem",
+        "Dirty throttle body or an air leak",
+        "Fault in ignition or a sensor"
+      ],
+      "parts": [
+        "Throttle body and intake hoses",
+        "Spark plugs, coils and fuel supply"
+      ],
+      "relatedSensors": [
+        "obd.engine_speed",
+        "obd.coolant_temp",
+        "obd.short_term_fuel_trim_bank1",
+        "obd.long_term_fuel_trim_bank1"
+      ],
+      "whenToTest": [
+        "At idle, cold and warm"
+      ],
+      "stillNeeded": [
+        "The repair information of Lexus for this car"
+      ],
+      "firstChecks": [
+        "Note when the engine stopped: cold, warm, idling or while driving.",
+        "Solve other stored engine codes first.",
+        "Look at the freeze frame."
+      ],
+      "safety": [
+        "A stalling engine can take away power help for steering and brakes."
+      ],
+      "sources": [
+        "autocodes-p1603",
+        "tat-p1603",
+        "toyota-iq",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "code": "P1604",
+      "title": "Engine was hard to start",
+      "meaning": "The engine needed too long to start, or stopped again right after starting. The code describes what happened, not the cause.",
+      "scope": "A Toyota and Lexus maker code. The Toyota document is about US market Tundra and Sequoia pickups, so for the IS250 only the meaning of the code is used.",
+      "possibleCauses": [
+        "Weak battery",
+        "Little or bad fuel",
+        "Low fuel pressure",
+        "Another fault that is stored at the same time"
+      ],
+      "parts": [
+        "Battery and its clamps",
+        "Fuel supply"
+      ],
+      "relatedSensors": [
+        "obd.control_module_voltage",
+        "obd.engine_speed",
+        "obd.coolant_temp",
+        "obd.fuel_rail_gauge_pressure"
+      ],
+      "whenToTest": [
+        "While starting, cold and warm"
+      ],
+      "supports": [
+        "Module voltage falls far while the starter turns"
+      ],
+      "speaksAgainst": [
+        "The car had run out of fuel or the battery was flat once, and the code stays away"
+      ],
+      "stillNeeded": [
+        "Battery test under load",
+        "Fuel pressure measured with a gauge"
+      ],
+      "firstChecks": [
+        "Look for other codes and solve those first: this one rarely comes alone.",
+        "Check the battery and the fuel level."
+      ],
+      "safety": [
+        "The car may not start next time."
+      ],
+      "sources": [
+        "toyota-2019",
+        "kbb-p1604",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "code": "P1605",
+      "title": "Rough idle (history)",
+      "meaning": "The engine computer noted that the engine ran unevenly at idle.",
+      "scope": "A maker's own code. Toyota wrote about it for the US market: the iQ of 2012 to 2013, and Sequoia and Tundra trucks of 2012 to 2015 with a flex fuel engine. This car is not in the list, so it may not apply, and it may never set this code.",
+      "possibleCauses": [
+        "Carbon build-up in the engine, which Toyota names for the iQ",
+        "Dirty throttle body or an air leak",
+        "Fuel that the engine computer judges wrongly, named for the flex fuel trucks",
+        "Worn spark plugs or weak coils"
+      ],
+      "parts": [
+        "Throttle body and intake hoses",
+        "Spark plugs, coils and fuel supply"
+      ],
+      "relatedSensors": [
+        "obd.engine_speed",
+        "obd.coolant_temp",
+        "obd.short_term_fuel_trim_bank1",
+        "obd.long_term_fuel_trim_bank1"
+      ],
+      "whenToTest": [
+        "At idle, cold and warm"
+      ],
+      "stillNeeded": [
+        "The repair information of Lexus for this car"
+      ],
+      "firstChecks": [
+        "Note when it happens: cold start, warm idle or with the air conditioning on.",
+        "Look for misfire and fuel correction codes and solve those first."
+      ],
+      "safety": [
+        "A stalling engine can take away power help for steering and brakes."
+      ],
+      "sources": [
+        "toyota-iq",
+        "toyota-flex",
+        "ovl-guidance"
+      ]
+    }
+  ]
+}

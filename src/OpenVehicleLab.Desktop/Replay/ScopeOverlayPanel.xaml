@@ -1,0 +1,34 @@
+<UserControl x:Class="OpenVehicleLab.Desktop.Replay.ScopeOverlayPanel"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Expander x:Name="Panel" Header="Oscilloscope CSV beside the replay" Expanded="PanelExpanded" AutomationProperties.Name="Oscilloscope CSV beside the replay">
+        <StackPanel Margin="0,6,0,0">
+            <TextBlock x:Name="LimitationText" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="{DynamicResource Caution}"/>
+            <WrapPanel Margin="0,4">
+                <Button x:Name="LoadButton" Content="Load scope CSV..." Click="LoadClicked"/>
+                <Label Content="Offse_t in seconds" Target="{Binding ElementName=OffsetBox}"/>
+                <TextBox x:Name="OffsetBox" Text="0" Width="80" MaxLength="20" VerticalAlignment="Center" AutomationProperties.Name="Offset in seconds"/>
+                <Button x:Name="ApplyButton" Content="Apply offset" Click="ApplyClicked"/>
+                <Button x:Name="ClearButton" Content="Clear capture" Click="ClearClicked"/>
+            </WrapPanel>
+            <TextBlock x:Name="StatusText" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+            <DataGrid x:Name="ChannelGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" MaxHeight="120" AutomationProperties.Name="Capture channels">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Channel" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="Minimum" Binding="{Binding Minimum}" Width="Auto"/>
+                    <DataGridTextColumn Header="Maximum" Binding="{Binding Maximum}" Width="Auto"/>
+                    <DataGridTextColumn Header="Valid" Binding="{Binding Valid}" Width="Auto"/>
+                    <DataGridTextColumn Header="Invalid" Binding="{Binding Invalid}" Width="Auto"/>
+                    <DataGridTextColumn Header="Missing" Binding="{Binding Missing}" Width="Auto"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <DataGrid x:Name="SampleGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" MaxHeight="160" Margin="0,4,0,0" AutomationProperties.Name="Samples within one second of the playhead">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Recording time" Binding="{Binding SessionTime}" Width="Auto"/>
+                    <DataGridTextColumn Header="Scope time" Binding="{Binding ScopeSeconds}" Width="Auto"/>
+                    <DataGridTextColumn Header="Values within 1 s of the playhead" Binding="{Binding Values}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Expander>
+</UserControl>

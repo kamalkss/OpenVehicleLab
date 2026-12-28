@@ -1,0 +1,27 @@
+{
+  "formatVersion": "ovl.car.v1",
+  "car": "honda-crv-2015",
+  "name": "Honda CR-V 2015",
+  "manufacturer": "Honda",
+  "model": "CR-V",
+  "modelYear": 2015,
+  "sources": [
+    {
+      "id": "project",
+      "publisher": "OpenVehicleLab",
+      "title": "Car profiles, version 1",
+      "document": "vehicle-profiles/car-profiles.v1.txt",
+      "read": "2026-12-24"
+    }
+  ],
+  "facts": [
+    {
+      "name": "connection",
+      "value": "ISO 15765-4 CAN, 500 kbit/s, 29-bit",
+      "status": "expected",
+      "sources": [
+        "project"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- Read-only MCP server over saved recordings. It must never reference Adapters.Wire, serial or network libraries:
+         the AI client has no route to a car. McpServerTests enforces this. -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <AssemblyName>ovl-mcp</AssemblyName>
+        <RootNamespace>OpenVehicleLab.Mcp</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\OpenVehicleLab.Core\OpenVehicleLab.Core.csproj" />
+        <ProjectReference Include="..\OpenVehicleLab.Storage.Sqlite\OpenVehicleLab.Storage.Sqlite.csproj" />
+    </ItemGroup>
+</Project>

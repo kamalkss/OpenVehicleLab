@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0",
+  "provenance": {
+    "origin": "Synthetic",
+    "acquisitionMethod": "Generator",
+    "verification": "SyntheticDeclared",
+    "sourceId": "ovl.wire.cpp.producer",
+    "sourceVersion": "1.0.0",
+    "generatorId": "ovl-wire-1",
+    "generatorVersion": "1.0",
+    "scenarioId": "native-cpp-two-obs",
+    "scenarioVersion": "1.0",
+    "scenarioContentHash": null,
+    "seed": 1
+  },
+  "clockSegments": [
+    {
+      "segmentId": 1,
+      "sourceId": "ovl.wire.cpp.producer",
+      "clockKind": "device-monotonic",
+      "tickFrequencyHz": 1000000,
+      "bootId": "0102030405060708",
+      "resolutionTicks": 1,
+      "mappingUncertaintyNs": null,
+      "startedAtAppend": 0
+    }
+  ],
+  "records": [
+    {
+      "appendIndex": 1,
+      "kind": "RawBytes",
+      "segmentId": 1,
+      "ticks": 1000100,
+      "channel": "wire/ch/1",
+      "sourceSequence": 1,
+      "rawPayload": {
+        "formatId": "ovl.synthetic.raw.v1",
+        "hex": "0100980b00000000"
+      }
+    },
+    {
+      "appendIndex": 2,
+      "kind": "RawBytes",
+      "segmentId": 1,
+      "ticks": 2000100,
+      "channel": "wire/ch/2",
+      "sourceSequence": 2,
+      "rawPayload": {
+        "formatId": "ovl.synthetic.raw.v1",
+        "hex": "0200e20400000000"
+      }
+    }
+  ],
+  "terminalAppendIndex": 2,
+  "operationalOutcome": "StoppedNormally",
+  "completeness": "Complete",
+  "completenessReasons": [],
+  "expectedDigest": "ovl-evid-1:sha256:1042735209ed65dc13c40d6d41201cda4d11b7592a81e75715fd5f1f7782a398"
+}

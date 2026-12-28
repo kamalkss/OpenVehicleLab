@@ -1,0 +1,83 @@
+{
+  "formatVersion": "ovl.vehicle-def.v1",
+  "definitionId": "ovl.synthetic.demo-sedan-syn2500",
+  "definitionVersion": "1.0.0",
+  "manufacturer": "OpenVehicleLab Synthetic",
+  "model": "Demo Sedan (Synthetic)",
+  "generation": "SYN-GEN1",
+  "modelYearMin": 2010,
+  "modelYearMax": 2015,
+  "market": "UK",
+  "engine": "SYN-2500",
+  "ecuIdentity": "7E8",
+  "calibrationRestriction": null,
+  "diagnosticProtocol": "Synthetic-UDS-Demo",
+  "verificationStatus": "SyntheticFixture",
+  "licenseNotice": "Independently authored synthetic fixture for offline OpenVehicleLab UDS verification (not real OEM or Lexus data).",
+  "signals": [
+    {
+      "signalId": "uds.vvt_intake_cam_actual",
+      "displayName": "VVT Intake Cam Actual Phase (Synthetic)",
+      "vehicleSystem": "Enhanced & Manufacturer Specific",
+      "serviceId": "0x22",
+      "level": 3,
+      "dataIdentifier": "0x1001",
+      "expectedMinPayloadBytes": 2,
+      "byteOffset": 0,
+      "byteLength": 2,
+      "bitOffset": null,
+      "bitLength": null,
+      "isSigned": true,
+      "byteOrder": "BigEndian",
+      "scale": 0.1,
+      "offset": 0,
+      "unit": "deg",
+      "sourceReference": "OVL Synthetic Enhanced UDS Specification (DID 0x1001, signed 16-bit BE * 0.1 deg)",
+      "verificationStatus": "SyntheticFixture",
+      "expectedExamples": [
+        {
+          "responseHex": "621001007D",
+          "expectedValue": 12.5,
+          "note": "+125 * 0.1 = +12.5 deg"
+        },
+        {
+          "responseHex": "621001FFEC",
+          "expectedValue": -2.0,
+          "note": "-20 (two's complement 0xFFEC) * 0.1 = -2.0 deg"
+        }
+      ]
+    },
+    {
+      "signalId": "uds.hp_fuel_rail_target",
+      "displayName": "High-Pressure Fuel Rail Target (Synthetic)",
+      "vehicleSystem": "Enhanced & Manufacturer Specific",
+      "serviceId": "0x22",
+      "level": 3,
+      "dataIdentifier": "0x1002",
+      "expectedMinPayloadBytes": 2,
+      "byteOffset": 0,
+      "byteLength": 2,
+      "bitOffset": null,
+      "bitLength": null,
+      "isSigned": false,
+      "byteOrder": "BigEndian",
+      "scale": 10,
+      "offset": 0,
+      "unit": "kPa",
+      "sourceReference": "OVL Synthetic Enhanced UDS Specification (DID 0x1002, unsigned 16-bit BE * 10 kPa)",
+      "verificationStatus": "SyntheticFixture",
+      "expectedExamples": [
+        {
+          "responseHex": "62100201F4",
+          "expectedValue": 5000,
+          "note": "500 * 10 = 5000 kPa"
+        },
+        {
+          "responseHex": "62100204B0",
+          "expectedValue": 12000,
+          "note": "1200 * 10 = 12000 kPa"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "formatVersion": "ovl.car.v1",
+  "car": "honda-civic-2008-uk",
+  "name": "Honda Civic 2008 (UK)",
+  "manufacturer": "Honda",
+  "model": "Civic",
+  "modelYear": 2008,
+  "sources": [
+    {
+      "id": "owner",
+      "publisher": "Owner of the car",
+      "title": "What the owner said about the car",
+      "document": "Owner statement, not checked against a document",
+      "read": "2026-12-24"
+    }
+  ],
+  "facts": [
+    {
+      "name": "market",
+      "value": "UK",
+      "status": "expected",
+      "sources": [
+        "owner"
+      ]
+    },
+    {
+      "name": "engine",
+      "value": "Mk8, 1.8",
+      "status": "expected",
+      "sources": [
+        "owner"
+      ]
+    }
+  ]
+}

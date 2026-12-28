@@ -1,0 +1,225 @@
+{
+  "formatVersion": "ovl.car-faults.v1",
+  "car": "honda-crv-2015",
+  "version": "honda-crv-2015.v2",
+  "reviewStatus": "CuratedForCar_NotVehicleVerified",
+  "sources": [
+    {
+      "id": "honda-16-011",
+      "publisher": "American Honda",
+      "title": "Service Bulletin 16-011: P0335 and P0339",
+      "document": "https://static.nhtsa.gov/odi/tsbs/2016/SB-10075657-2280.pdf",
+      "revision": "2016-03-18",
+      "read": "2026-12-24",
+      "market": "United States",
+      "appliesTo": "CR-V 2015-2016 and Accord 2013-2016 in listed ranges, US market",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "MakerBulletin",
+      "claim": "A known cause, and which cars"
+    },
+    {
+      "id": "honda-16-053",
+      "publisher": "American Honda",
+      "title": "Service Bulletin 16-053: P1890",
+      "document": "https://static.nhtsa.gov/odi/tsbs/2016/SB-10086143-2280.pdf",
+      "revision": "2016-09-09",
+      "read": "2026-12-24",
+      "market": "United States",
+      "appliesTo": "CR-V 2015-2016 and Accord 2015-2016 with CVT, US market",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "MakerBulletin",
+      "claim": "Meaning and cause of P1890"
+    },
+    {
+      "id": "honda-16-057",
+      "publisher": "American Honda",
+      "title": "Service Bulletin 16-057: 2015 CR-V P1890",
+      "document": "https://static.nhtsa.gov/odi/tsbs/2016/SB-10086144-2280.pdf",
+      "revision": "2016-09-09",
+      "read": "2026-12-24",
+      "market": "United States",
+      "appliesTo": "CR-V 2015 with CVT, US market",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "MakerBulletin",
+      "claim": "Meaning and cause of P1890"
+    },
+    {
+      "id": "delaware-dmv",
+      "publisher": "Delaware Division of Motor Vehicles",
+      "title": "On-Board Diagnostic Trouble Codes",
+      "document": "https://www.dmv.de.gov/vehicleservices/inspections/pdfs/dtc_list.pdf",
+      "revision": "2004-02-26",
+      "read": "2026-12-24",
+      "market": "United States",
+      "appliesTo": "Fault codes with a general meaning; not checked for any single car",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "CodeDefinition",
+      "claim": "Meaning of the code"
+    },
+    {
+      "id": "hella-p",
+      "publisher": "HELLA",
+      "title": "List of P codes",
+      "document": "https://www.hella.com/hotsecdocs/OBDII/dtc_db/codelists/en_p-codes.htm",
+      "revision": "no date given",
+      "read": "2026-12-24",
+      "market": "International",
+      "appliesTo": "Fault codes with a general meaning; not checked for any single car",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "CodeDefinition",
+      "claim": "Meaning of the code"
+    },
+    {
+      "id": "ovl-guidance",
+      "publisher": "OpenVehicleLab",
+      "title": "General workshop hints of this project",
+      "document": "Our own words: possible causes, first checks and safety notes. Not a document about your car, and not checked by a car maker",
+      "revision": "2026-12",
+      "read": "2026-12-24",
+      "market": "International",
+      "appliesTo": "Petrol cars in general",
+      "access": "Written for this project",
+      "claimType": "DiagnosticProcedure",
+      "claim": "Possible causes and first checks"
+    }
+  ],
+  "faults": [
+    {
+      "code": "P0335",
+      "title": "Crankshaft position sensor: signal fault",
+      "meaning": "The computer gets no good signal from the sensor that measures engine speed and piston position.",
+      "scope": "Same meaning on every car that uses this code. How the computer tests it, and its limits, differ per car. Honda wrote about this code for US market cars, among them some CR-Vs of 2015 and 2016, chosen by chassis number. A car for another country may not be meant.",
+      "possibleCauses": [
+        "Damaged wire or plug",
+        "Faulty sensor",
+        "Damaged signal ring"
+      ],
+      "parts": [
+        "Crankshaft position sensor",
+        "Its plug and wires",
+        "Signal ring on the crankshaft"
+      ],
+      "relatedSensors": [
+        "obd.engine_speed",
+        "obd.timing_advance",
+        "obd.control_module_voltage"
+      ],
+      "whenToTest": [
+        "While starting, and with a warm engine"
+      ],
+      "supports": [
+        "Engine turns but shows no speed and does not start"
+      ],
+      "speaksAgainst": [
+        "Engine speed is steady in every condition"
+      ],
+      "stillNeeded": [
+        "The wiring diagram and test values of the car maker",
+        "The sensor signal on an oscilloscope"
+      ],
+      "firstChecks": [
+        "Have the plug of the crankshaft sensor checked for corrosion first: Honda names corrosion between the engine wiring and this sensor as a cause.",
+        "Look at the plug and the wires for damage, corrosion, oil or water before buying a part.",
+        "While starting, look whether the app shows an engine speed."
+      ],
+      "safety": [
+        "The engine may stop without warning or fail to start."
+      ],
+      "sources": [
+        "honda-16-011",
+        "delaware-dmv",
+        "hella-p",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "code": "P0339",
+      "title": "Crankshaft position sensor: signal comes and goes",
+      "meaning": "The signal of the crankshaft sensor drops out now and then.",
+      "scope": "Same meaning on every car that uses this code. How the computer tests it, and its limits, differ per car. Honda wrote about this code for US market cars, among them some CR-Vs of 2015 and 2016, chosen by chassis number. A car for another country may not be meant.",
+      "possibleCauses": [
+        "Loose or corroded plug",
+        "Wire rubs or breaks when it moves",
+        "Sensor fails when hot"
+      ],
+      "parts": [
+        "Crankshaft position sensor",
+        "Its plug and wires",
+        "Signal ring on the crankshaft"
+      ],
+      "relatedSensors": [
+        "obd.engine_speed",
+        "obd.timing_advance",
+        "obd.control_module_voltage"
+      ],
+      "whenToTest": [
+        "While starting, and with a warm engine"
+      ],
+      "supports": [
+        "Engine cuts out for a moment, often when hot"
+      ],
+      "stillNeeded": [
+        "The wiring diagram and test values of the car maker",
+        "The sensor signal on an oscilloscope"
+      ],
+      "firstChecks": [
+        "Have the plug of the crankshaft sensor checked for corrosion first: Honda names corrosion between the engine wiring and this sensor as a cause.",
+        "Look at the plug and the wires for damage, corrosion, oil or water before buying a part.",
+        "Record a drive and look for short gaps in the engine speed."
+      ],
+      "safety": [
+        "The engine may stop without warning or fail to start."
+      ],
+      "sources": [
+        "honda-16-011",
+        "delaware-dmv",
+        "hella-p",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "code": "P1890",
+      "title": "CVT gearbox: speed control fault",
+      "meaning": "The computer found a fault in how the CVT, the automatic gearbox with a belt, controls its speed. Honda describes engine speed that rises suddenly at motorway speed because the belt slips.",
+      "scope": "A Honda maker code. The Honda documents are about US market CR-Vs of 2015 and 2016 and Accords with a CVT. It does not apply to a car with a manual gearbox or a normal automatic.",
+      "possibleCauses": [
+        "A wrong learned value in the computer, which Honda corrects with a software update",
+        "Belt or gearbox already damaged by slipping",
+        "Low, old or wrong gearbox oil"
+      ],
+      "parts": [
+        "CVT gearbox and its oil",
+        "Software of the engine computer"
+      ],
+      "relatedSensors": [
+        "obd.engine_speed",
+        "obd.vehicle_speed",
+        "obd.control_module_voltage"
+      ],
+      "whenToTest": [
+        "Warm gearbox at a steady motorway speed"
+      ],
+      "supports": [
+        "Engine speed rises suddenly while the vehicle speed stays the same"
+      ],
+      "speaksAgainst": [
+        "The car has no CVT"
+      ],
+      "stillNeeded": [
+        "Whether a Honda dealer has an update or campaign for this chassis number"
+      ],
+      "firstChecks": [
+        "Check which gearbox the car has.",
+        "Ask a Honda dealer whether the software update for this code applies to the car and was done."
+      ],
+      "safety": [
+        "The car can lose drive on a fast road. Avoid motorways until it is checked."
+      ],
+      "sources": [
+        "honda-16-053",
+        "honda-16-057",
+        "ovl-guidance"
+      ]
+    }
+  ]
+}

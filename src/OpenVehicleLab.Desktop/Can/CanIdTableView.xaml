@@ -1,0 +1,79 @@
+<UserControl x:Class="OpenVehicleLab.Desktop.Can.CanIdTableView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:can="clr-namespace:OpenVehicleLab.Desktop.Can">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Margin="0,0,0,4" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"
+                   Text="Each byte is compared with the frame before of the same identifier:  ▲ higher   ▼ lower   + new byte   grey: unchanged.  A change or a silent identifier is not a fault by itself."/>
+        <DataGrid x:Name="IdGrid" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" CanUserAddRows="False"
+                  SelectionMode="Single" SelectionChanged="IdSelected" AutomationProperties.Name="CAN identifiers with their latest bytes">
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding Row.AccessibleName}"/>
+                </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Bus" Binding="{Binding Row.Key.BusId}"/>
+                <DataGridTextColumn Header="ID" Binding="{Binding Row.IdText}" SortMemberPath="Row.Key.CanId"/>
+                <DataGridTextColumn Header="Format" Binding="{Binding Row.Format}"/>
+                <DataGridTextColumn Header="DLC" Binding="{Binding Row.DlcText}" SortMemberPath="Row.Dlc"/>
+                <DataGridTextColumn Header="Count" Binding="{Binding Row.CountText}" SortMemberPath="Row.Count"/>
+                <DataGridTextColumn Header="Observed rate" Binding="{Binding Row.RateText}" MaxWidth="190"/>
+                <DataGridTemplateColumn Header="State" SortMemberPath="Row.Activity" Width="190">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock x:Name="State" Text="{Binding Row.ActivityText}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Row.ActivityText}"/>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding Row.Activity}" Value="{x:Static can:CanIdActivity.Silent}">
+                                    <Setter TargetName="State" Property="Foreground" Value="{DynamicResource Caution}"/>
+                                    <Setter TargetName="State" Property="FontWeight" Value="SemiBold"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Row.Activity}" Value="{x:Static can:CanIdActivity.Unknown}">
+                                    <Setter TargetName="State" Property="Foreground" Value="{DynamicResource Muted}"/>
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Latest bytes" Width="*" MinWidth="300">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ItemsControl ItemsSource="{Binding Row.Bytes}" Focusable="False">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type can:CanByteCell}">
+                                        <Border x:Name="Cell" Width="35" Padding="3,1" Margin="0,0,2,0" CornerRadius="3" ToolTip="{Binding AccessibleName}">
+                                            <TextBlock x:Name="Byte" Text="{Binding Text}" FontFamily="Cascadia Mono, Consolas"
+                                                       AutomationProperties.Name="{Binding AccessibleName}"/>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding Change}" Value="{x:Static can:CanByteChange.Unchanged}">
+                                                <Setter TargetName="Byte" Property="Foreground" Value="{DynamicResource Muted}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Change}" Value="{x:Static can:CanByteChange.Increased}">
+                                                <Setter TargetName="Cell" Property="Background" Value="{DynamicResource GoodSoft}"/>
+                                                <Setter TargetName="Byte" Property="Foreground" Value="{DynamicResource Good}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Change}" Value="{x:Static can:CanByteChange.Decreased}">
+                                                <Setter TargetName="Cell" Property="Background" Value="{DynamicResource FaultSoft}"/>
+                                                <Setter TargetName="Byte" Property="Foreground" Value="{DynamicResource Fault}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Change}" Value="{x:Static can:CanByteChange.Added}">
+                                                <Setter TargetName="Cell" Property="Background" Value="{DynamicResource InfoSoft}"/>
+                                                <Setter TargetName="Byte" Property="Foreground" Value="{DynamicResource Info}"/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

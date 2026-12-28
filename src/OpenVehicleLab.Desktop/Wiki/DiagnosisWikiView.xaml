@@ -1,0 +1,75 @@
+<UserControl x:Class="OpenVehicleLab.Desktop.Wiki.DiagnosisWikiView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320"/>
+            <ColumnDefinition Width="12"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <DockPanel Grid.Column="0">
+            <TextBlock DockPanel.Dock="Top" Text="Search guides, fault codes and sensors. Everything is on this PC." TextWrapping="Wrap" Margin="0,0,0,4"/>
+            <TextBox x:Name="SearchBox" DockPanel.Dock="Top" AutomationProperties.Name="Search the diagnosis wiki" Padding="6,4" TextChanged="SearchChanged"/>
+            <CheckBox x:Name="RelevantOnly" DockPanel.Dock="Top" Content="Only what is relevant to this recording" Margin="0,6,0,6" Click="RelevantClicked"/>
+            <TextBlock x:Name="CountText" DockPanel.Dock="Bottom" Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,4,0,0"/>
+            <ListBox x:Name="Results" AutomationProperties.Name="Search results" SelectionChanged="ResultChosen"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="2,3">
+                            <TextBlock Text="{Binding Title}" TextWrapping="Wrap" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Subtitle}" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource Muted}"/>
+                            <TextBlock Text="{Binding Tag}" FontSize="11" Foreground="{DynamicResource Caution}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsRelevantToRecording}" Value="False">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+        <Border Grid.Column="2" Padding="16" CornerRadius="8" BorderThickness="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}">
+            <ScrollViewer x:Name="ArticleScroll" VerticalScrollBarVisibility="Auto">
+                <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                    <TextBlock x:Name="TitleText" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" Text="Choose a guide, a code or a sensor"/>
+                    <TextBlock x:Name="SubtitleText" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+                    <Button x:Name="PlotButton" Content="Plot related sensors in Replay" HorizontalAlignment="Left" Margin="0,8,0,0" Padding="9,5"
+                            Visibility="Collapsed" Click="PlotClicked"/>
+                    <ItemsControl x:Name="Sections" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="0,12,0,0">
+                                    <TextBlock Text="{Binding Heading}" FontWeight="Bold" TextWrapping="Wrap"/>
+                                    <ItemsControl ItemsSource="{Binding Lines}" Focusable="False">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,3,0,0"/></DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Border x:Name="SafetyBox" Margin="0,14,0,0" Padding="10" CornerRadius="6" BorderThickness="1" Visibility="Collapsed"
+                            Background="{DynamicResource CautionSoft}" BorderBrush="{DynamicResource CautionLine}">
+                        <StackPanel>
+                            <TextBlock Text="Safety" FontWeight="Bold" Foreground="{DynamicResource Caution}"/>
+                            <ItemsControl x:Name="SafetyList" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,3,0,0"/></DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock x:Name="FooterText" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource Muted}" Margin="0,14,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

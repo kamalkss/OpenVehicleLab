@@ -1,0 +1,50 @@
+{
+  "formatVersion": "ovl.car.v1",
+  "car": "lexus-is250-2011",
+  "name": "Lexus IS250 2011",
+  "manufacturer": "Lexus",
+  "model": "IS250",
+  "modelYear": 2011,
+  "sources": [
+    {
+      "id": "owner",
+      "publisher": "Owner of the car",
+      "title": "What the owner said about the car",
+      "document": "Owner statement, not checked against a document",
+      "read": "2026-12-24"
+    },
+    {
+      "id": "project",
+      "publisher": "OpenVehicleLab",
+      "title": "Car profiles, version 1",
+      "document": "vehicle-profiles/car-profiles.v1.txt",
+      "read": "2026-12-24"
+    }
+  ],
+  "facts": [
+    {
+      "name": "market",
+      "value": "UK",
+      "status": "expected",
+      "sources": [
+        "owner"
+      ]
+    },
+    {
+      "name": "engine",
+      "value": "4GR-FSE",
+      "status": "expected",
+      "sources": [
+        "owner"
+      ]
+    },
+    {
+      "name": "connection",
+      "value": "ISO 15765-4 CAN, 500 kbit/s, 11-bit",
+      "status": "expected",
+      "sources": [
+        "project"
+      ]
+    }
+  ]
+}

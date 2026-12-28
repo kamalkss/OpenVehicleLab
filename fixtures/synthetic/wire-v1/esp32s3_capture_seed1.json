@@ -1,0 +1,40 @@
+{
+  "schema": "ovl.synthetic.capture.oracle.v1",
+  "generator": "SplitMix64",
+  "seed": 1,
+  "source_id": "ovl.adapter.wire.usb-serial",
+  "source_version": "1.0.0",
+  "generator_id": "ovl.firmware.synthetic-producer",
+  "generator_version": "1.0",
+  "scenario_id": "usb-synthetic-two-observation-capture",
+  "scenario_version": "1.0",
+  "format_id": "ovl.synthetic.raw.v1",
+  "clock": {
+    "boot_id_hex": "0102030405060708",
+    "tick_frequency_hz": 1000000,
+    "resolution_ticks": 1,
+    "observation_ticks": [1100, 2100],
+    "terminal_tick": 3100
+  },
+  "wire_hex": "02010201021401010a08070605040302010101010101010102640101010101010440420f010101010201010101010101020102010580b8132c0002010202021401010a080706050403020102010101010101034c040101010101020101010101010102010201020103310b01010105e454847a0002010202021401010a0807060504030201030101010101010334080101010101020201010101010102020201020203c30401010105ee4c53e50002010203021c01010a080706050403020104010101010101031c0c01010101010202010101010101010101010101010102010101020301010101010105c119ac2000",
+  "observations": [
+    {
+      "sequence": 1,
+      "channel_id": 1,
+      "raw_hex": "0100310b00000000",
+      "signal_id": "synthetic.engine_speed",
+      "unit": "rpm",
+      "mantissa": 14325,
+      "scale_exponent": -1
+    },
+    {
+      "sequence": 2,
+      "channel_id": 2,
+      "raw_hex": "0200c30400000000",
+      "signal_id": "synthetic.coolant_temp",
+      "unit": "degC",
+      "mantissa": 819,
+      "scale_exponent": -1
+    }
+  ]
+}

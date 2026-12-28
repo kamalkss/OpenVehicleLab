@@ -1,0 +1,86 @@
+<UserControl x:Class="OpenVehicleLab.Desktop.Controls.Chrome.SessionContextStrip"
+             x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:chrome="clr-namespace:OpenVehicleLab.Desktop.Controls.Chrome"
+             Focusable="False"
+             FontSize="12">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/OpenVehicleLab.Desktop;component/Themes/Icons.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="PillHost" TargetType="Label">
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Margin" Value="0,2,8,2"/>
+                <Setter Property="MinHeight" Value="32"/>
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+            </Style>
+            <Style x:Key="PillButton" TargetType="Button">
+                <Setter Property="MinHeight" Value="32"/>
+                <Setter Property="MaxWidth" Value="420"/>
+                <Setter Property="Margin" Value="0,2,8,2"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Ring" BorderThickness="2" BorderBrush="Transparent" CornerRadius="8">
+                                <Border x:Name="Body" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                        BorderThickness="1" CornerRadius="6" Padding="8,0">
+                                    <ContentPresenter VerticalAlignment="Center"/>
+                                </Border>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Body" Property="BorderThickness" Value="2"/>
+                                    <Setter TargetName="Body" Property="Padding" Value="7,0"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource Focus}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <StackPanel>
+        <WrapPanel>
+            <Label x:Name="OriginPill" Style="{StaticResource PillHost}">
+                <Grid>
+                    <Rectangle x:Name="OriginFrame" Margin="2" RadiusX="6" RadiusY="6"/>
+                    <StackPanel Orientation="Horizontal" Margin="10,0" VerticalAlignment="Center">
+                        <chrome:ChromeIcon x:Name="OriginIcon" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="OriginText" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Label>
+            <Label x:Name="ModePill" Style="{StaticResource PillHost}">
+                <Grid>
+                    <Rectangle x:Name="ModeFrame" Margin="2" RadiusX="6" RadiusY="6" StrokeThickness="1"/>
+                    <StackPanel Orientation="Horizontal" Margin="10,0" VerticalAlignment="Center">
+                        <chrome:ChromeIcon x:Name="ModeIcon" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="ModeText" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Label>
+            <Button x:Name="CompletenessButton" Style="{StaticResource PillButton}" Click="CompletenessButton_Click">
+                <DockPanel>
+                    <chrome:ChromeIcon x:Name="CompletenessIcon" Margin="0,0,6,0"/>
+                    <TextBlock x:Name="CompletenessText" FontWeight="Bold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+            </Button>
+        </WrapPanel>
+        <!-- Warnings are never trimmed: the full wording must stay on screen. -->
+        <Border x:Name="WarningLine" CornerRadius="4" Padding="8,3" Margin="0,2,0,0">
+            <DockPanel>
+                <chrome:ChromeIcon x:Name="WarningIcon" Margin="0,0,6,0" VerticalAlignment="Top"/>
+                <TextBlock x:Name="WarningMessage" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            </DockPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

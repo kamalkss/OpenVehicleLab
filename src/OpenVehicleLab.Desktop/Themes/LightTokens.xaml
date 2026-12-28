@@ -1,0 +1,66 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    mc:Ignorable="po">
+    <!-- Light Workshop. LightTokens.xaml and DarkTokens.xaml define the same keys. -->
+
+    <!-- Base surfaces and text -->
+    <SolidColorBrush x:Key="Page" Color="#F3F5F7" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Surface" Color="#FFFFFF" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Line" Color="#D5DDE5" po:Freeze="True"/>
+    <SolidColorBrush x:Key="ControlLine" Color="#B4C0CC" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Hover" Color="#EEF3F6" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Ink" Color="#17222D" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Muted" Color="#4F6070" po:Freeze="True"/>
+    <SolidColorBrush x:Key="SurfaceElevated" Color="#FFFFFF" po:Freeze="True"/>
+    <SolidColorBrush x:Key="SurfaceRecessed" Color="#F7F9FB" po:Freeze="True"/>
+    <SolidColorBrush x:Key="GridLineSubtle" Color="#E4EAF0" po:Freeze="True"/>
+
+    <!-- Accent and focus. OnTeal is the text drawn on a Teal or TealDeep fill. -->
+    <SolidColorBrush x:Key="Teal" Color="#0A6C63" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TealDeep" Color="#08554E" po:Freeze="True"/>
+    <SolidColorBrush x:Key="TealSoft" Color="#E2F3F0" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OnTeal" Color="#FFFFFF" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Focus" Color="#0078D4" po:Freeze="True"/>
+    <SolidColorBrush x:Key="FocusSoft" Color="#D6EBFF" po:Freeze="True"/>
+
+    <!-- Status -->
+    <SolidColorBrush x:Key="Caution" Color="#8A4B00" po:Freeze="True"/>
+    <SolidColorBrush x:Key="CautionSoft" Color="#FDF0D5" po:Freeze="True"/>
+    <SolidColorBrush x:Key="CautionLine" Color="#E9A23B" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Good" Color="#0B6B45" po:Freeze="True"/>
+    <SolidColorBrush x:Key="GoodSoft" Color="#E6F6EE" po:Freeze="True"/>
+    <SolidColorBrush x:Key="GoodLine" Color="#7FCBA8" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Fault" Color="#B42318" po:Freeze="True"/>
+    <SolidColorBrush x:Key="FaultSoft" Color="#FDECEA" po:Freeze="True"/>
+    <SolidColorBrush x:Key="FaultLine" Color="#F1A9A0" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Info" Color="#1E3A8A" po:Freeze="True"/>
+    <SolidColorBrush x:Key="InfoSoft" Color="#EAF1FD" po:Freeze="True"/>
+    <SolidColorBrush x:Key="InfoLine" Color="#B9CDF3" po:Freeze="True"/>
+
+    <!-- Truthful data states: missing, stale, unsupported and undecoded never look like a valid value. -->
+    <SolidColorBrush x:Key="StateValid" Color="#0B6B45" po:Freeze="True"/>
+    <SolidColorBrush x:Key="StateStale" Color="#7A5200" po:Freeze="True"/>
+    <SolidColorBrush x:Key="StateStaleSoft" Color="#FBF3DC" po:Freeze="True"/>
+    <SolidColorBrush x:Key="StateMissing" Color="#5B6877" po:Freeze="True"/>
+    <SolidColorBrush x:Key="StateMissingHatch" Color="#B4C0CC" po:Freeze="True"/>
+    <SolidColorBrush x:Key="StateUnsupported" Color="#64748B" po:Freeze="True"/>
+    <SolidColorBrush x:Key="StateUndecoded" Color="#0E6E8C" po:Freeze="True"/>
+
+    <!-- Provenance badges -->
+    <SolidColorBrush x:Key="OriginSynthetic" Color="#155E75" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OriginSyntheticSoft" Color="#E0F2F7" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OriginImport" Color="#475569" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OriginImportSoft" Color="#E8EDF3" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OriginPhysical" Color="#9A3412" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OriginPhysicalSoft" Color="#FCEBE0" po:Freeze="True"/>
+
+    <!-- Telemetry series and chart markers -->
+    <SolidColorBrush x:Key="Series1" Color="#1D4ED8" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Series2" Color="#047857" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Series3" Color="#A16207" po:Freeze="True"/>
+    <SolidColorBrush x:Key="Series4" Color="#0E7490" po:Freeze="True"/>
+    <SolidColorBrush x:Key="GapMarker" Color="#D97706" po:Freeze="True"/>
+    <SolidColorBrush x:Key="InvalidMarker" Color="#DC2626" po:Freeze="True"/>
+</ResourceDictionary>

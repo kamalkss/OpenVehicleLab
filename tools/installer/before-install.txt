@@ -1,0 +1,13 @@
+PLEASE READ BEFORE YOU INSTALL
+
+OpenVehicleLab is an experimental research tool. It is not certified automotive equipment and it does not replace a mechanic.
+
+- It has been tested with pretend adapters on a computer. No real car has passed any of the project's safety checks.
+- Installing it connects to nothing. It reads a car only after you choose an adapter, tick two boxes and press Allow.
+- It only reads. It does not clear fault codes or change anything in the car. Asking the car for data still sends messages to it.
+- Read your car only when it is parked, with the handbrake on. Never use the app while driving.
+- It never tells you that a car is healthy.
+
+You can try it without a car: open the app and choose the demo.
+
+Free for noncommercial use. Using it to make money, for example in a garage, needs a paid licence from the owner first.

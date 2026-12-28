@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>OpenVehicleLab.Adapters.Wire.Tests</AssemblyName>
+    <RootNamespace>OpenVehicleLab.Adapters.Wire.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\OpenVehicleLab.Adapters.Wire\OpenVehicleLab.Adapters.Wire.csproj" />
+    <ProjectReference Include="..\..\src\OpenVehicleLab.Cli\OpenVehicleLab.Cli.csproj" />
+    <ProjectReference Include="..\..\src\OpenVehicleLab.Core\OpenVehicleLab.Core.csproj" />
+    <ProjectReference Include="..\..\src\OpenVehicleLab.Protocol\OpenVehicleLab.Protocol.csproj" />
+    <ProjectReference Include="..\..\src\OpenVehicleLab.Storage.Sqlite\OpenVehicleLab.Storage.Sqlite.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="OpenVehicleLab.RepositoryRoot" Value="$(MSBuildThisFileDirectory)../../" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\TestSupport\BinaryProcessRunner.cs" Link="TestSupport\BinaryProcessRunner.cs" />
+    <Compile Include="..\TestSupport\BinaryProcessResult.cs" Link="TestSupport\BinaryProcessResult.cs" />
+    <Compile Include="..\TestSupport\PretendCarBench.cs" Link="TestSupport\PretendCarBench.cs" />
+  </ItemGroup>
+</Project>

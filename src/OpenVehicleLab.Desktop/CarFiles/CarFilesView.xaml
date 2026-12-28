@@ -1,0 +1,23 @@
+<UserControl x:Class="OpenVehicleLab.Desktop.CarFiles.CarFilesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="Your car" Style="{DynamicResource ScreenTitle}" Margin="0,0,0,4" />
+        <WrapPanel Margin="0,0,0,4">
+            <ComboBox x:Name="CarChoice" AutomationProperties.Name="Your car" MinWidth="230" Margin="0,0,10,4" Padding="6,4" VerticalAlignment="Center" SelectionChanged="CarChoice_SelectionChanged" />
+            <TextBlock x:Name="ChoiceText" VerticalAlignment="Center" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,0,0,4" />
+        </WrapPanel>
+        <Border x:Name="Card" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock x:Name="FactsText" TextWrapping="Wrap" Foreground="{DynamicResource Ink}" />
+                <TextBlock Text="Your own notes" Style="{DynamicResource SectionTitle}" Margin="0,10,0,2" />
+                <TextBlock x:Name="NotesText" TextWrapping="Wrap" Foreground="{DynamicResource Ink}" />
+                <TextBlock x:Name="LimitsText" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,6,0,0" />
+                <WrapPanel Margin="0,10,0,0">
+                    <Button x:Name="FolderButton" Content="Open my car folder" Padding="9,5" Margin="0,0,6,4" Click="FolderButton_Click" ToolTip="Makes a folder on this PC for your own notes about this car, and opens it." />
+                    <Button x:Name="ReadAgainButton" Content="Read my files again" Padding="9,5" Margin="0,0,6,4" Click="ReadAgainButton_Click" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

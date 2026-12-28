@@ -1,0 +1,6 @@
+# Car profiles, version 1 (CAR-03). Status may be only "expected-unconfirmed" or "blocked".
+# Nothing here is verified for the exact car. CAR-00 confirms each row.
+# id | market | protocol | bitrate | id bits | socket CAN pins | read table | status
+lexus-is250-2011 | UK RHD | ISO 15765-4 CAN | 500000 | 11 | 6,14 | car-read.v3 | expected-unconfirmed
+honda-crv-2015 | market unknown | ISO 15765-4 CAN | 500000 | 29 | 6,14 | car-read.v3 | expected-unconfirmed
+honda-civic-2008-uk | UK | unknown | - | - | - | none | blocked

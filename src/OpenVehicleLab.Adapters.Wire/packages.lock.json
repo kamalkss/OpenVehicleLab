@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "openvehiclelab.core": {
+        "type": "Project"
+      },
+      "openvehiclelab.protocol": {
+        "type": "Project"
+      }
+    }
+  }
+}

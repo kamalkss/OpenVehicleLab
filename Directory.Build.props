@@ -1,0 +1,33 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Keep offline/unreachable audit (NU1900) and low/moderate advisories (NU1901-1902) as warnings; High (NU1903) and Critical (NU1904) fail the build -->
+    <WarningsNotAsErrors>NU1900;NU1901;NU1902</WarningsNotAsErrors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <!-- The car build of the Desktop and its tests restores other packages and compiles other files, so it gets its own
+       output folders and leaves the ordinary ones untouched. A build that names an artifacts path, as the installer does,
+       already has its own. -->
+  <PropertyGroup Condition="'$(OvlCar)' == 'true' And '$(ArtifactsPath)' == '' And $(MSBuildProjectName.StartsWith('OpenVehicleLab.Desktop'))">
+    <BaseIntermediateOutputPath>obj\car\</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin\car\</BaseOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <!-- tools/build-installer.ps1 publishes for one processor, which would add to the committed lock files. -->
+  <PropertyGroup Condition="'$(OvlInstaller)' == 'true'">
+    <NuGetLockFilePath>$(ArtifactsPath)\locks\$(MSBuildProjectName).json</NuGetLockFilePath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(CI)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+</Project>

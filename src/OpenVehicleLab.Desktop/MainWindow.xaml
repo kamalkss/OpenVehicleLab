@@ -1,0 +1,906 @@
+<Window x:Class="OpenVehicleLab.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:local="clr-namespace:OpenVehicleLab.Desktop"
+        xmlns:chrome="clr-namespace:OpenVehicleLab.Desktop.Controls.Chrome"
+        xmlns:charts="clr-namespace:OpenVehicleLab.Desktop.Controls.Charts"
+        xmlns:topology="clr-namespace:OpenVehicleLab.Desktop.Topology"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:findings="clr-namespace:OpenVehicleLab.Desktop.Findings"
+        xmlns:diary="clr-namespace:OpenVehicleLab.Desktop.Diary"
+        xmlns:trends="clr-namespace:OpenVehicleLab.Desktop.Trends"
+        xmlns:sensors="clr-namespace:OpenVehicleLab.Desktop.Sensors"
+        xmlns:start="clr-namespace:OpenVehicleLab.Desktop.Start"
+        xmlns:checkup="clr-namespace:OpenVehicleLab.Desktop.CheckUp"
+        xmlns:carfiles="clr-namespace:OpenVehicleLab.Desktop.CarFiles"
+        xmlns:baselines="clr-namespace:OpenVehicleLab.Desktop.Baselines"
+        xmlns:discovery="clr-namespace:OpenVehicleLab.Desktop.Discovery"
+        xmlns:schematics="clr-namespace:OpenVehicleLab.Desktop.Schematics"
+        xmlns:wiki="clr-namespace:OpenVehicleLab.Desktop.Wiki"
+        Title="OpenVehicleLab — Local Automotive Diagnostic Workbench"
+        Icon="pack://application:,,,/OpenVehicleLab.Desktop;component/Assets/OpenVehicleLab.ico"
+        Width="1360"
+        Height="860"
+        MinWidth="1020"
+        MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Page}"
+        Foreground="{DynamicResource Ink}"
+        FontFamily="Segoe UI"
+        FontSize="13">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border x:Name="HeaderToolbarBorder" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="12,8,4,4">
+            <DockPanel>
+                <Border x:Name="LinkStateChip" DockPanel.Dock="Right" VerticalAlignment="Top" Margin="8,0,6,4" Padding="12,0" MinHeight="32"
+                        Background="{DynamicResource Surface}" BorderBrush="{DynamicResource ControlLine}" BorderThickness="1" CornerRadius="6">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="LinkStateText" Text="OFFLINE" FontWeight="Bold" Foreground="{DynamicResource TealDeep}" />
+                        <TextBlock x:Name="LinkDetailText" Text="No hardware" FontSize="11" Foreground="{DynamicResource Muted}" />
+                    </StackPanel>
+                </Border>
+                <Button x:Name="ViewModeButton" DockPanel.Dock="Right" VerticalAlignment="Top" Margin="8,0,0,4" Content="Simple view" Click="ViewModeButton_Click" />
+                <Button x:Name="ThemeToggleButton" DockPanel.Dock="Right" VerticalAlignment="Top" Margin="8,0,0,4" MinWidth="60" Content="Dark"
+                        AutomationProperties.Name="Toggle color theme" ToolTip="Switch to the dark theme" Click="ThemeToggleButton_Click" />
+                <WrapPanel>
+                    <TextBlock x:Name="CarText" VerticalAlignment="Center" Margin="4,0,14,4" FontWeight="SemiBold" Visibility="Collapsed" />
+                    <Button x:Name="OpenWorkspaceButton" Content="Open workspace…" Style="{StaticResource Primary}" Margin="0,0,6,4" Click="OpenWorkspaceButton_Click" />
+                    <ToggleButton x:Name="OpenMenuButton" Content="Open" Style="{StaticResource MenuToggle}" Margin="0,0,6,4" AutomationProperties.Name="Open SQLite or CSV"/>
+                    <Popup x:Name="OpenMenu" PlacementTarget="{Binding ElementName=OpenMenuButton}" IsOpen="{Binding IsChecked, ElementName=OpenMenuButton}"
+                           StaysOpen="False" AllowsTransparency="True" Opened="HeaderMenu_Opened" PreviewKeyDown="HeaderMenu_PreviewKeyDown">
+                        <Border Style="{StaticResource Card}" Padding="6" Margin="0,2,0,4">
+                            <StackPanel ButtonBase.Click="HeaderMenu_ItemClick">
+                                <Button x:Name="OpenDatabaseButton" Content="Open SQLite…" Margin="0,0,0,4" Click="OpenDatabaseButton_Click" />
+                                <Button x:Name="ImportCsvButton" Content="Import CSV…" Margin="0" Click="ImportCsvButton_Click" />
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                    <ToggleButton x:Name="DemoMenuButton" Content="Demo" Style="{StaticResource MenuToggle}" Margin="0,0,6,4" AutomationProperties.Name="Synthetic demos"/>
+                    <Popup x:Name="DemoMenu" PlacementTarget="{Binding ElementName=DemoMenuButton}" IsOpen="{Binding IsChecked, ElementName=DemoMenuButton}"
+                           StaysOpen="False" AllowsTransparency="True" Opened="HeaderMenu_Opened" PreviewKeyDown="HeaderMenu_PreviewKeyDown">
+                        <Border Style="{StaticResource Card}" Padding="6" Margin="0,2,0,4">
+                            <StackPanel ButtonBase.Click="HeaderMenu_ItemClick">
+                                <Button x:Name="LoadDemoButton" Content="OBD demo" Margin="0,0,0,4" Click="LoadDemoButton_Click" />
+                                <Button x:Name="LoadEnhancedDemoButton" Content="Enhanced demo" Margin="0" Click="LoadEnhancedDemoButton_Click" />
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                    <TextBlock x:Name="RecordingLabel" Text="Session" VerticalAlignment="Center" Margin="4,0,6,4" Foreground="{DynamicResource Muted}"/>
+                    <ComboBox x:Name="SessionSelector" AutomationProperties.Name="Session" Width="190" Margin="0,0,8,4" ToolTip="{Binding SelectedItem.EffectiveDisplayLabel, RelativeSource={RelativeSource Self}}" DisplayMemberPath="EffectiveDisplayLabel" SelectionChanged="SessionSelector_SelectionChanged" />
+                    <TextBlock x:Name="ManualDtcLabel" Text="DTC" VerticalAlignment="Center" Margin="0,0,6,4" Foreground="{DynamicResource Muted}"/>
+                    <TextBox x:Name="ManualDtcInput" AutomationProperties.Name="Manual trouble code" Width="64" Margin="0,0,6,4" MinHeight="32" VerticalContentAlignment="Center" KeyDown="ManualDtcInput_KeyDown" ToolTip="Enter single DTC (e.g. P0171)" />
+                    <Button x:Name="AddManualDtcButton" Content="Add code" Margin="0,0,6,4" Click="AddManualDtcButton_Click" />
+                    <ToggleButton x:Name="CodesMenuButton" Content="Codes" Style="{StaticResource MenuToggle}" Margin="0,0,6,4" AutomationProperties.Name="More manual code actions"/>
+                    <Popup x:Name="CodesMenu" PlacementTarget="{Binding ElementName=CodesMenuButton}" IsOpen="{Binding IsChecked, ElementName=CodesMenuButton}"
+                           StaysOpen="False" AllowsTransparency="True" Opened="HeaderMenu_Opened" PreviewKeyDown="HeaderMenu_PreviewKeyDown">
+                        <Border Style="{StaticResource Card}" Padding="6" Margin="0,2,0,4">
+                            <StackPanel ButtonBase.Click="HeaderMenu_ItemClick">
+                                <Button x:Name="PasteMultiDtcButton" Content="Paste codes…" Margin="0,0,0,4" Click="PasteMultiDtcButton_Click" />
+                                <Button x:Name="ClearManualDtcsButton" Content="Clear manual codes" Margin="0" Click="ClearManualDtcsButton_Click" />
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                    <Button x:Name="ExportReportButton" Content="Export report" Margin="0,0,8,4" IsEnabled="False" ToolTip="Save this recording as a web page with graphs, a table for Excel and a short text" ToolTipService.ShowOnDisabled="True" Click="ExportReportButton_Click" />
+                    <Button x:Name="ExportCaseButton" Content="Export case (.ovlcase.zip)" Margin="0,0,8,4" IsEnabled="False" ToolTip="Save this recording as one file that shows when a part of it was changed" ToolTipService.ShowOnDisabled="True" Click="ExportCaseButton_Click" />
+                    <Button x:Name="VerifyCaseButton" Content="Verify case archive..." Margin="0,0,8,4" ToolTip="Check a case file against its list of files" Click="VerifyCaseButton_Click" />
+                </WrapPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Where the evidence came from, what the window is doing with it, and whether it is whole. -->
+        <Border x:Name="BannerBorder" Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="14,4">
+            <StackPanel>
+                <Border x:Name="ReturnBar" Style="{StaticResource Card}" Padding="10,4" Margin="0,2,0,4" Visibility="Collapsed">
+                    <WrapPanel>
+                        <TextBlock Text="Expert view, opened for the details." VerticalAlignment="Center" Margin="0,2,12,2" TextWrapping="Wrap" />
+                        <Button x:Name="ReturnButton" Style="{StaticResource Primary}" Margin="0,2,8,2" Click="ReturnButton_Click" />
+                        <Button x:Name="StayInExpertButton" Content="Stay in Expert" Margin="0,2,0,2" Click="StayInExpertButton_Click" />
+                    </WrapPanel>
+                </Border>
+                <chrome:SessionContextStrip x:Name="ContextStrip" />
+                <StackPanel x:Name="SessionLine">
+                <WrapPanel x:Name="SessionFacts" Visibility="Collapsed"/>
+                <TextBlock x:Name="SessionBannerText" Text="No SQLite session loaded yet. Enter a manual DTC above or click 'Load Synthetic Demo' / 'Open Workspace...'." Foreground="{DynamicResource Muted}" TextWrapping="Wrap" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Main screens -->
+        <TabControl x:Name="MainTabs" Grid.Row="2" Style="{StaticResource Rail}" SelectionChanged="MainTabs_SelectionChanged">
+            <TabItem x:Name="StartTab" Header="Start" chrome:RailIcon.Data="{DynamicResource IconStart}">
+                <start:StartView x:Name="StartArea" />
+            </TabItem>
+            <TabItem Header="Monitor" chrome:RailIcon.Data="{DynamicResource IconMonitor}" x:Name="MonitorTab">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Border x:Name="MonitorModeArea" Grid.Row="0" Padding="14,10,14,0">
+                        <WrapPanel>
+                            <chrome:SlidingSegmentedBar x:Name="MonitorModeBar" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBlock x:Name="MonitorModeStatusText" VerticalAlignment="Center" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource Muted}" FontWeight="SemiBold"
+                                       Text="Mode: Replay (Recorded SQLite evidence)"/>
+                        </WrapPanel>
+                    </Border>
+                    <local:ReplayMonitor x:Name="Monitor" Grid.Row="1" />
+                    <local:AcquisitionMonitor x:Name="SimulatorMonitor" Grid.Row="1" Visibility="Collapsed" />
+                    <local:CanFrameMonitor x:Name="CanMonitor" Grid.Row="1" Visibility="Collapsed" />
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="CheckUpTab" Header="Check-up" chrome:RailIcon.Data="{DynamicResource IconCheckUp}">
+                <checkup:CheckUpView x:Name="CheckUpArea" />
+            </TabItem>
+            <TabItem x:Name="MapTab" Header="Visual map" chrome:RailIcon.Data="{DynamicResource IconMap}">
+                <schematics:VisualSystemMapView x:Name="SystemMap" />
+            </TabItem>
+            <TabItem x:Name="WikiTab" Header="Wiki" chrome:RailIcon.Data="{DynamicResource IconWiki}">
+                <wiki:DiagnosisWikiView x:Name="Wiki" />
+            </TabItem>
+            <!-- Tab 1: Vehicle Info & Local Vehicle Definitions -->
+            <TabItem x:Name="VehicleTab" Header="Vehicle Info" chrome:RailIcon.Data="{DynamicResource IconVehicle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14">
+                    <StackPanel MaxWidth="980" HorizontalAlignment="Left">
+                        <carfiles:CarFilesView x:Name="CarFilesArea" />
+                        <TextBlock Text="Local Vehicle Applicability Profile" Style="{StaticResource ScreenTitle}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                        <TextBlock Text="Unknown attributes stay unknown. OpenVehicleLab never invents manufacturer DIDs, ECU addresses, calibration limits, or wiring assumptions." Foreground="{DynamicResource Muted}" Margin="0,0,0,10" TextWrapping="Wrap" />
+
+                        <WrapPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Button x:Name="LoadSyntheticProfileButton" Content="Synthetic Demo Sedan (SYN-2500)" Padding="9,5" Margin="0,0,6,4" Click="LoadSyntheticProfileButton_Click" />
+                            <Button x:Name="ResetProfileButton" Content="Reset to Unknown" Padding="9,5" Margin="0,0,6,4" Click="ResetProfileButton_Click" />
+                            <Button x:Name="ApplyProfileButton" Content="Apply Profile to Investigation" Padding="9,5" Style="{StaticResource Primary}" Click="ApplyProfileButton_Click" />
+                        </WrapPanel>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Manufacturer:" VerticalAlignment="Center" Margin="0,4" />
+                            <TextBox x:Name="VehicleManufacturerBox" AutomationProperties.Name="Manufacturer" Grid.Row="0" Grid.Column="1" Margin="0,4" Padding="6,4" />
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Model:" VerticalAlignment="Center" Margin="0,4" />
+                            <TextBox x:Name="VehicleModelBox" AutomationProperties.Name="Model" Grid.Row="1" Grid.Column="1" Margin="0,4" Padding="6,4" />
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Model Year:" VerticalAlignment="Center" Margin="0,4" />
+                            <TextBox x:Name="VehicleYearBox" AutomationProperties.Name="Model year" Grid.Row="2" Grid.Column="1" Margin="0,4" Padding="6,4" />
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Market / Region:" VerticalAlignment="Center" Margin="0,4" />
+                            <TextBox x:Name="VehicleMarketBox" AutomationProperties.Name="Market or region" Grid.Row="3" Grid.Column="1" Margin="0,4" Padding="6,4" />
+
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Engine:" VerticalAlignment="Center" Margin="0,4" />
+                            <TextBox x:Name="VehicleEngineBox" AutomationProperties.Name="Engine" Grid.Row="4" Grid.Column="1" Margin="0,4" Padding="6,4" />
+
+                            <TextBlock Grid.Row="5" Grid.Column="0" Text="Transmission:" VerticalAlignment="Center" Margin="0,4" />
+                            <TextBox x:Name="VehicleTransmissionBox" AutomationProperties.Name="Transmission" Grid.Row="5" Grid.Column="1" Margin="0,4" Padding="6,4" />
+
+                            <TextBlock Grid.Row="6" Grid.Column="0" Text="ECU Identity:" VerticalAlignment="Center" Margin="0,4" />
+                            <TextBox x:Name="VehicleEcuBox" AutomationProperties.Name="ECU identity" Grid.Row="6" Grid.Column="1" Margin="0,4" Padding="6,4" />
+
+                            <TextBlock Grid.Row="7" Grid.Column="0" Text="Diagnostic Protocol:" VerticalAlignment="Center" Margin="0,4" />
+                            <TextBox x:Name="VehicleProtocolBox" AutomationProperties.Name="Diagnostic protocol" Grid.Row="7" Grid.Column="1" Margin="0,4" Padding="6,4" />
+
+                            <TextBlock Grid.Row="8" Grid.Column="0" Text="Applicability Verified:" VerticalAlignment="Center" Margin="0,6" />
+                            <CheckBox x:Name="VehicleVerifiedCheck" Grid.Row="8" Grid.Column="1" VerticalAlignment="Center" Content="Confirmed against official OEM documentation for this exact vehicle &amp; ECU calibration" Margin="0,6" />
+                        </Grid>
+
+                        <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,16">
+                            <TextBlock Text="Privacy Guard: Automatic research queries only use selected non-private fields (year, make, model, engine, market, DTC, signal name). Never store VINs or registration plates in shared profiles." TextWrapping="Wrap" Foreground="{DynamicResource Ink}" />
+                        </Border>
+
+                        <!-- Local Vehicle Definition Pack (JSON) -->
+                        <TextBlock Text="Local Vehicle-Specific Signal Definitions (JSON — ovl.vehicle-def.v1)" Style="{StaticResource ScreenTitle}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                        <TextBlock Text="Validated before decoding enhanced UDS responses. Incompatible or insufficiently identified definitions never produce authoritative sensor readings." Foreground="{DynamicResource Muted}" Margin="0,0,0,8" TextWrapping="Wrap" />
+
+                        <WrapPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <Button x:Name="LoadDefinitionFileButton" Content="Load Definition JSON..." Padding="9,5" Margin="0,0,6,4" Click="LoadDefinitionFileButton_Click" />
+                            <Button x:Name="LoadSyntheticDefinitionButton" Content="Load Synthetic Demo Definition" Padding="9,5" Margin="0,0,6,4" Style="{StaticResource Primary}" Click="LoadSyntheticDefinitionButton_Click" />
+                            <Button x:Name="ClearDefinitionButton" Content="Clear Definition" Padding="9,5" Click="ClearDefinitionButton_Click" />
+                        </WrapPanel>
+
+                        <Border x:Name="VehicleDefStatusBorder" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,8">
+                            <StackPanel>
+                                <TextBlock x:Name="VehicleDefStatusText" Text="No local vehicle definition pack loaded." FontWeight="SemiBold" Foreground="{DynamicResource Ink}" TextWrapping="Wrap" />
+                                <TextBlock x:Name="VehicleDefValidationText" Text="Load an independently specified JSON pack to validate byte layout, units, examples, and vehicle applicability." Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <DataGrid x:Name="VehicleDefinitionSignalsGrid"
+                                  Height="175"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Signal ID" Binding="{Binding SignalId}" Width="195" MinWidth="130" FontWeight="SemiBold" />
+                                <DataGridTextColumn Header="Name" Binding="{Binding DisplayName}" Width="210" MinWidth="130" />
+                                <DataGridTextColumn Header="Service / DID" Binding="{Binding ServiceAndDid}" Width="115" MinWidth="115" />
+                                <DataGridTextColumn Header="Layout" Binding="{Binding LayoutSummary}" Width="140" MinWidth="130" />
+                                <DataGridTextColumn Header="Scale / Offset" Binding="{Binding ScalingSummary}" Width="115" MinWidth="115" />
+                                <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="55" MinWidth="55" />
+                                <DataGridTextColumn Header="Verif." Binding="{Binding VerificationStatus}" Width="95" MinWidth="95" />
+                                <DataGridTextColumn Header="Source" Binding="{Binding SourceReference}" Width="*" MinWidth="140" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Tab 2: Fault Codes -->
+            <TabItem x:Name="FaultTab" Header="Fault Codes" chrome:RailIcon.Data="{DynamicResource IconFault}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Padding="0,14,0,0">
+                <Grid Margin="14,0" Height="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" MinHeight="500">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1.2*" />
+                        <RowDefinition Height="5" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.15*" />
+                            <ColumnDefinition Width="5" />
+                            <ColumnDefinition Width="1.45*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Reported + Manual DTC List -->
+                        <DockPanel Grid.Column="0">
+                            <WrapPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock Text="Reported &amp; Manual Diagnostic Trouble Codes" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                <Button x:Name="JumpToDtcEvidenceButton" Content="View Original Response" Padding="8,3" Margin="12,0,0,0" FontSize="12" Click="JumpToDtcEvidenceButton_Click" />
+                            </WrapPanel>
+                            <DataGrid x:Name="FaultCodesGrid"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      SelectionMode="Single"
+                                      SelectionChanged="FaultCodesGrid_SelectionChanged"
+                                      CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Code" Binding="{Binding DisplayCode}" Width="85" MinWidth="85" FontWeight="SemiBold" />
+                                    <DataGridTextColumn Header="ECU" Binding="{Binding SourceEcu}" Width="70" MinWidth="70" />
+                                    <DataGridTextColumn Header="Status" Binding="{Binding StatusLabel}" Width="80" MinWidth="80" />
+                                    <DataGridTextColumn Header="Service" Binding="{Binding ServiceLabel}" Width="60" MinWidth="60" FontFamily="Consolas" />
+                                    <DataGridTextColumn Header="Append #" Binding="{Binding AppendIndexLabel}" Width="68" MinWidth="68" FontFamily="Consolas" />
+                                    <DataGridTextColumn Header="Raw / Mask" Binding="{Binding RawAndStatusSummary}" Width="135" MinWidth="130" FontFamily="Consolas" />
+                                    <DataGridTextColumn Header="Namespace" Binding="{Binding NamespaceLabel}" Width="125" MinWidth="125" />
+                                    <DataGridTextColumn Header="Freeze Frame" Binding="{Binding FreezeFrameLabel}" Width="105" MinWidth="105" />
+                                    <DataGridTextColumn Header="Local Knowledge" Binding="{Binding KnowledgeTitle}" Width="*" MinWidth="140" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+
+                        <GridSplitter AutomationProperties.Name="Resize panels" Grid.Column="1" Width="5" HorizontalAlignment="Stretch" Background="{DynamicResource Line}" />
+
+                        <!-- Selected DTC Details + Guided Investigation -->
+                        <Grid Grid.Column="2" Margin="8,0,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock x:Name="DtcDetailHeader" Grid.Row="0" Text="Select a fault code or enter one manually above." Style="{StaticResource ScreenTitle}" TextWrapping="Wrap" Margin="0,0,0,6" />
+                            <Border Grid.Row="1" Background="{DynamicResource CautionSoft}" BorderBrush="{DynamicResource CautionLine}" BorderThickness="1" CornerRadius="3" Padding="8,5" Margin="0,0,0,6">
+                                <TextBlock Text="Diagnostic Caution: Potential causes and guided hypotheses are NOT confirmed component failures. Never replace a part solely because a DTC is present." TextWrapping="Wrap" Foreground="{DynamicResource Caution}" FontSize="12" />
+                            </Border>
+
+                            <TabControl x:Name="FaultDetailTabs" Grid.Row="2">
+                                <TabItem Header="Definition &amp; Signals">
+                                    <Grid Margin="6">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="1.35*" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="0.9*" />
+                                        </Grid.RowDefinitions>
+                                        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Margin="0,0,0,8">
+                                            <TextBlock x:Name="DtcDetailBody" TextWrapping="Wrap" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource Ink}" />
+                                        </ScrollViewer>
+
+                                        <DockPanel Grid.Row="1" Margin="0,0,0,4">
+                                            <Button x:Name="InspectRelatedSignalButton" DockPanel.Dock="Right" Content="Inspect Sensor History" Padding="8,3" FontSize="12" Click="InspectRelatedSignalButton_Click" />
+                                            <TextBlock Text="Related Measured &amp; Priority Signals" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+                                        </DockPanel>
+                                        <DataGrid x:Name="RelatedSignalsGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False" MouseDoubleClick="RelatedSignalsGrid_MouseDoubleClick">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Signal" Binding="{Binding DisplayName}" Width="165" MinWidth="130" />
+                                                <DataGridTextColumn Header="ECU" Binding="{Binding SourceEcu}" Width="75" MinWidth="75" />
+                                                <DataGridTextColumn Header="Latest" Binding="{Binding LatestValue}" Width="105" MinWidth="105" FontWeight="SemiBold" />
+                                                <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="55" MinWidth="55" />
+                                                <DataGridTextColumn Header="Availability" Binding="{Binding Availability}" Width="*" MinWidth="140" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+                                    </Grid>
+                                </TabItem>
+
+                                <TabItem x:Name="GuidedInvestigationTab" Header="Guided Investigation">
+                                    <Grid Margin="6">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="1.2*" />
+                                            <RowDefinition Height="0.8*" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock x:Name="GuidedHeaderSummaryText" Grid.Row="0" Text="Select a DTC to start guided investigation." FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,6" />
+
+                                        <DataGrid x:Name="GuidedHypothesesGrid"
+                                                  Grid.Row="1"
+                                                  AutoGenerateColumns="False"
+                                                  CanUserAddRows="False"
+                                                  SelectionMode="Single"
+                                                  Margin="0,0,0,6">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="Competing Hypothesis" Binding="{Binding Title}" IsReadOnly="True" Width="175" MinWidth="130" FontWeight="SemiBold" />
+                                                <DataGridComboBoxColumn Header="State"
+                                                                        SelectedItemBinding="{Binding Status, UpdateSourceTrigger=PropertyChanged}"
+                                                                        ItemsSource="{Binding Source={x:Static local:GuidedHypothesisGridRow.StatusOptions}}"
+                                                                        Width="110" MinWidth="110"
+                                                                        xmlns:local="clr-namespace:OpenVehicleLab.Desktop" />
+                                                <DataGridTextColumn Header="Observed / Missing Evidence" Binding="{Binding EvidenceSummary}" IsReadOnly="True" Width="210" MinWidth="130" />
+                                                <DataGridTextColumn Header="External / Front-Door Checks" Binding="{Binding ExternalTests}" IsReadOnly="True" Width="185" MinWidth="130" />
+                                                <DataGridTextColumn Header="User Investigation Notes" Binding="{Binding UserNote, UpdateSourceTrigger=PropertyChanged}" Width="*" MinWidth="140" />
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+
+                                        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,0,0,6">
+                                            <TextBlock x:Name="GuidedEvidenceDetailText" TextWrapping="Wrap" FontFamily="Consolas" FontSize="11.5" Foreground="{DynamicResource Ink}" />
+                                        </ScrollViewer>
+
+                                        <StackPanel Grid.Row="3">
+                                            <DockPanel Margin="0,0,0,4">
+                                                <TextBlock DockPanel.Dock="Left" Text="Linked Sessions:" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="12" />
+                                                <TextBox x:Name="GuidedRelatedSessionsBox" Padding="5,2" VerticalContentAlignment="Center" FontSize="12" ToolTip="Comma-separated related session IDs (fault, reference, post-repair)" />
+                                            </DockPanel>
+                                            <DockPanel Margin="0,0,0,4">
+                                                <Button x:Name="SaveGuidedInvestigationButton" DockPanel.Dock="Right" Content="Save Investigation" Padding="10,4" Margin="8,0,0,0" Style="{StaticResource Primary}" Click="SaveGuidedInvestigationButton_Click" />
+                                                <TextBox x:Name="GuidedConclusionBox" Padding="5,3" VerticalContentAlignment="Center" ToolTip="Investigation conclusion &amp; remaining unknowns" />
+                                            </DockPanel>
+                                            <TextBlock x:Name="GuidedSaveStatusText" Text="Local investigation store ready." FontSize="11.5" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Grid>
+                                </TabItem>
+                            </TabControl>
+                        </Grid>
+                    </Grid>
+
+                    <GridSplitter AutomationProperties.Name="Resize panels" Grid.Row="1" Height="5" HorizontalAlignment="Stretch" Background="{DynamicResource Line}" />
+
+                    <TabControl x:Name="FaultFindingTabs" Grid.Row="2" AutomationProperties.Name="Rule findings">
+                        <TabItem Header="Production rules">
+                            <findings:ProductionRulesView x:Name="ProductionRules" />
+                        </TabItem>
+                        <TabItem Header="Demonstration findings (synthetic only)">
+                            <!-- Synthetic Anomaly Findings (including anomalies without DTCs) -->
+                            <DockPanel Margin="0,4,0,0">
+                                <TextBlock DockPanel.Dock="Top" Text="Calculated Sensor Anomaly Findings (Including Faults Without Associated DTCs)" FontWeight="SemiBold" Margin="0,0,0,4" TextWrapping="Wrap" />
+                                <TextBlock DockPanel.Dock="Top" Text="These demonstration rules use invented limits. They run only on synthetic recordings, never on real data." Foreground="{DynamicResource Muted}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                                <DataGrid x:Name="AnomalyFindingsGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Rule" Binding="{Binding RuleId}" Width="195" MinWidth="130" />
+                                        <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="245" MinWidth="130" />
+                                        <DataGridTextColumn Header="Summary" Binding="{Binding Summary}" Width="*" MinWidth="140" />
+                                        <DataGridTextColumn Header="Limitations" Binding="{Binding Limitations}" Width="280" MinWidth="130" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Tab 3: Sensors, Measurement History & Time-Series Chart -->
+            <TabItem x:Name="DiaryTab" Header="Diary" chrome:RailIcon.Data="{DynamicResource IconDiary}">
+                <diary:DiaryView x:Name="DiaryArea" />
+            </TabItem>
+            <TabItem x:Name="TrendsTab" Header="Trends" chrome:RailIcon.Data="{DynamicResource IconTrends}">
+                <trends:TrendsView x:Name="TrendsArea" />
+            </TabItem>
+            <TabItem x:Name="SensorTab" Header="Sensors" chrome:RailIcon.Data="{DynamicResource IconSensors}">
+                <Grid>
+                <sensors:SensorCardsView x:Name="SensorCardsArea" Visibility="Collapsed" />
+                <ScrollViewer x:Name="SensorTableArea" VerticalScrollBarVisibility="Auto" Focusable="False" Padding="0,14,0,0">
+                <Grid Margin="14,0" Height="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" MinHeight="580">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="1.15*" />
+                        <RowDefinition Height="5" />
+                        <RowDefinition Height="1.35*" />
+                        <RowDefinition Height="5" />
+                        <RowDefinition Height="1.05*" MinHeight="165" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Sensor Filter Bar & Selectable Analysis Window -->
+                    <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+                        <WrapPanel Margin="0,0,12,4" Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Offset:" VerticalAlignment="Center" Margin="0,0,4,0" FontSize="12" />
+                            <TextBox x:Name="SampleWindowOffsetBox" AutomationProperties.Name="Sample window offset" Width="55" Text="0" Padding="4,3" Margin="0,0,6,0" ToolTip="Starting sample index (0-based) for large imported recordings" />
+                            <TextBlock Text="Count:" VerticalAlignment="Center" Margin="0,0,4,0" FontSize="12" />
+                            <TextBox x:Name="SampleWindowCountBox" AutomationProperties.Name="Sample window count" Width="60" Text="10000" Padding="4,3" Margin="0,0,6,0" ToolTip="Maximum samples in memory window (1..10000)" />
+                            <Button x:Name="ApplySampleWindowButton" Content="Apply Window" Padding="8,4" FontSize="12" Click="ApplySampleWindowButton_Click" />
+                        </WrapPanel>
+                        <WrapPanel Orientation="Horizontal">
+                            <TextBlock Text="Search:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <TextBox x:Name="SensorSearchBox" AutomationProperties.Name="Sensor search" Width="130" Padding="6,4" Margin="0,0,10,0" TextChanged="SensorFilter_Changed" ToolTip="Filter by signal, ECU, PID, or DTC" />
+                            <TextBlock Text="System:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox x:Name="SensorSystemFilter" AutomationProperties.Name="Sensor system filter" Width="165" Margin="0,0,10,0" SelectionChanged="SensorFilter_Changed" />
+                            <TextBlock Text="Availability:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <ComboBox x:Name="SensorAvailabilityFilter" AutomationProperties.Name="Sensor availability filter" Width="170" SelectionChanged="SensorFilter_Changed" />
+                        </WrapPanel>
+                    </WrapPanel>
+
+                    <!-- Grouped Sensor Overview DataGrid -->
+                    <DataGrid x:Name="SensorsGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              SelectionMode="Single"
+                              SelectionChanged="SensorsGrid_SelectionChanged"
+                              CanUserAddRows="False">
+                        <DataGrid.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.HeaderTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{DynamicResource Hover}" Padding="8,4" Margin="0,2,0,0">
+                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Foreground="{DynamicResource Ink}" TextWrapping="Wrap" />
+                                        </Border>
+                                    </DataTemplate>
+                                </GroupStyle.HeaderTemplate>
+                            </GroupStyle>
+                        </DataGrid.GroupStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Signal" Binding="{Binding DisplayName}" Width="180" MinWidth="130" />
+                            <DataGridTextColumn Header="ECU" Binding="{Binding SourceEcu}" Width="90" MinWidth="90" />
+                            <DataGridTextColumn Header="Context" Binding="{Binding ServiceDisplay}" Width="125" MinWidth="125" />
+                            <DataGridTextColumn Header="PID" Binding="{Binding ParameterDisplay}" Width="115" MinWidth="115" />
+                            <DataGridTextColumn Header="Latest Recorded" Binding="{Binding ValueDisplay}" Width="125" MinWidth="125" FontWeight="SemiBold" />
+                            <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="60" MinWidth="60" />
+                            <DataGridTextColumn Header="Count" Binding="{Binding ObservationCount}" Width="50" MinWidth="50" />
+                            <DataGridTextColumn Header="Min" Binding="{Binding MinValueDisplay}" Width="75" MinWidth="75" />
+                            <DataGridTextColumn Header="Max" Binding="{Binding MaxValueDisplay}" Width="75" MinWidth="75" />
+                            <DataGridTextColumn Header="Recorded At" Binding="{Binding LatestTimestampDisplay}" Width="155" MinWidth="130" />
+                            <DataGridTextColumn Header="Availability" Binding="{Binding AvailabilityDisplay}" Width="150" MinWidth="130" />
+                            <DataGridTextColumn Header="ECU Verif." Binding="{Binding EcuVerificationDisplay}" Width="115" MinWidth="115" />
+                            <DataGridTextColumn Header="Related DTCs" Binding="{Binding RelatedDtcs}" Width="90" MinWidth="90" />
+                            <DataGridTextColumn Header="Findings" Binding="{Binding RelatedFindings}" Width="*" MinWidth="140" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <GridSplitter AutomationProperties.Name="Resize panels" Grid.Row="2" Height="5" HorizontalAlignment="Stretch" Background="{DynamicResource Line}" />
+
+                    <TabControl x:Name="SensorDetailTabs" Grid.Row="3" AutomationProperties.Name="Signal details">
+                        <TabItem Header="Measurement history">
+                            <!-- Selected Sensor Measurement History -->
+                            <DockPanel>
+                                <DockPanel DockPanel.Dock="Top" Margin="0,2,0,4">
+                                    <WrapPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <TextBlock Text="Compare With:" VerticalAlignment="Center" Margin="0,0,5,0" />
+                                        <ComboBox x:Name="CompareWithSelector" AutomationProperties.Name="Compare sensor with" Width="175" Margin="0,0,10,0" SelectionChanged="CompareWithSelector_SelectionChanged" />
+                                        <TextBlock Text="Clock Segment:" VerticalAlignment="Center" Margin="0,0,5,0" />
+                                        <ComboBox x:Name="ChartClockSegmentSelector" AutomationProperties.Name="Chart clock segment" Width="90" Margin="0,0,8,0" SelectionChanged="ChartClockSegmentSelector_SelectionChanged" />
+                                        <Button x:Name="ReplaySampleButton" Content="Replay sample" Padding="8,3" FontSize="12" Click="ReplaySampleButton_Click" />
+                                        <Button x:Name="JumpToHistoryEvidenceButton" Content="Raw response" Padding="8,3" FontSize="12" Click="JumpToHistoryEvidenceButton_Click" />
+                                    </WrapPanel>
+                                    <TextBlock x:Name="SensorHistoryHeaderText" Text="Selected Signal Measurement History" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0" TextTrimming="CharacterEllipsis" />
+                                </DockPanel>
+                                <DataGrid x:Name="SensorHistoryGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Append#" Binding="{Binding AppendIndex}" Width="70" MinWidth="70" />
+                                        <DataGridTextColumn Header="Seg#" Binding="{Binding ClockSegmentId}" Width="50" MinWidth="50" />
+                                        <DataGridTextColumn Header="Relative Time" Binding="{Binding RelativeTimeDisplay}" Width="105" MinWidth="105" />
+                                        <DataGridTextColumn Header="Ticks" Binding="{Binding TimestampTicks}" Width="95" MinWidth="95" />
+                                        <DataGridTextColumn Header="Value" Binding="{Binding ValueDisplay}" Width="125" MinWidth="125" FontWeight="SemiBold" />
+                                        <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="60" MinWidth="60" />
+                                        <DataGridTextColumn Header="Validity" Binding="{Binding ValidityDisplay}" Width="80" MinWidth="80" />
+                                        <DataGridTextColumn Header="Outcome" Binding="{Binding QueryOutcomeDisplay}" Width="125" MinWidth="125" />
+                                        <DataGridTextColumn Header="ECU Verif." Binding="{Binding EcuVerificationDisplay}" Width="115" MinWidth="115" />
+                                        <DataGridTextColumn Header="Raw Hex" Binding="{Binding RawHex}" Width="140" MinWidth="130" FontFamily="Consolas" />
+                                        <DataGridTextColumn Header="Note / Failure" Binding="{Binding FailureReason}" Width="*" MinWidth="140" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </DockPanel>
+                        </TabItem>
+                        <TabItem Header="What does this mean?">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                <TextBlock x:Name="SensorMeaningText" Text="Select a sensor to see what it means." TextWrapping="Wrap" Margin="4,6,12,6" />
+                            </ScrollViewer>
+                        </TabItem>
+                        <TabItem Header="Calculated signals">
+                            <findings:DerivedSignalsView x:Name="DerivedSignals" />
+                        </TabItem>
+                    </TabControl>
+
+                    <GridSplitter AutomationProperties.Name="Resize panels" Grid.Row="4" Height="5" HorizontalAlignment="Stretch" Background="{DynamicResource Line}" />
+
+                    <!-- Honest Clock-Separated Time-Series Chart -->
+                    <Border Grid.Row="5" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Background="{DynamicResource Surface}" Padding="10">
+                        <DockPanel>
+                            <TextBlock x:Name="ChartHeaderText" DockPanel.Dock="Top" FontWeight="SemiBold" Margin="0,0,0,4"
+                                       Text="Time-Series Visualization — Select a sensor row above to inspect samples." TextWrapping="Wrap" />
+                            <Grid>
+                                <charts:TelemetryChartControl x:Name="SensorChart" Visibility="Hidden" />
+                                <TextBlock x:Name="ChartEmptyReasonText"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           Foreground="{DynamicResource Muted}"
+                                           TextWrapping="Wrap"
+                                           Margin="20"
+                                           TextAlignment="Center" />
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+                </ScrollViewer>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 4: Research & Persistent Local Notes -->
+            <TabItem Header="Research" chrome:RailIcon.Data="{DynamicResource IconResearch}">
+                <Grid Margin="14">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="5" />
+                        <RowDefinition Height="1.35*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Inspectable Query Bar with Manual-Edit Privacy Disclosure -->
+                    <Border Grid.Row="0" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,8">
+                        <StackPanel>
+                            <TextBlock Text="User-Initiated External Technical Research (Structured Vehicle Fields Only — External Pages Open Only on Click)" FontWeight="SemiBold" Margin="0,0,0,4" TextWrapping="Wrap" />
+                            <TextBlock Text="Privacy notice: Auto-built queries use year/make/model/engine/market, validated DTCs, and signal names only. Any text you manually edit below WILL be sent to the selected search provider; do not enter VINs, plates, or file paths."
+                                       Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6" />
+                            <DockPanel>
+                                <Button x:Name="OpenBrowserResearchButton" DockPanel.Dock="Right" Content="Open Selected Source in Browser" Padding="12,5" Margin="8,0,0,0" Style="{StaticResource Primary}" Click="OpenBrowserResearchButton_Click" />
+                                <Button x:Name="RefreshResearchQueryButton" DockPanel.Dock="Right" Content="Sanitize &amp; Refresh Links" Padding="10,5" Margin="8,0,0,0" Click="RefreshResearchQueryButton_Click" />
+                                <TextBox x:Name="ResearchQueryBox" AutomationProperties.Name="Research query" Padding="6,4" VerticalContentAlignment="Center" />
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- External Portals + Curated Knowledge -->
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <DockPanel Grid.Column="0">
+                            <TextBlock DockPanel.Dock="Top" Text="Legitimate Research Portals (HTTPS Only — Applicability Warnings Preserved)" FontWeight="SemiBold" Margin="0,0,0,4" TextWrapping="Wrap" />
+                            <DataGrid x:Name="ResearchLinksGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False" MouseDoubleClick="ResearchLinksGrid_MouseDoubleClick">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Source" Binding="{Binding SourceName}" Width="185" MinWidth="130" />
+                                    <DataGridTextColumn Header="Market" Binding="{Binding MarketScope}" Width="115" MinWidth="115" />
+                                    <DataGridTextColumn Header="Access" Binding="{Binding AccessPolicy}" Width="185" MinWidth="130" />
+                                    <DataGridTextColumn Header="Caveat" Binding="{Binding Caveat}" Width="*" MinWidth="140" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+
+                        <DockPanel Grid.Column="2">
+                            <TextBlock DockPanel.Dock="Top" Text="Reviewed Knowledge vs Offline Research Plan" FontWeight="SemiBold" Margin="0,0,0,4" TextWrapping="Wrap" />
+                            <TextBox x:Name="ResearchSummaryBox" AutomationProperties.Name="Research knowledge and plan" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12" Padding="8" />
+                        </DockPanel>
+                    </Grid>
+
+                    <GridSplitter AutomationProperties.Name="Resize panels" Grid.Row="2" Height="5" HorizontalAlignment="Stretch" Background="{DynamicResource Line}" />
+
+                    <!-- Local User Research Notes (Unreviewed Personal Notes saved to local JSON) -->
+                    <Grid Grid.Row="3" Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <DockPanel Grid.Column="0">
+                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                                <Button x:Name="DeleteResearchNoteButton" DockPanel.Dock="Right" Content="Delete Selected" Padding="8,3" FontSize="12" Click="DeleteResearchNoteButton_Click" />
+                                <TextBlock Text="Saved Local Research Notes (Unreviewed Personal Notes — Separate From Reviewed Knowledge)" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+                            </DockPanel>
+                            <DataGrid x:Name="ResearchNotesGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False" SelectionChanged="ResearchNotesGrid_SelectionChanged">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="DTC" Binding="{Binding TargetDtc}" Width="65" MinWidth="65" FontWeight="SemiBold" />
+                                    <DataGridTextColumn Header="Source Title" Binding="{Binding SourceTitle}" Width="170" MinWidth="130" />
+                                    <DataGridTextColumn Header="Finding Summary" Binding="{Binding FindingSummary}" Width="*" MinWidth="140" />
+                                    <DataGridTextColumn Header="Vehicle Context" Binding="{Binding VehicleContext}" Width="140" MinWidth="130" />
+                                    <DataGridTextColumn Header="Saved UTC" Binding="{Binding SavedUtc}" Width="135" MinWidth="130" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+
+                        <Border Grid.Column="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="10">
+                            <StackPanel>
+                                <TextBlock Text="Add / Save Local Research Note" FontWeight="SemiBold" Margin="0,0,0,6" TextWrapping="Wrap" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="95" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Title:" VerticalAlignment="Center" Margin="0,3" />
+                                    <TextBox x:Name="NoteTitleBox" AutomationProperties.Name="Note title" Grid.Row="0" Grid.Column="1" Margin="0,3" Padding="5,3" />
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Source URL:" VerticalAlignment="Center" Margin="0,3" />
+                                    <TextBox x:Name="NoteUrlBox" AutomationProperties.Name="Note source URL" Grid.Row="1" Grid.Column="1" Margin="0,3" Padding="5,3" />
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Finding:" VerticalAlignment="Center" Margin="0,3" />
+                                    <TextBox x:Name="NoteFindingBox" AutomationProperties.Name="Note finding" Grid.Row="2" Grid.Column="1" Margin="0,3" Padding="5,3" />
+
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Notes:" VerticalAlignment="Top" Margin="0,5" />
+                                    <TextBox x:Name="NoteBodyBox" AutomationProperties.Name="Note text" Grid.Row="3" Grid.Column="1" Margin="0,3" Padding="5,3" Height="56" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" />
+                                </Grid>
+                                <DockPanel Margin="0,6,0,0">
+                                    <TextBlock x:Name="NotesPathText" DockPanel.Dock="Left" FontSize="11" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    <Button x:Name="SaveResearchNoteButton" DockPanel.Dock="Right" Content="Save Research Note Locally" Padding="10,5" Style="{StaticResource Primary}" Click="SaveResearchNoteButton_Click" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <!-- Tab 5: Local Vehicle History, Reference Recordings & Two-Session Comparison -->
+            <TabItem x:Name="HistoryCompareTab" Header="History &amp; Compare" chrome:RailIcon.Data="{DynamicResource IconCompare}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Padding="0,14,0,0">
+                <Grid Margin="14,0" Height="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" MinHeight="580">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*" />
+                        <ColumnDefinition Width="6" />
+                        <ColumnDefinition Width="1.25*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Local Vehicle History, Reference Designations & Fault Recurrence -->
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="1.15*" />
+                            <RowDefinition Height="5" />
+                            <RowDefinition Height="0.9*" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Associate Current Session / Designate Reference -->
+                        <Border Grid.Row="0" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,6">
+                            <StackPanel>
+                                <TextBlock Text="Associate Session with Vehicle &amp; Designate Reference (UserDesignated — never auto-validated)" FontWeight="SemiBold" Margin="0,0,0,6" TextWrapping="Wrap" />
+                                <WrapPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                    <TextBlock Text="Category:" VerticalAlignment="Center" Margin="0,0,5,0" />
+                                    <ComboBox x:Name="ReferenceCategoryCombo" AutomationProperties.Name="Reference category" Width="150" Margin="0,0,8,0" />
+                                    <TextBlock Text="Conditions:" VerticalAlignment="Center" Margin="0,0,5,0" />
+                                    <TextBox x:Name="ReferenceConditionsBox" AutomationProperties.Name="Reference conditions" Width="180" Padding="4,3" ToolTip="e.g. Ambient 12 degC, cold soak 10h, idle in Park" />
+                                </WrapPanel>
+                                <WrapPanel Orientation="Horizontal">
+                                    <Button x:Name="AssociateSessionHistoryButton" Content="Associate Session / Reference" Padding="8,4" Margin="0,0,6,4" Style="{StaticResource Primary}" Click="AssociateSessionHistoryButton_Click" />
+                                    <Button x:Name="OpenHistorySessionButton" Content="Open Selected Session" Padding="8,4" Margin="0,0,6,4" Click="OpenHistorySessionButton_Click" />
+                                    <Button x:Name="DeleteHistoryEntryButton" Content="Delete Entry" Padding="8,4" Click="DeleteHistoryEntryButton_Click" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Log Maintenance / Repair / User Note -->
+                        <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,6">
+                            <StackPanel>
+                                <WrapPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                    <TextBlock Text="Log Event:" VerticalAlignment="Center" Margin="0,0,5,0" />
+                                    <ComboBox x:Name="HistoryEventKindCombo" AutomationProperties.Name="History event kind" Width="135" Margin="0,0,6,0" />
+                                    <TextBlock Text="Event Date:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                    <TextBox x:Name="HistoryEventDateBox" AutomationProperties.Name="History event date" Width="95" Padding="4,3" Margin="0,0,6,0" ToolTip="YYYY-MM-DD or leave blank if unknown" />
+                                    <TextBlock Text="DTCs:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                    <TextBox x:Name="HistoryEventDtcsBox" AutomationProperties.Name="History event trouble codes" Width="95" Padding="4,3" ToolTip="Comma-separated DTCs" />
+                                </WrapPanel>
+                                <DockPanel>
+                                    <Button x:Name="AddHistoryEventButton" DockPanel.Dock="Right" Content="Add Event" Padding="9,4" Margin="6,0,0,0" Click="AddHistoryEventButton_Click" />
+                                    <TextBox x:Name="HistoryEventTitleBox" AutomationProperties.Name="History event summary" Padding="5,3" ToolTip="Maintenance or repair summary (e.g. Replaced intake boot clamp)" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Vehicle History Entries -->
+                        <DockPanel Grid.Row="2">
+                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,4">
+                                <Button x:Name="RefreshRecurrenceButton" DockPanel.Dock="Right" Content="Analyze Fault Recurrence" Padding="8,3" FontSize="12" Click="RefreshRecurrenceButton_Click" />
+                                <TextBlock Text="Vehicle Timeline &amp; References" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+                            </DockPanel>
+                            <DataGrid x:Name="VehicleHistoryGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Kind" Binding="{Binding KindLabel}" Width="105" MinWidth="105" />
+                                    <DataGridTextColumn Header="Session" Binding="{Binding SessionIdDisplay}" Width="115" MinWidth="115" />
+                                    <DataGridTextColumn Header="Workspace" Binding="{Binding WorkspaceRoot, TargetNullValue='(missing / legacy)'}" Width="165" MinWidth="130" />
+                                    <DataGridTextColumn Header="Ref Tier / Cat" Binding="{Binding ReferenceDisplay}" Width="125" MinWidth="125" />
+                                    <DataGridTextColumn Header="User Date" Binding="{Binding UserEventDateDisplay}" Width="80" MinWidth="80" />
+                                    <DataGridTextColumn Header="Recorded UTC" Binding="{Binding RecordedUtcDisplay}" Width="110" MinWidth="110" />
+                                    <DataGridTextColumn Header="Title / Conditions" Binding="{Binding Title}" Width="*" MinWidth="140" />
+                                    <DataGridTextColumn Header="DTCs" Binding="{Binding AssociatedDtcsDisplay}" Width="80" MinWidth="80" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+
+                        <GridSplitter AutomationProperties.Name="Resize panels" Grid.Row="3" Height="5" HorizontalAlignment="Stretch" Background="{DynamicResource Line}" />
+
+                        <!-- Cross-Session Fault Recurrence -->
+                        <DockPanel Grid.Row="4" Margin="0,4,0,0">
+                            <TextBlock DockPanel.Dock="Top" Text="Cross-Session Fault Recurrence (Grouped Strictly by Code, Namespace &amp; ECU)" FontWeight="SemiBold" Margin="0,0,0,4" TextWrapping="Wrap" />
+                            <DataGrid x:Name="FaultRecurrenceGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Code" Binding="{Binding DisplayCode}" Width="80" MinWidth="80" FontWeight="SemiBold" />
+                                    <DataGridTextColumn Header="ECU" Binding="{Binding ReportingEcu}" Width="85" MinWidth="85" />
+                                    <DataGridTextColumn Header="Hits" Binding="{Binding OccurrenceCount}" Width="42" MinWidth="42" />
+                                    <DataGridTextColumn Header="First Local" Binding="{Binding FirstLocallyObservedUtc}" Width="115" MinWidth="115" />
+                                    <DataGridTextColumn Header="Last Local" Binding="{Binding LastLocallyObservedUtc}" Width="115" MinWidth="115" />
+                                    <DataGridTextColumn Header="Progression / Scan Limitation" Binding="{Binding ProgressionAssessment}" Width="*" MinWidth="140" />
+                                    <DataGridTextColumn Header="Maintenance / Repair" Binding="{Binding LinkedMaintenanceOrRepair}" Width="155" MinWidth="130" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Grid>
+
+                    <GridSplitter AutomationProperties.Name="Resize panels" Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="{DynamicResource Line}" />
+
+                    <TabControl x:Name="HistoryRightTabs" Grid.Column="2" Margin="6,0,0,0" AutomationProperties.Name="Comparisons">
+                        <TabItem Header="Compare two recordings">
+                            <!-- Right: Two-Session Signal Comparison, Statistics & Relative-Time Overlay Chart -->
+                            <Grid Margin="0,6,0,0">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="0.95*" />
+                                    <RowDefinition Height="5" />
+                                    <RowDefinition Height="1.1*" />
+                                </Grid.RowDefinitions>
+
+                                <Border Grid.Row="0" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,6">
+                                    <StackPanel>
+                                        <TextBlock Text="Compare Same Physical Signal Across Two Recordings" FontWeight="SemiBold" Margin="0,0,0,6" TextWrapping="Wrap" />
+                                        <WrapPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                            <TextBlock Text="Session A:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                            <ComboBox x:Name="CompareSessionASelector" AutomationProperties.Name="Comparison session A" Width="170" Margin="0,0,8,2" DisplayMemberPath="EffectiveDisplayLabel" SelectionChanged="CompareSessionSelector_Changed" />
+                                            <TextBlock Text="Session B:" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                            <ComboBox x:Name="CompareSessionBSelector" AutomationProperties.Name="Comparison session B" Width="170" Margin="0,0,8,2" DisplayMemberPath="EffectiveDisplayLabel" SelectionChanged="CompareSessionSelector_Changed" />
+                                            <Button x:Name="RunSessionCompareButton" Content="Compare" Padding="10,4" Margin="0,0,0,2" Style="{StaticResource Primary}" Click="RunSessionCompareButton_Click" />
+                                        </WrapPanel>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Left" Text="Signal:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                            <ComboBox x:Name="CompareSessionsSignalSelector" AutomationProperties.Name="Session comparison signal" SelectionChanged="CompareSessionSelector_Changed" />
+                                        </DockPanel>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Row="1" Background="{DynamicResource InfoSoft}" BorderBrush="{DynamicResource InfoLine}" BorderThickness="1" CornerRadius="4" Padding="8,5" Margin="0,0,0,6">
+                                    <TextBlock x:Name="SessionCompareBannerText" Text="Select two associated/workspace recordings and a signal above to compare statistics and relative-time behavior." TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource Info}" />
+                                </Border>
+
+                                <DataGrid x:Name="SessionCompareStatsGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Metric" Binding="{Binding Metric}" Width="165" MinWidth="130" FontWeight="SemiBold" />
+                                        <DataGridTextColumn Header="Session A" Binding="{Binding SessionAValue}" Width="165" MinWidth="130" />
+                                        <DataGridTextColumn Header="Session B" Binding="{Binding SessionBValue}" Width="165" MinWidth="130" />
+                                        <DataGridTextColumn Header="Delta (B - A)" Binding="{Binding DeltaBMinusA}" Width="*" MinWidth="140" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+
+                                <GridSplitter AutomationProperties.Name="Resize panels" Grid.Row="3" Height="5" HorizontalAlignment="Stretch" Background="{DynamicResource Line}" />
+
+                                <Border Grid.Row="4" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Background="{DynamicResource Surface}" Padding="10">
+                                    <DockPanel>
+                                        <TextBlock x:Name="SessionCompareChartHeaderText" DockPanel.Dock="Top" FontWeight="SemiBold" Margin="0,0,0,4"
+                                                   Text="Two-Session Relative-Time Overlay — Select two recordings and click Compare." TextWrapping="Wrap" />
+                                        <Grid>
+                                            <charts:TelemetryChartControl x:Name="SessionCompareChart" Visibility="Hidden" />
+                                            <TextBlock x:Name="SessionCompareEmptyText"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       Foreground="{DynamicResource Muted}"
+                                                       TextWrapping="Wrap"
+                                                       Margin="16"
+                                                       TextAlignment="Center" />
+                                        </Grid>
+                                    </DockPanel>
+                                </Border>
+                            </Grid>
+                        </TabItem>
+                        <TabItem Header="Healthy baseline">
+                            <baselines:BaselineView x:Name="Baseline" />
+                        </TabItem>
+                    </TabControl>
+                </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem x:Name="ModulesTab" Header="Modules" chrome:RailIcon.Data="{DynamicResource IconModules}">
+                <topology:BusTopologyView x:Name="ModuleMap" />
+            </TabItem>
+
+            <TabItem x:Name="DiscoveryTab" Header="Discovery" chrome:RailIcon.Data="{DynamicResource IconDiscovery}">
+                <discovery:DiscoveryWorkbenchView x:Name="Discovery" />
+            </TabItem>
+
+            <!-- Tab 6: Original Evidence & Quality -->
+            <TabItem x:Name="EvidenceTab" Header="Evidence &amp; quality" chrome:RailIcon.Data="{DynamicResource IconEvidence}">
+                <Grid Margin="14">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="1.3*" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,8">
+                        <TextBox x:Name="EvidenceHeaderSummaryBox" AutomationProperties.Name="Evidence summary" IsReadOnly="True" BorderThickness="0" Background="Transparent" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" />
+                    </Border>
+
+                    <Grid Grid.Row="1" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="10" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <DockPanel Grid.Column="0">
+                            <TextBlock DockPanel.Dock="Top" Text="Multi-ECU Capability Discovery &amp; Conflicts" FontWeight="SemiBold" Margin="0,0,0,4" TextWrapping="Wrap" />
+                            <DataGrid x:Name="CapabilitiesGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ECU" Binding="{Binding SourceEcu}" Width="90" MinWidth="90" />
+                                    <DataGridTextColumn Header="Service" Binding="{Binding ServiceHex}" Width="65" MinWidth="65" />
+                                    <DataGridTextColumn Header="Status" Binding="{Binding DiscoveryStatus}" Width="160" MinWidth="130" />
+                                    <DataGridTextColumn Header="Supported PIDs" Binding="{Binding SupportedSummary}" Width="*" MinWidth="140" />
+                                    <DataGridTextColumn Header="Undecoded" Binding="{Binding UndecodedSummary}" Width="110" MinWidth="110" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+
+                        <DockPanel Grid.Column="2">
+                            <TextBlock DockPanel.Dock="Top" Text="Missing Evidence, Malformed Responses &amp; Explicit Limitations" FontWeight="SemiBold" Margin="0,0,0,4" TextWrapping="Wrap" />
+                            <TextBox x:Name="EvidenceQualityNotesBox" AutomationProperties.Name="Missing evidence and limitations" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12" Padding="8" />
+                        </DockPanel>
+                    </Grid>
+
+                    <DockPanel Grid.Row="2">
+                        <TextBlock DockPanel.Dock="Top" Text="Immutable Persisted Raw Observations (ovl.obd.raw.v1)" FontWeight="SemiBold" Margin="0,0,0,4" TextWrapping="Wrap" />
+                        <DataGrid x:Name="RawEvidenceGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Append#" Binding="{Binding AppendIndex}" Width="65" MinWidth="65" />
+                                <DataGridTextColumn Header="Seg#" Binding="{Binding ClockSegmentId}" Width="45" MinWidth="45" />
+                                <DataGridTextColumn Header="Ticks" Binding="{Binding TimestampTicks}" Width="95" MinWidth="95" />
+                                <DataGridTextColumn Header="Seq" Binding="{Binding SourceSequence}" Width="45" MinWidth="45" />
+                                <DataGridTextColumn Header="ECU" Binding="{Binding SourceEcu}" Width="75" MinWidth="75" />
+                                <DataGridTextColumn Header="ECU Verif." Binding="{Binding EcuVerification}" Width="115" MinWidth="115" />
+                                <DataGridTextColumn Header="Service" Binding="{Binding ServiceHex}" Width="60" MinWidth="60" />
+                                <DataGridTextColumn Header="Outcome" Binding="{Binding PayloadKind}" Width="155" MinWidth="130" />
+                                <DataGridTextColumn Header="Raw Hex" Binding="{Binding RawHex}" Width="185" MinWidth="130" FontFamily="Consolas" />
+                                <DataGridTextColumn Header="Transport / Note" Binding="{Binding Note}" Width="*" MinWidth="140" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- Bottom Status Bar -->
+        <Border Grid.Row="3" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="14,5">
+            <TextBlock x:Name="FooterStatusText" Text="Offline   •   Local evidence only" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" />
+        </Border>
+    </Grid>
+</Window>

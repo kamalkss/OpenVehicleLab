@@ -1,0 +1,71 @@
+# Local-only evidence and credentials (not an exhaustive privacy filter)
+/local/
+/private/
+/captures/
+/oem/
+/reports/
+/secrets/
+.env
+.env.*
+*.user
+*.suo
+.vs/
+**/bin/
+**/obj/
+**/build/
+**/__pycache__/
+.venv/
+.pytest_cache/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+!/src/OpenVehicleLab.Storage.Sqlite/
+*.ovl
+*.pcap*
+*.blf
+*.asc
+*.trc
+*.mf4
+*.parquet
+*.csv
+!/fixtures/synthetic/diagnostics-v1/sample_carscanner_long.csv
+!/fixtures/synthetic/diagnostics-v1/sample_generic_wide.csv
+*.psdata
+*.pem
+*.pfx
+*.key
+sdkconfig
+sdkconfig.old
+
+# Local review reports and non-normative handover archive (outside Git)
+/notes/
+/local-reviews/
+/GeminiCarbonIdeaReport.md
+/ClaudeCarbonIdeaReport.md
+/OpenVehicleLab-Agent-Handover/
+/.agents/
+
+# Local publish output
+artifacts/
+
+# Case archives a person exported: they are shared by hand, never committed
+*.ovlcase.zip
+
+# Local planning, review and report drafts. Files already tracked stay tracked. A new document that must be
+# tracked and has such a name needs "git add -f".
+/planning/
+/drafts/
+/scratch/
+*-report*.md
+*_PLAN*.md
+*_REVIEW*.md
+*_HANDOVER*.md
+*.old.md

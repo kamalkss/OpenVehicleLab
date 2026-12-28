@@ -1,0 +1,533 @@
+{
+  "exact_arithmetic": "fractions.Fraction",
+  "fixtures": [
+    {
+      "description": "Hand-checkable: sum=40 mean=5; squared deviations 9,1,1,1,0,0,4,16 sum M2=32; population var 4; sample var 32/7.",
+      "id": "A1-basic-stats",
+      "m2": {
+        "approx": 32.0,
+        "exact": "32/1"
+      },
+      "mad_scaled_sigma": 0.741301109252801,
+      "mad_unscaled": {
+        "approx": 0.5,
+        "exact": "1/2"
+      },
+      "mean": {
+        "approx": 5.0,
+        "exact": "5/1"
+      },
+      "median": {
+        "approx": 4.5,
+        "exact": "9/2"
+      },
+      "n": 8,
+      "note_mad": "|x-4.5| = 2.5,.5,.5,.5,.5,.5,2.5,4.5 -> sorted .5 x5, 2.5, 2.5, 4.5 -> median = mean of 4th and 5th values = (0.5+0.5)/2 = 0.5",
+      "population_stddev": 2.0,
+      "population_variance": {
+        "approx": 4.0,
+        "exact": "4/1"
+      },
+      "sample_variance": {
+        "approx": 4.571428571428571,
+        "exact": "32/7"
+      },
+      "values": [
+        2,
+        4,
+        4,
+        4,
+        5,
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "description": "Same 4 values shifted by a large constant. Exact sample variance is 30 for every offset. Naive sum-of-squares loses all precision; Welford and two-pass stay correct.",
+      "id": "A2-numerical-stability",
+      "requirement": "Implementations MUST NOT use sum-of-squares. Welford/Chan results must equal exact within 1e-9 relative at offsets up to 1e9.",
+      "rows": [
+        {
+          "exact_sample_variance": {
+            "approx": 30.0,
+            "exact": "30/1"
+          },
+          "naive_sum_of_squares": 30.0,
+          "offset": 0,
+          "two_pass": 30.0,
+          "welford": 30.0
+        },
+        {
+          "exact_sample_variance": {
+            "approx": 30.0,
+            "exact": "30/1"
+          },
+          "naive_sum_of_squares": 29.333333333333332,
+          "offset": 100000000,
+          "two_pass": 30.0,
+          "welford": 30.0
+        },
+        {
+          "exact_sample_variance": {
+            "approx": 30.0,
+            "exact": "30/1"
+          },
+          "naive_sum_of_squares": 0.0,
+          "offset": 1000000000,
+          "two_pass": 30.0,
+          "welford": 30.0
+        },
+        {
+          "exact_sample_variance": {
+            "approx": 30.0,
+            "exact": "30/1"
+          },
+          "naive_sum_of_squares": 0.0,
+          "offset": 1000000000000,
+          "two_pass": 30.0,
+          "welford": 30.0
+        }
+      ]
+    },
+    {
+      "chan_merge_16_parts_rel_error": 1.232614141242494e-11,
+      "description": "4000 deterministic LCG integers (0..999) + 1e9 offset. Compares Welford single pass, 16-way Chan merge, and sliding windows (cap 50).",
+      "exact_sample_variance_all": {
+        "approx": 84556.21183695924,
+        "exact": "42267536392/499875"
+      },
+      "finding": "At a 1e9 offset the subtraction-based removal window is roughly one to two orders of magnitude less accurate than the merge-only two-stack window (see the two error fields). Spec default: two-stack or exact recompute of the retained window; bare removal is not permitted without periodic exact recompute.",
+      "id": "A3-merge-and-sliding-window",
+      "lcg": {
+        "count": 4000,
+        "modulus": 1000,
+        "offset": 1000000000,
+        "seed": 12345
+      },
+      "sliding_removal_formula_max_rel_error": 7.779246532671014e-09,
+      "sliding_two_stack_max_rel_error": 7.035431787411248e-10,
+      "welford_single_pass_rel_error": 1.5831596007033984e-11
+    },
+    {
+      "description": "Irregular samples t=[0,1,3,4] v=[10,20,10,30]. Hold (sample-and-hold) to t_end=5: 10*1+20*2+10*1+30*1=90 over 5s -> 18. Unweighted mean 17.5. Trapezoid over [0,4]: (15*1+15*2+20*1)/4 = 65/4.",
+      "endpoint_average_rate": {
+        "approx": 5.0,
+        "exact": "5/1"
+      },
+      "finite_difference_rates": [
+        {
+          "approx": 10.0,
+          "exact": "10/1"
+        },
+        {
+          "approx": -5.0,
+          "exact": "-5/1"
+        },
+        {
+          "approx": 20.0,
+          "exact": "20/1"
+        }
+      ],
+      "id": "B1-time-weighted",
+      "note": "ZOH is the default for polled OBD values (value true until the next reply). Trapezoid assumes linear interpolation between polls and is NOT the default.",
+      "ols_slope": {
+        "approx": 3.0,
+        "exact": "3/1"
+      },
+      "t": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "t_end": 5,
+      "trapezoid_mean_t0_to_t4": {
+        "approx": 16.25,
+        "exact": "65/4"
+      },
+      "unweighted_mean": {
+        "approx": 17.5,
+        "exact": "35/2"
+      },
+      "v": [
+        10,
+        20,
+        10,
+        30
+      ],
+      "zoh_mean": {
+        "approx": 18.0,
+        "exact": "18/1"
+      },
+      "zoh_population_variance": {
+        "approx": 56.0,
+        "exact": "56/1"
+      }
+    },
+    {
+      "cusum": {
+        "first_alarm_index": 3,
+        "s_hi": [
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.5,
+            "exact": "1/2"
+          },
+          {
+            "approx": 2.0,
+            "exact": "2/1"
+          },
+          {
+            "approx": 4.5,
+            "exact": "9/2"
+          },
+          {
+            "approx": 4.0,
+            "exact": "4/1"
+          },
+          {
+            "approx": 3.5,
+            "exact": "7/2"
+          },
+          {
+            "approx": 3.0,
+            "exact": "3/1"
+          }
+        ],
+        "s_lo": [
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          }
+        ]
+      },
+      "cusum_input": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        0,
+        0,
+        0
+      ],
+      "cusum_params": {
+        "h": "3/2",
+        "k": "1/2",
+        "target": 0
+      },
+      "description": "CUSUM target 0, k=1/2, h=3/2: S+ = 0,0,1/2,2,9/2,4,7/2,3 -> first alarm at index 3 (2 > 3/2). Page-Hinkley on a 10->14 step, delta=1, lambda=6.",
+      "id": "C1-change-detection",
+      "page_hinkley": {
+        "first_alarm_index": 7,
+        "ph": [
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          },
+          {
+            "approx": 0.0,
+            "exact": "0/1"
+          },
+          {
+            "approx": 2.2,
+            "exact": "11/5"
+          },
+          {
+            "approx": 3.8666666666666667,
+            "exact": "58/15"
+          },
+          {
+            "approx": 5.152380952380953,
+            "exact": "541/105"
+          },
+          {
+            "approx": 6.152380952380953,
+            "exact": "646/105"
+          }
+        ]
+      },
+      "page_hinkley_input": [
+        10,
+        10,
+        10,
+        10,
+        14,
+        14,
+        14,
+        14
+      ],
+      "page_hinkley_params": {
+        "delta": 1,
+        "lambda": 6
+      }
+    },
+    {
+      "coverage": {
+        "approx": 0.7857142857142857,
+        "exact": "11/14"
+      },
+      "description": "Samples at t=[0,1,2,5,6], expected period 1 s, max hold 1.5 s, window [0,7). Hold coverage = 1+1+1.5+1+1 = 5.5 of 7. Gap rule dt > 2.5*period flags (2,5).",
+      "expected_period": 1,
+      "gap_factor": "5/2",
+      "gaps": [
+        [
+          {
+            "approx": 2.0,
+            "exact": "2/1"
+          },
+          {
+            "approx": 5.0,
+            "exact": "5/1"
+          }
+        ]
+      ],
+      "id": "D1-window-validity-and-gaps",
+      "max_hold": "3/2",
+      "t": [
+        0,
+        1,
+        2,
+        5,
+        6
+      ],
+      "uncovered_seconds": {
+        "approx": 1.5,
+        "exact": "3/2"
+      },
+      "valid_if": "valid_sample_count >= n_min AND coverage >= c_min; both thresholds are explicit parameters, never defaults hidden in code",
+      "window": [
+        0,
+        7
+      ]
+    },
+    {
+      "a_t": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "a_v": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "b_t": [
+        "1/2",
+        "3/2",
+        "5/2",
+        "7/2"
+      ],
+      "b_v": [
+        5,
+        7,
+        9,
+        11
+      ],
+      "description": "A at integer seconds 0..5 (values 1..6); B polled at half seconds (5,7,9,11). Alignment: latest B at or before each A time, max age 1 s. t=0 has no prior B, t=5 is stale (age 1.5). Four pairs remain, B = 2A+1 -> r = +1 exactly.",
+      "id": "E1-cross-signal-correlation",
+      "max_age": 1,
+      "max_age_2_5ths_reasons": [
+        "no_prior_sample",
+        "stale",
+        "stale",
+        "stale",
+        "stale",
+        "stale"
+      ],
+      "n_pairs": 4,
+      "pairs": [
+        {
+          "a_index": 0,
+          "b": null,
+          "reason": "no_prior_sample"
+        },
+        {
+          "a_index": 1,
+          "b": {
+            "approx": 5.0,
+            "exact": "5/1"
+          },
+          "reason": "ok"
+        },
+        {
+          "a_index": 2,
+          "b": {
+            "approx": 7.0,
+            "exact": "7/1"
+          },
+          "reason": "ok"
+        },
+        {
+          "a_index": 3,
+          "b": {
+            "approx": 9.0,
+            "exact": "9/1"
+          },
+          "reason": "ok"
+        },
+        {
+          "a_index": 4,
+          "b": {
+            "approx": 11.0,
+            "exact": "11/1"
+          },
+          "reason": "ok"
+        },
+        {
+          "a_index": 5,
+          "b": null,
+          "reason": "stale"
+        }
+      ],
+      "pearson": {
+        "r": 1.0,
+        "r2": {
+          "approx": 1.0,
+          "exact": "1/1"
+        },
+        "sign": 1
+      },
+      "pearson_negated_b": {
+        "r": -1.0,
+        "r2": {
+          "approx": 1.0,
+          "exact": "1/1"
+        },
+        "sign": -1
+      },
+      "rule": "n_pairs < n_min -> result is InsufficientEvidence (null), never 0. Correlation is association only, never causation."
+    },
+    {
+      "description": "Target samples are assigned to a regime by the held value of a conditioning signal (speed). stationary = speed==0 (t in [0,10) and [30,..)). Statistics are computed per regime and never pooled.",
+      "id": "F1-operating-regime",
+      "moving_mean": {
+        "approx": 89.5,
+        "exact": "179/2"
+      },
+      "moving_values": [
+        {
+          "approx": 90.0,
+          "exact": "90/1"
+        },
+        {
+          "approx": 92.0,
+          "exact": "92/1"
+        },
+        {
+          "approx": 91.0,
+          "exact": "91/1"
+        },
+        {
+          "approx": 85.0,
+          "exact": "85/1"
+        }
+      ],
+      "pooled_mean_for_contrast": {
+        "approx": 84.28571428571429,
+        "exact": "590/7"
+      },
+      "speed_t": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "speed_v": [
+        0,
+        50,
+        50,
+        0
+      ],
+      "stationary_mean": {
+        "approx": 77.33333333333333,
+        "exact": "232/3"
+      },
+      "stationary_values": [
+        {
+          "approx": 80.0,
+          "exact": "80/1"
+        },
+        {
+          "approx": 82.0,
+          "exact": "82/1"
+        },
+        {
+          "approx": 70.0,
+          "exact": "70/1"
+        }
+      ],
+      "target_t": [
+        2,
+        6,
+        12,
+        18,
+        24,
+        28,
+        32
+      ],
+      "target_v": [
+        80,
+        82,
+        90,
+        92,
+        91,
+        85,
+        70
+      ]
+    }
+  ],
+  "generator": "fixtures/synthetic/an1-reference/an1_oracle.py",
+  "origin": "Synthetic",
+  "schema": "ovl.an1.reference.v1"
+}

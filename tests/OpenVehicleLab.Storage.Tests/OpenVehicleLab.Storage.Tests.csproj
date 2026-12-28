@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <AssemblyName>OpenVehicleLab.Storage.Tests</AssemblyName>
+        <RootNamespace>OpenVehicleLab.Storage.Tests</RootNamespace>
+        <IsPackable>false</IsPackable>
+        <IsTestProject>true</IsTestProject>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\OpenVehicleLab.Core\OpenVehicleLab.Core.csproj" />
+        <ProjectReference Include="..\..\src\OpenVehicleLab.Storage.Sqlite\OpenVehicleLab.Storage.Sqlite.csproj" />
+        <ProjectReference Include="..\..\src\OpenVehicleLab.Cli\OpenVehicleLab.Cli.csproj" />
+        <ProjectReference Include="..\..\src\OpenVehicleLab.Mcp\OpenVehicleLab.Mcp.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" />
+        <PackageReference Include="NUnit" />
+        <PackageReference Include="NUnit3TestAdapter" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <AssemblyMetadata
+            Include="OpenVehicleLab.RepositoryRoot"
+            Value="$(MSBuildThisFileDirectory)../../"
+        />
+        <AssemblyMetadata
+            Include="OpenVehicleLab.CliAssemblyPath"
+            Value="$(MSBuildThisFileDirectory)../../src/OpenVehicleLab.Cli/bin/$(Configuration)/$(TargetFramework)/ovl.dll"
+        />
+        <AssemblyMetadata Include="OpenVehicleLab.BuildConfiguration" Value="$(Configuration)" />
+    </ItemGroup>
+</Project>

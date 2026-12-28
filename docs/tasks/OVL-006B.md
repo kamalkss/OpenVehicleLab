@@ -1,0 +1,25 @@
+# OVL-006B — Production Synthetic Wire Acquisition (`OpenVehicleLab.Adapters.Wire`)
+
+- **Status:** In implementation on `task/OVL-006B-synthetic-wire-acquisition`
+- **Base commit:** `d15cc6d0b29890ac544de146be35d66f5d718a13` (`OVL-006` PR #16, `OVL-006` remediation PR #17, and `OVL-006-R2` PR #18 merged; main CI `48288896806` green on Ubuntu & Windows)
+- **Objective:** Connect the verified `OVL-WIRE-1` binary protocol (`OpenVehicleLab.Protocol`) to the existing `OpenVehicleLab.Core` recording and replay engine through a small, software-only production adapter (`OpenVehicleLab.Adapters.Wire`) implementing `IObservationSource`.
+- **Architecture & Dependencies:**
+  - `OpenVehicleLab.Adapters.Wire` → `OpenVehicleLab.Core`, `OpenVehicleLab.Protocol` (zero external NuGet packages, zero SQLite, zero CLI, zero serial/hardware APIs).
+  - `OpenVehicleLab.Core` remains independent of `Protocol` and `Adapters.Wire`.
+  - `OpenVehicleLab.Protocol` remains zero-dependency.
+- **Allowed paths:** `OpenVehicleLab.slnx`, `src/OpenVehicleLab.Adapters.Wire/**`, `tests/OpenVehicleLab.Adapters.Wire.Tests/**`, `docs/tasks/OVL-006B.md`.
+- **Non-goals:** No physical device discovery, no serial ports, no ESP32 flashing, no real USB/CAN/OBD-II, no automatic reconnection, no desktop UI, no AI/MCP, no CLI bloat (Section 17 optional CLI command intentionally omitted to avoid launching external executables from production CLI), no auto-merge, no marking physical gates (`G1`–`G5`) passed.
+- **Stream Ownership & Bounds:**
+  - Accepts caller-supplied readable `System.IO.Stream`.
+  - Explicit ownership via `WireSessionOptions.LeaveStreamOpen` (`false` default: adapter owns and disposes stream on `DisposeAsync`; `true`: caller retains ownership).
+  - Bounded `ReadBufferBytes` (default 4096 B, max 65536 B), bounded `WireStreamParser` (551 B), and delimiter-sliced frame-by-frame feeding (at most 1 retained decoded frame at a time regardless of `ReadBufferBytes`). No full-stream buffering; backpressure propagates through `IAsyncEnumerable<SourceEvent>`.
+  - Single-use enumeration enforced via `SingleUseSourceGuard`.
+- **Session Lifecycle (`WireSessionState`):**
+  - `AwaitingHello` → `Receiving` → `TerminalReceived` → `Completed`, with terminal `Faulted` on any violation.
+  - Full-boot scope: requires `Hello` before observations, single `boot_id`, strictly contiguous `transport_seq` starting at `1`, strictly contiguous global `observation_seq` starting at `1`, non-decreasing checked `device_ticks`, zero device drops, no `Error`/`Faulted` messages, exact `DeviceStatus(TerminalComplete)` emitted count, zero messages after terminal, and clean `CompleteStream` EOF.
+  - Conservative failure policy: any framing or session violation faults the source immediately, preserving already-committed prefix in SQLite as `Incomplete` (`SourceFault`) and never auto-rearming.
+- **Verification:**
+  - Full failure matrix (24+ deterministic cases) + bounded backpressure/cancellation/large-stream tests.
+  - End-to-end durable SQLite recording from the actual compiled native C++17 `ovl_wire_fixture_producer` → `WireObservationSource` → `RecordingCoordinator` → `SqliteSessionStore` → fresh read-only `ReplayEngine` → independent canonical evidence digest & versioned `SyntheticRawDecoder` (v1/v2) verification.
+  - Evaluated `dotnet msbuild` dependency guard on `OpenVehicleLab.Adapters.Wire.csproj`.
+  - Windows and Ubuntu CI green (including Linux ASan+UBSan and all 3 Python oracles).

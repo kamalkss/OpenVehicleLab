@@ -1,0 +1,685 @@
+# Approved read table, version 3 (CAR-03, CAR-25, CAR-26, CAR-42). Source of truth for the app and the car firmware.
+# Format: id | request hex | label
+# Only services 01, 02, 03, 06, 07 and 0A are allowed, plus parts 00, 04, 06, 08, 0A and 0B of 09. Never part 02: it is the VIN. Adding a row requires review and regenerating the C# and C++ copies.
+obd.disc.0100 | 0100 | Supported PIDs 01-20
+obd.disc.0120 | 0120 | Supported PIDs 21-40
+obd.disc.0140 | 0140 | Supported PIDs 41-60
+obd.pid.0101 | 0101 | Warning lamp and readiness
+obd.pid.0103 | 0103 | Fuel system status
+obd.pid.0104 | 0104 | Calculated engine load
+obd.pid.0105 | 0105 | Engine coolant temperature
+obd.pid.0106 | 0106 | Short-term fuel trim bank 1
+obd.pid.0107 | 0107 | Long-term fuel trim bank 1
+obd.pid.0108 | 0108 | Short-term fuel trim bank 2
+obd.pid.0109 | 0109 | Long-term fuel trim bank 2
+obd.pid.010A | 010A | Fuel pressure
+obd.pid.010B | 010B | Intake manifold pressure
+obd.pid.010C | 010C | Engine speed
+obd.pid.010D | 010D | Vehicle speed
+obd.pid.010E | 010E | Timing advance
+obd.pid.010F | 010F | Intake air temperature
+obd.pid.0110 | 0110 | Mass air flow
+obd.pid.0111 | 0111 | Throttle position
+obd.pid.011F | 011F | Engine run time
+obd.pid.0123 | 0123 | Fuel rail pressure
+obd.pid.0142 | 0142 | Control module voltage
+obd.pid.0146 | 0146 | Ambient air temperature
+obd.pid.015C | 015C | Engine oil temperature
+obd.pid.0121 | 0121 | Distance with warning lamp on
+obd.pid.0122 | 0122 | Fuel rail pressure relative to manifold
+obd.pid.012E | 012E | Commanded evaporative purge
+obd.pid.012F | 012F | Fuel tank level
+obd.pid.0130 | 0130 | Warm-ups since codes cleared
+obd.pid.0131 | 0131 | Distance since codes cleared
+obd.pid.0132 | 0132 | Evaporative system vapour pressure
+obd.pid.0133 | 0133 | Barometric pressure
+obd.pid.013C | 013C | Catalyst temperature bank 1 sensor 1
+obd.pid.013D | 013D | Catalyst temperature bank 2 sensor 1
+obd.pid.013E | 013E | Catalyst temperature bank 1 sensor 2
+obd.pid.013F | 013F | Catalyst temperature bank 2 sensor 2
+obd.pid.0143 | 0143 | Absolute load
+obd.pid.0144 | 0144 | Commanded air-fuel equivalence ratio
+obd.pid.0145 | 0145 | Relative throttle position
+obd.pid.0147 | 0147 | Absolute throttle position B
+obd.pid.0148 | 0148 | Absolute throttle position C
+obd.pid.0149 | 0149 | Accelerator pedal position D
+obd.pid.014A | 014A | Accelerator pedal position E
+obd.pid.014B | 014B | Accelerator pedal position F
+obd.pid.014C | 014C | Commanded throttle actuator
+obd.pid.014D | 014D | Run time with warning lamp on
+obd.pid.014E | 014E | Time since codes cleared
+obd.pid.015E | 015E | Engine fuel rate
+obd.pid.0114 | 0114 | Oxygen sensor 1 (PID 14)
+obd.pid.0115 | 0115 | Oxygen sensor 2 (PID 15)
+obd.pid.0116 | 0116 | Oxygen sensor 3 (PID 16)
+obd.pid.0117 | 0117 | Oxygen sensor 4 (PID 17)
+obd.pid.0118 | 0118 | Oxygen sensor 5 (PID 18)
+obd.pid.0119 | 0119 | Oxygen sensor 6 (PID 19)
+obd.pid.011A | 011A | Oxygen sensor 7 (PID 1A)
+obd.pid.011B | 011B | Oxygen sensor 8 (PID 1B)
+obd.pid.0124 | 0124 | Oxygen sensor 1 (PID 24)
+obd.pid.0125 | 0125 | Oxygen sensor 2 (PID 25)
+obd.pid.0126 | 0126 | Oxygen sensor 3 (PID 26)
+obd.pid.0127 | 0127 | Oxygen sensor 4 (PID 27)
+obd.pid.0128 | 0128 | Oxygen sensor 5 (PID 28)
+obd.pid.0129 | 0129 | Oxygen sensor 6 (PID 29)
+obd.pid.012A | 012A | Oxygen sensor 7 (PID 2A)
+obd.pid.012B | 012B | Oxygen sensor 8 (PID 2B)
+obd.pid.0134 | 0134 | Oxygen sensor 1 (PID 34)
+obd.pid.0135 | 0135 | Oxygen sensor 2 (PID 35)
+obd.pid.0136 | 0136 | Oxygen sensor 3 (PID 36)
+obd.pid.0137 | 0137 | Oxygen sensor 4 (PID 37)
+obd.pid.0138 | 0138 | Oxygen sensor 5 (PID 38)
+obd.pid.0139 | 0139 | Oxygen sensor 6 (PID 39)
+obd.pid.013A | 013A | Oxygen sensor 7 (PID 3A)
+obd.pid.013B | 013B | Oxygen sensor 8 (PID 3B)
+obd.dtc.stored | 03 | Stored trouble codes
+obd.dtc.pending | 07 | Pending trouble codes
+obd.dtc.permanent | 0A | Permanent trouble codes
+obd.ff.00 | 020000 | Freeze frame: supported values
+obd.ff.02 | 020200 | Freeze frame: trigger DTC
+obd.ff.05 | 020500 | Freeze frame: coolant temperature
+obd.ff.0C | 020C00 | Freeze frame: engine speed
+obd.ff.04 | 020400 | Freeze frame: engine load
+obd.ff.06 | 020600 | Freeze frame: short-term fuel trim bank 1
+obd.ff.07 | 020700 | Freeze frame: long-term fuel trim bank 1
+obd.ff.0B | 020B00 | Freeze frame: intake manifold pressure
+obd.ff.0D | 020D00 | Freeze frame: vehicle speed
+obd.ff.0F | 020F00 | Freeze frame: intake air temperature
+obd.ff.11 | 021100 | Freeze frame: throttle position
+obd.mon.A0 | 06A0 | Supported monitor results A1-C0
+obd.mon.A1 | 06A1 | Misfire monitor, all cylinders
+obd.mon.A2 | 06A2 | Misfire counts, cylinder 1
+obd.mon.A3 | 06A3 | Misfire counts, cylinder 2
+obd.mon.A4 | 06A4 | Misfire counts, cylinder 3
+obd.mon.A5 | 06A5 | Misfire counts, cylinder 4
+obd.mon.A6 | 06A6 | Misfire counts, cylinder 5
+obd.mon.A7 | 06A7 | Misfire counts, cylinder 6
+obd.info.04 | 0904 | Calibration identifiers
+# CAR-42: the rest of the standard. Asked only after the car lists the item as supported.
+obd.x01.02 | 0102 | Value 02
+obd.x01.12 | 0112 | Value 12
+obd.x01.13 | 0113 | Value 13
+obd.x01.1C | 011C | Value 1C
+obd.x01.1D | 011D | Value 1D
+obd.x01.1E | 011E | Value 1E
+obd.x01.2C | 012C | Value 2C
+obd.x01.2D | 012D | Value 2D
+obd.x01.41 | 0141 | Value 41
+obd.x01.4F | 014F | Value 4F
+obd.x01.50 | 0150 | Value 50
+obd.x01.51 | 0151 | Value 51
+obd.x01.52 | 0152 | Value 52
+obd.x01.53 | 0153 | Value 53
+obd.x01.54 | 0154 | Value 54
+obd.x01.55 | 0155 | Value 55
+obd.x01.56 | 0156 | Value 56
+obd.x01.57 | 0157 | Value 57
+obd.x01.58 | 0158 | Value 58
+obd.x01.59 | 0159 | Value 59
+obd.x01.5A | 015A | Value 5A
+obd.x01.5B | 015B | Value 5B
+obd.x01.5D | 015D | Value 5D
+obd.x01.5F | 015F | Value 5F
+obd.x01.60 | 0160 | Value 60
+obd.x01.61 | 0161 | Value 61
+obd.x01.62 | 0162 | Value 62
+obd.x01.63 | 0163 | Value 63
+obd.x01.64 | 0164 | Value 64
+obd.x01.65 | 0165 | Value 65
+obd.x01.66 | 0166 | Value 66
+obd.x01.67 | 0167 | Value 67
+obd.x01.68 | 0168 | Value 68
+obd.x01.69 | 0169 | Value 69
+obd.x01.6A | 016A | Value 6A
+obd.x01.6B | 016B | Value 6B
+obd.x01.6C | 016C | Value 6C
+obd.x01.6D | 016D | Value 6D
+obd.x01.6E | 016E | Value 6E
+obd.x01.6F | 016F | Value 6F
+obd.x01.70 | 0170 | Value 70
+obd.x01.71 | 0171 | Value 71
+obd.x01.72 | 0172 | Value 72
+obd.x01.73 | 0173 | Value 73
+obd.x01.74 | 0174 | Value 74
+obd.x01.75 | 0175 | Value 75
+obd.x01.76 | 0176 | Value 76
+obd.x01.77 | 0177 | Value 77
+obd.x01.78 | 0178 | Value 78
+obd.x01.79 | 0179 | Value 79
+obd.x01.7A | 017A | Value 7A
+obd.x01.7B | 017B | Value 7B
+obd.x01.7C | 017C | Value 7C
+obd.x01.7D | 017D | Value 7D
+obd.x01.7E | 017E | Value 7E
+obd.x01.7F | 017F | Value 7F
+obd.x01.80 | 0180 | Value 80
+obd.x01.81 | 0181 | Value 81
+obd.x01.82 | 0182 | Value 82
+obd.x01.83 | 0183 | Value 83
+obd.x01.84 | 0184 | Value 84
+obd.x01.85 | 0185 | Value 85
+obd.x01.86 | 0186 | Value 86
+obd.x01.87 | 0187 | Value 87
+obd.x01.88 | 0188 | Value 88
+obd.x01.89 | 0189 | Value 89
+obd.x01.8A | 018A | Value 8A
+obd.x01.8B | 018B | Value 8B
+obd.x01.8C | 018C | Value 8C
+obd.x01.8D | 018D | Value 8D
+obd.x01.8E | 018E | Value 8E
+obd.x01.8F | 018F | Value 8F
+obd.x01.90 | 0190 | Value 90
+obd.x01.91 | 0191 | Value 91
+obd.x01.92 | 0192 | Value 92
+obd.x01.93 | 0193 | Value 93
+obd.x01.94 | 0194 | Value 94
+obd.x01.95 | 0195 | Value 95
+obd.x01.96 | 0196 | Value 96
+obd.x01.97 | 0197 | Value 97
+obd.x01.98 | 0198 | Value 98
+obd.x01.99 | 0199 | Value 99
+obd.x01.9A | 019A | Value 9A
+obd.x01.9B | 019B | Value 9B
+obd.x01.9C | 019C | Value 9C
+obd.x01.9D | 019D | Value 9D
+obd.x01.9E | 019E | Value 9E
+obd.x01.9F | 019F | Value 9F
+obd.x01.A0 | 01A0 | Value A0
+obd.x01.A1 | 01A1 | Value A1
+obd.x01.A2 | 01A2 | Value A2
+obd.x01.A3 | 01A3 | Value A3
+obd.x01.A4 | 01A4 | Value A4
+obd.x01.A5 | 01A5 | Value A5
+obd.x01.A6 | 01A6 | Value A6
+obd.x01.A7 | 01A7 | Value A7
+obd.x01.A8 | 01A8 | Value A8
+obd.x01.A9 | 01A9 | Value A9
+obd.x01.AA | 01AA | Value AA
+obd.x01.AB | 01AB | Value AB
+obd.x01.AC | 01AC | Value AC
+obd.x01.AD | 01AD | Value AD
+obd.x01.AE | 01AE | Value AE
+obd.x01.AF | 01AF | Value AF
+obd.x01.B0 | 01B0 | Value B0
+obd.x01.B1 | 01B1 | Value B1
+obd.x01.B2 | 01B2 | Value B2
+obd.x01.B3 | 01B3 | Value B3
+obd.x01.B4 | 01B4 | Value B4
+obd.x01.B5 | 01B5 | Value B5
+obd.x01.B6 | 01B6 | Value B6
+obd.x01.B7 | 01B7 | Value B7
+obd.x01.B8 | 01B8 | Value B8
+obd.x01.B9 | 01B9 | Value B9
+obd.x01.BA | 01BA | Value BA
+obd.x01.BB | 01BB | Value BB
+obd.x01.BC | 01BC | Value BC
+obd.x01.BD | 01BD | Value BD
+obd.x01.BE | 01BE | Value BE
+obd.x01.BF | 01BF | Value BF
+obd.x01.C0 | 01C0 | Value C0
+obd.x01.C1 | 01C1 | Value C1
+obd.x01.C2 | 01C2 | Value C2
+obd.x01.C3 | 01C3 | Value C3
+obd.x01.C4 | 01C4 | Value C4
+obd.x01.C5 | 01C5 | Value C5
+obd.x01.C6 | 01C6 | Value C6
+obd.x01.C7 | 01C7 | Value C7
+obd.x01.C8 | 01C8 | Value C8
+obd.x01.C9 | 01C9 | Value C9
+obd.x01.CA | 01CA | Value CA
+obd.x01.CB | 01CB | Value CB
+obd.x01.CC | 01CC | Value CC
+obd.x01.CD | 01CD | Value CD
+obd.x01.CE | 01CE | Value CE
+obd.x01.CF | 01CF | Value CF
+obd.x01.D0 | 01D0 | Value D0
+obd.x01.D1 | 01D1 | Value D1
+obd.x01.D2 | 01D2 | Value D2
+obd.x01.D3 | 01D3 | Value D3
+obd.x01.D4 | 01D4 | Value D4
+obd.x01.D5 | 01D5 | Value D5
+obd.x01.D6 | 01D6 | Value D6
+obd.x01.D7 | 01D7 | Value D7
+obd.x01.D8 | 01D8 | Value D8
+obd.x01.D9 | 01D9 | Value D9
+obd.x01.DA | 01DA | Value DA
+obd.x01.DB | 01DB | Value DB
+obd.x01.DC | 01DC | Value DC
+obd.x01.DD | 01DD | Value DD
+obd.x01.DE | 01DE | Value DE
+obd.x01.DF | 01DF | Value DF
+obd.x02.01 | 020100 | Freeze frame value 01
+obd.x02.03 | 020300 | Freeze frame value 03
+obd.x02.08 | 020800 | Freeze frame value 08
+obd.x02.09 | 020900 | Freeze frame value 09
+obd.x02.0A | 020A00 | Freeze frame value 0A
+obd.x02.0E | 020E00 | Freeze frame value 0E
+obd.x02.10 | 021000 | Freeze frame value 10
+obd.x02.12 | 021200 | Freeze frame value 12
+obd.x02.13 | 021300 | Freeze frame value 13
+obd.x02.14 | 021400 | Freeze frame value 14
+obd.x02.15 | 021500 | Freeze frame value 15
+obd.x02.16 | 021600 | Freeze frame value 16
+obd.x02.17 | 021700 | Freeze frame value 17
+obd.x02.18 | 021800 | Freeze frame value 18
+obd.x02.19 | 021900 | Freeze frame value 19
+obd.x02.1A | 021A00 | Freeze frame value 1A
+obd.x02.1B | 021B00 | Freeze frame value 1B
+obd.x02.1C | 021C00 | Freeze frame value 1C
+obd.x02.1D | 021D00 | Freeze frame value 1D
+obd.x02.1E | 021E00 | Freeze frame value 1E
+obd.x02.1F | 021F00 | Freeze frame value 1F
+obd.x02.20 | 022000 | Freeze frame value 20
+obd.x02.21 | 022100 | Freeze frame value 21
+obd.x02.22 | 022200 | Freeze frame value 22
+obd.x02.23 | 022300 | Freeze frame value 23
+obd.x02.24 | 022400 | Freeze frame value 24
+obd.x02.25 | 022500 | Freeze frame value 25
+obd.x02.26 | 022600 | Freeze frame value 26
+obd.x02.27 | 022700 | Freeze frame value 27
+obd.x02.28 | 022800 | Freeze frame value 28
+obd.x02.29 | 022900 | Freeze frame value 29
+obd.x02.2A | 022A00 | Freeze frame value 2A
+obd.x02.2B | 022B00 | Freeze frame value 2B
+obd.x02.2C | 022C00 | Freeze frame value 2C
+obd.x02.2D | 022D00 | Freeze frame value 2D
+obd.x02.2E | 022E00 | Freeze frame value 2E
+obd.x02.2F | 022F00 | Freeze frame value 2F
+obd.x02.30 | 023000 | Freeze frame value 30
+obd.x02.31 | 023100 | Freeze frame value 31
+obd.x02.32 | 023200 | Freeze frame value 32
+obd.x02.33 | 023300 | Freeze frame value 33
+obd.x02.34 | 023400 | Freeze frame value 34
+obd.x02.35 | 023500 | Freeze frame value 35
+obd.x02.36 | 023600 | Freeze frame value 36
+obd.x02.37 | 023700 | Freeze frame value 37
+obd.x02.38 | 023800 | Freeze frame value 38
+obd.x02.39 | 023900 | Freeze frame value 39
+obd.x02.3A | 023A00 | Freeze frame value 3A
+obd.x02.3B | 023B00 | Freeze frame value 3B
+obd.x02.3C | 023C00 | Freeze frame value 3C
+obd.x02.3D | 023D00 | Freeze frame value 3D
+obd.x02.3E | 023E00 | Freeze frame value 3E
+obd.x02.3F | 023F00 | Freeze frame value 3F
+obd.x02.40 | 024000 | Freeze frame value 40
+obd.x02.41 | 024100 | Freeze frame value 41
+obd.x02.42 | 024200 | Freeze frame value 42
+obd.x02.43 | 024300 | Freeze frame value 43
+obd.x02.44 | 024400 | Freeze frame value 44
+obd.x02.45 | 024500 | Freeze frame value 45
+obd.x02.46 | 024600 | Freeze frame value 46
+obd.x02.47 | 024700 | Freeze frame value 47
+obd.x02.48 | 024800 | Freeze frame value 48
+obd.x02.49 | 024900 | Freeze frame value 49
+obd.x02.4A | 024A00 | Freeze frame value 4A
+obd.x02.4B | 024B00 | Freeze frame value 4B
+obd.x02.4C | 024C00 | Freeze frame value 4C
+obd.x02.4D | 024D00 | Freeze frame value 4D
+obd.x02.4E | 024E00 | Freeze frame value 4E
+obd.x02.4F | 024F00 | Freeze frame value 4F
+obd.x02.50 | 025000 | Freeze frame value 50
+obd.x02.51 | 025100 | Freeze frame value 51
+obd.x02.52 | 025200 | Freeze frame value 52
+obd.x02.53 | 025300 | Freeze frame value 53
+obd.x02.54 | 025400 | Freeze frame value 54
+obd.x02.55 | 025500 | Freeze frame value 55
+obd.x02.56 | 025600 | Freeze frame value 56
+obd.x02.57 | 025700 | Freeze frame value 57
+obd.x02.58 | 025800 | Freeze frame value 58
+obd.x02.59 | 025900 | Freeze frame value 59
+obd.x02.5A | 025A00 | Freeze frame value 5A
+obd.x02.5B | 025B00 | Freeze frame value 5B
+obd.x02.5C | 025C00 | Freeze frame value 5C
+obd.x02.5D | 025D00 | Freeze frame value 5D
+obd.x02.5E | 025E00 | Freeze frame value 5E
+obd.x02.5F | 025F00 | Freeze frame value 5F
+obd.x02.60 | 026000 | Freeze frame value 60
+obd.x02.61 | 026100 | Freeze frame value 61
+obd.x02.62 | 026200 | Freeze frame value 62
+obd.x02.63 | 026300 | Freeze frame value 63
+obd.x02.64 | 026400 | Freeze frame value 64
+obd.x02.65 | 026500 | Freeze frame value 65
+obd.x02.66 | 026600 | Freeze frame value 66
+obd.x02.67 | 026700 | Freeze frame value 67
+obd.x02.68 | 026800 | Freeze frame value 68
+obd.x02.69 | 026900 | Freeze frame value 69
+obd.x02.6A | 026A00 | Freeze frame value 6A
+obd.x02.6B | 026B00 | Freeze frame value 6B
+obd.x02.6C | 026C00 | Freeze frame value 6C
+obd.x02.6D | 026D00 | Freeze frame value 6D
+obd.x02.6E | 026E00 | Freeze frame value 6E
+obd.x02.6F | 026F00 | Freeze frame value 6F
+obd.x02.70 | 027000 | Freeze frame value 70
+obd.x02.71 | 027100 | Freeze frame value 71
+obd.x02.72 | 027200 | Freeze frame value 72
+obd.x02.73 | 027300 | Freeze frame value 73
+obd.x02.74 | 027400 | Freeze frame value 74
+obd.x02.75 | 027500 | Freeze frame value 75
+obd.x02.76 | 027600 | Freeze frame value 76
+obd.x02.77 | 027700 | Freeze frame value 77
+obd.x02.78 | 027800 | Freeze frame value 78
+obd.x02.79 | 027900 | Freeze frame value 79
+obd.x02.7A | 027A00 | Freeze frame value 7A
+obd.x02.7B | 027B00 | Freeze frame value 7B
+obd.x02.7C | 027C00 | Freeze frame value 7C
+obd.x02.7D | 027D00 | Freeze frame value 7D
+obd.x02.7E | 027E00 | Freeze frame value 7E
+obd.x02.7F | 027F00 | Freeze frame value 7F
+obd.x02.80 | 028000 | Freeze frame value 80
+obd.x02.81 | 028100 | Freeze frame value 81
+obd.x02.82 | 028200 | Freeze frame value 82
+obd.x02.83 | 028300 | Freeze frame value 83
+obd.x02.84 | 028400 | Freeze frame value 84
+obd.x02.85 | 028500 | Freeze frame value 85
+obd.x02.86 | 028600 | Freeze frame value 86
+obd.x02.87 | 028700 | Freeze frame value 87
+obd.x02.88 | 028800 | Freeze frame value 88
+obd.x02.89 | 028900 | Freeze frame value 89
+obd.x02.8A | 028A00 | Freeze frame value 8A
+obd.x02.8B | 028B00 | Freeze frame value 8B
+obd.x02.8C | 028C00 | Freeze frame value 8C
+obd.x02.8D | 028D00 | Freeze frame value 8D
+obd.x02.8E | 028E00 | Freeze frame value 8E
+obd.x02.8F | 028F00 | Freeze frame value 8F
+obd.x02.90 | 029000 | Freeze frame value 90
+obd.x02.91 | 029100 | Freeze frame value 91
+obd.x02.92 | 029200 | Freeze frame value 92
+obd.x02.93 | 029300 | Freeze frame value 93
+obd.x02.94 | 029400 | Freeze frame value 94
+obd.x02.95 | 029500 | Freeze frame value 95
+obd.x02.96 | 029600 | Freeze frame value 96
+obd.x02.97 | 029700 | Freeze frame value 97
+obd.x02.98 | 029800 | Freeze frame value 98
+obd.x02.99 | 029900 | Freeze frame value 99
+obd.x02.9A | 029A00 | Freeze frame value 9A
+obd.x02.9B | 029B00 | Freeze frame value 9B
+obd.x02.9C | 029C00 | Freeze frame value 9C
+obd.x02.9D | 029D00 | Freeze frame value 9D
+obd.x02.9E | 029E00 | Freeze frame value 9E
+obd.x02.9F | 029F00 | Freeze frame value 9F
+obd.x02.A0 | 02A000 | Freeze frame value A0
+obd.x02.A1 | 02A100 | Freeze frame value A1
+obd.x02.A2 | 02A200 | Freeze frame value A2
+obd.x02.A3 | 02A300 | Freeze frame value A3
+obd.x02.A4 | 02A400 | Freeze frame value A4
+obd.x02.A5 | 02A500 | Freeze frame value A5
+obd.x02.A6 | 02A600 | Freeze frame value A6
+obd.x02.A7 | 02A700 | Freeze frame value A7
+obd.x02.A8 | 02A800 | Freeze frame value A8
+obd.x02.A9 | 02A900 | Freeze frame value A9
+obd.x02.AA | 02AA00 | Freeze frame value AA
+obd.x02.AB | 02AB00 | Freeze frame value AB
+obd.x02.AC | 02AC00 | Freeze frame value AC
+obd.x02.AD | 02AD00 | Freeze frame value AD
+obd.x02.AE | 02AE00 | Freeze frame value AE
+obd.x02.AF | 02AF00 | Freeze frame value AF
+obd.x02.B0 | 02B000 | Freeze frame value B0
+obd.x02.B1 | 02B100 | Freeze frame value B1
+obd.x02.B2 | 02B200 | Freeze frame value B2
+obd.x02.B3 | 02B300 | Freeze frame value B3
+obd.x02.B4 | 02B400 | Freeze frame value B4
+obd.x02.B5 | 02B500 | Freeze frame value B5
+obd.x02.B6 | 02B600 | Freeze frame value B6
+obd.x02.B7 | 02B700 | Freeze frame value B7
+obd.x02.B8 | 02B800 | Freeze frame value B8
+obd.x02.B9 | 02B900 | Freeze frame value B9
+obd.x02.BA | 02BA00 | Freeze frame value BA
+obd.x02.BB | 02BB00 | Freeze frame value BB
+obd.x02.BC | 02BC00 | Freeze frame value BC
+obd.x02.BD | 02BD00 | Freeze frame value BD
+obd.x02.BE | 02BE00 | Freeze frame value BE
+obd.x02.BF | 02BF00 | Freeze frame value BF
+obd.x02.C0 | 02C000 | Freeze frame value C0
+obd.x02.C1 | 02C100 | Freeze frame value C1
+obd.x02.C2 | 02C200 | Freeze frame value C2
+obd.x02.C3 | 02C300 | Freeze frame value C3
+obd.x02.C4 | 02C400 | Freeze frame value C4
+obd.x02.C5 | 02C500 | Freeze frame value C5
+obd.x02.C6 | 02C600 | Freeze frame value C6
+obd.x02.C7 | 02C700 | Freeze frame value C7
+obd.x02.C8 | 02C800 | Freeze frame value C8
+obd.x02.C9 | 02C900 | Freeze frame value C9
+obd.x02.CA | 02CA00 | Freeze frame value CA
+obd.x02.CB | 02CB00 | Freeze frame value CB
+obd.x02.CC | 02CC00 | Freeze frame value CC
+obd.x02.CD | 02CD00 | Freeze frame value CD
+obd.x02.CE | 02CE00 | Freeze frame value CE
+obd.x02.CF | 02CF00 | Freeze frame value CF
+obd.x02.D0 | 02D000 | Freeze frame value D0
+obd.x02.D1 | 02D100 | Freeze frame value D1
+obd.x02.D2 | 02D200 | Freeze frame value D2
+obd.x02.D3 | 02D300 | Freeze frame value D3
+obd.x02.D4 | 02D400 | Freeze frame value D4
+obd.x02.D5 | 02D500 | Freeze frame value D5
+obd.x02.D6 | 02D600 | Freeze frame value D6
+obd.x02.D7 | 02D700 | Freeze frame value D7
+obd.x02.D8 | 02D800 | Freeze frame value D8
+obd.x02.D9 | 02D900 | Freeze frame value D9
+obd.x02.DA | 02DA00 | Freeze frame value DA
+obd.x02.DB | 02DB00 | Freeze frame value DB
+obd.x02.DC | 02DC00 | Freeze frame value DC
+obd.x02.DD | 02DD00 | Freeze frame value DD
+obd.x02.DE | 02DE00 | Freeze frame value DE
+obd.x02.DF | 02DF00 | Freeze frame value DF
+obd.x06.00 | 0600 | Self-test result 00
+obd.x06.01 | 0601 | Self-test result 01
+obd.x06.02 | 0602 | Self-test result 02
+obd.x06.03 | 0603 | Self-test result 03
+obd.x06.04 | 0604 | Self-test result 04
+obd.x06.05 | 0605 | Self-test result 05
+obd.x06.06 | 0606 | Self-test result 06
+obd.x06.07 | 0607 | Self-test result 07
+obd.x06.08 | 0608 | Self-test result 08
+obd.x06.09 | 0609 | Self-test result 09
+obd.x06.0A | 060A | Self-test result 0A
+obd.x06.0B | 060B | Self-test result 0B
+obd.x06.0C | 060C | Self-test result 0C
+obd.x06.0D | 060D | Self-test result 0D
+obd.x06.0E | 060E | Self-test result 0E
+obd.x06.0F | 060F | Self-test result 0F
+obd.x06.10 | 0610 | Self-test result 10
+obd.x06.11 | 0611 | Self-test result 11
+obd.x06.12 | 0612 | Self-test result 12
+obd.x06.13 | 0613 | Self-test result 13
+obd.x06.14 | 0614 | Self-test result 14
+obd.x06.15 | 0615 | Self-test result 15
+obd.x06.16 | 0616 | Self-test result 16
+obd.x06.17 | 0617 | Self-test result 17
+obd.x06.18 | 0618 | Self-test result 18
+obd.x06.19 | 0619 | Self-test result 19
+obd.x06.1A | 061A | Self-test result 1A
+obd.x06.1B | 061B | Self-test result 1B
+obd.x06.1C | 061C | Self-test result 1C
+obd.x06.1D | 061D | Self-test result 1D
+obd.x06.1E | 061E | Self-test result 1E
+obd.x06.1F | 061F | Self-test result 1F
+obd.x06.20 | 0620 | Self-test result 20
+obd.x06.21 | 0621 | Self-test result 21
+obd.x06.22 | 0622 | Self-test result 22
+obd.x06.23 | 0623 | Self-test result 23
+obd.x06.24 | 0624 | Self-test result 24
+obd.x06.25 | 0625 | Self-test result 25
+obd.x06.26 | 0626 | Self-test result 26
+obd.x06.27 | 0627 | Self-test result 27
+obd.x06.28 | 0628 | Self-test result 28
+obd.x06.29 | 0629 | Self-test result 29
+obd.x06.2A | 062A | Self-test result 2A
+obd.x06.2B | 062B | Self-test result 2B
+obd.x06.2C | 062C | Self-test result 2C
+obd.x06.2D | 062D | Self-test result 2D
+obd.x06.2E | 062E | Self-test result 2E
+obd.x06.2F | 062F | Self-test result 2F
+obd.x06.30 | 0630 | Self-test result 30
+obd.x06.31 | 0631 | Self-test result 31
+obd.x06.32 | 0632 | Self-test result 32
+obd.x06.33 | 0633 | Self-test result 33
+obd.x06.34 | 0634 | Self-test result 34
+obd.x06.35 | 0635 | Self-test result 35
+obd.x06.36 | 0636 | Self-test result 36
+obd.x06.37 | 0637 | Self-test result 37
+obd.x06.38 | 0638 | Self-test result 38
+obd.x06.39 | 0639 | Self-test result 39
+obd.x06.3A | 063A | Self-test result 3A
+obd.x06.3B | 063B | Self-test result 3B
+obd.x06.3C | 063C | Self-test result 3C
+obd.x06.3D | 063D | Self-test result 3D
+obd.x06.3E | 063E | Self-test result 3E
+obd.x06.3F | 063F | Self-test result 3F
+obd.x06.40 | 0640 | Self-test result 40
+obd.x06.41 | 0641 | Self-test result 41
+obd.x06.42 | 0642 | Self-test result 42
+obd.x06.43 | 0643 | Self-test result 43
+obd.x06.44 | 0644 | Self-test result 44
+obd.x06.45 | 0645 | Self-test result 45
+obd.x06.46 | 0646 | Self-test result 46
+obd.x06.47 | 0647 | Self-test result 47
+obd.x06.48 | 0648 | Self-test result 48
+obd.x06.49 | 0649 | Self-test result 49
+obd.x06.4A | 064A | Self-test result 4A
+obd.x06.4B | 064B | Self-test result 4B
+obd.x06.4C | 064C | Self-test result 4C
+obd.x06.4D | 064D | Self-test result 4D
+obd.x06.4E | 064E | Self-test result 4E
+obd.x06.4F | 064F | Self-test result 4F
+obd.x06.50 | 0650 | Self-test result 50
+obd.x06.51 | 0651 | Self-test result 51
+obd.x06.52 | 0652 | Self-test result 52
+obd.x06.53 | 0653 | Self-test result 53
+obd.x06.54 | 0654 | Self-test result 54
+obd.x06.55 | 0655 | Self-test result 55
+obd.x06.56 | 0656 | Self-test result 56
+obd.x06.57 | 0657 | Self-test result 57
+obd.x06.58 | 0658 | Self-test result 58
+obd.x06.59 | 0659 | Self-test result 59
+obd.x06.5A | 065A | Self-test result 5A
+obd.x06.5B | 065B | Self-test result 5B
+obd.x06.5C | 065C | Self-test result 5C
+obd.x06.5D | 065D | Self-test result 5D
+obd.x06.5E | 065E | Self-test result 5E
+obd.x06.5F | 065F | Self-test result 5F
+obd.x06.60 | 0660 | Self-test result 60
+obd.x06.61 | 0661 | Self-test result 61
+obd.x06.62 | 0662 | Self-test result 62
+obd.x06.63 | 0663 | Self-test result 63
+obd.x06.64 | 0664 | Self-test result 64
+obd.x06.65 | 0665 | Self-test result 65
+obd.x06.66 | 0666 | Self-test result 66
+obd.x06.67 | 0667 | Self-test result 67
+obd.x06.68 | 0668 | Self-test result 68
+obd.x06.69 | 0669 | Self-test result 69
+obd.x06.6A | 066A | Self-test result 6A
+obd.x06.6B | 066B | Self-test result 6B
+obd.x06.6C | 066C | Self-test result 6C
+obd.x06.6D | 066D | Self-test result 6D
+obd.x06.6E | 066E | Self-test result 6E
+obd.x06.6F | 066F | Self-test result 6F
+obd.x06.70 | 0670 | Self-test result 70
+obd.x06.71 | 0671 | Self-test result 71
+obd.x06.72 | 0672 | Self-test result 72
+obd.x06.73 | 0673 | Self-test result 73
+obd.x06.74 | 0674 | Self-test result 74
+obd.x06.75 | 0675 | Self-test result 75
+obd.x06.76 | 0676 | Self-test result 76
+obd.x06.77 | 0677 | Self-test result 77
+obd.x06.78 | 0678 | Self-test result 78
+obd.x06.79 | 0679 | Self-test result 79
+obd.x06.7A | 067A | Self-test result 7A
+obd.x06.7B | 067B | Self-test result 7B
+obd.x06.7C | 067C | Self-test result 7C
+obd.x06.7D | 067D | Self-test result 7D
+obd.x06.7E | 067E | Self-test result 7E
+obd.x06.7F | 067F | Self-test result 7F
+obd.x06.80 | 0680 | Self-test result 80
+obd.x06.81 | 0681 | Self-test result 81
+obd.x06.82 | 0682 | Self-test result 82
+obd.x06.83 | 0683 | Self-test result 83
+obd.x06.84 | 0684 | Self-test result 84
+obd.x06.85 | 0685 | Self-test result 85
+obd.x06.86 | 0686 | Self-test result 86
+obd.x06.87 | 0687 | Self-test result 87
+obd.x06.88 | 0688 | Self-test result 88
+obd.x06.89 | 0689 | Self-test result 89
+obd.x06.8A | 068A | Self-test result 8A
+obd.x06.8B | 068B | Self-test result 8B
+obd.x06.8C | 068C | Self-test result 8C
+obd.x06.8D | 068D | Self-test result 8D
+obd.x06.8E | 068E | Self-test result 8E
+obd.x06.8F | 068F | Self-test result 8F
+obd.x06.90 | 0690 | Self-test result 90
+obd.x06.91 | 0691 | Self-test result 91
+obd.x06.92 | 0692 | Self-test result 92
+obd.x06.93 | 0693 | Self-test result 93
+obd.x06.94 | 0694 | Self-test result 94
+obd.x06.95 | 0695 | Self-test result 95
+obd.x06.96 | 0696 | Self-test result 96
+obd.x06.97 | 0697 | Self-test result 97
+obd.x06.98 | 0698 | Self-test result 98
+obd.x06.99 | 0699 | Self-test result 99
+obd.x06.9A | 069A | Self-test result 9A
+obd.x06.9B | 069B | Self-test result 9B
+obd.x06.9C | 069C | Self-test result 9C
+obd.x06.9D | 069D | Self-test result 9D
+obd.x06.9E | 069E | Self-test result 9E
+obd.x06.9F | 069F | Self-test result 9F
+obd.x06.A8 | 06A8 | Self-test result A8
+obd.x06.A9 | 06A9 | Self-test result A9
+obd.x06.AA | 06AA | Self-test result AA
+obd.x06.AB | 06AB | Self-test result AB
+obd.x06.AC | 06AC | Self-test result AC
+obd.x06.AD | 06AD | Self-test result AD
+obd.x06.AE | 06AE | Self-test result AE
+obd.x06.AF | 06AF | Self-test result AF
+obd.x06.B0 | 06B0 | Self-test result B0
+obd.x06.B1 | 06B1 | Self-test result B1
+obd.x06.B2 | 06B2 | Self-test result B2
+obd.x06.B3 | 06B3 | Self-test result B3
+obd.x06.B4 | 06B4 | Self-test result B4
+obd.x06.B5 | 06B5 | Self-test result B5
+obd.x06.B6 | 06B6 | Self-test result B6
+obd.x06.B7 | 06B7 | Self-test result B7
+obd.x06.B8 | 06B8 | Self-test result B8
+obd.x06.B9 | 06B9 | Self-test result B9
+obd.x06.BA | 06BA | Self-test result BA
+obd.x06.BB | 06BB | Self-test result BB
+obd.x06.BC | 06BC | Self-test result BC
+obd.x06.BD | 06BD | Self-test result BD
+obd.x06.BE | 06BE | Self-test result BE
+obd.x06.BF | 06BF | Self-test result BF
+obd.x06.C0 | 06C0 | Self-test result C0
+obd.x06.C1 | 06C1 | Self-test result C1
+obd.x06.C2 | 06C2 | Self-test result C2
+obd.x06.C3 | 06C3 | Self-test result C3
+obd.x06.C4 | 06C4 | Self-test result C4
+obd.x06.C5 | 06C5 | Self-test result C5
+obd.x06.C6 | 06C6 | Self-test result C6
+obd.x06.C7 | 06C7 | Self-test result C7
+obd.x06.C8 | 06C8 | Self-test result C8
+obd.x06.C9 | 06C9 | Self-test result C9
+obd.x06.CA | 06CA | Self-test result CA
+obd.x06.CB | 06CB | Self-test result CB
+obd.x06.CC | 06CC | Self-test result CC
+obd.x06.CD | 06CD | Self-test result CD
+obd.x06.CE | 06CE | Self-test result CE
+obd.x06.CF | 06CF | Self-test result CF
+obd.x06.D0 | 06D0 | Self-test result D0
+obd.x06.D1 | 06D1 | Self-test result D1
+obd.x06.D2 | 06D2 | Self-test result D2
+obd.x06.D3 | 06D3 | Self-test result D3
+obd.x06.D4 | 06D4 | Self-test result D4
+obd.x06.D5 | 06D5 | Self-test result D5
+obd.x06.D6 | 06D6 | Self-test result D6
+obd.x06.D7 | 06D7 | Self-test result D7
+obd.x06.D8 | 06D8 | Self-test result D8
+obd.x06.D9 | 06D9 | Self-test result D9
+obd.x06.DA | 06DA | Self-test result DA
+obd.x06.DB | 06DB | Self-test result DB
+obd.x06.DC | 06DC | Self-test result DC
+obd.x06.DD | 06DD | Self-test result DD
+obd.x06.DE | 06DE | Self-test result DE
+obd.x06.DF | 06DF | Self-test result DF
+obd.x09.00 | 0900 | Module information 00
+obd.x09.06 | 0906 | Module information 06
+obd.x09.08 | 0908 | Module information 08
+obd.x09.0A | 090A | Module information 0A
+obd.x09.0B | 090B | Module information 0B

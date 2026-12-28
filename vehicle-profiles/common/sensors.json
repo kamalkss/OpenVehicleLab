@@ -1,0 +1,1129 @@
+{
+  "formatVersion": "ovl.car-sensors.v1",
+  "car": "common",
+  "sources": [
+    {
+      "id": "wikipedia",
+      "publisher": "Wikipedia",
+      "title": "OBD-II PIDs",
+      "document": "https://en.wikipedia.org/wiki/OBD-II_PIDs",
+      "revision": "no date given",
+      "read": "2026-12-24",
+      "market": "International",
+      "appliesTo": "Standard OBD-II values; not checked for any single car",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "SensorDefinition",
+      "claim": "What the value is and its unit"
+    },
+    {
+      "id": "css",
+      "publisher": "CSS Electronics",
+      "title": "OBD2 PID overview",
+      "document": "https://www.csselectronics.com/pages/obd2-pid-table-on-board-diagnostics-j1979",
+      "revision": "no date given",
+      "read": "2026-12-24",
+      "market": "International",
+      "appliesTo": "Standard OBD-II values; not checked for any single car",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "SensorDefinition",
+      "claim": "What the value is and its unit"
+    },
+    {
+      "id": "motor",
+      "publisher": "MOTOR Magazine",
+      "title": "Doing It All With Generic Datastream",
+      "document": "https://www.motor.com/wp-content/uploads/DoingItAllWithGenericDatastream-July2014.pdf",
+      "revision": "2014-07",
+      "read": "2026-12-24",
+      "market": "United States",
+      "appliesTo": "Standard OBD-II values; not checked for any single car",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "SensorDefinition",
+      "claim": "What the value is and its unit"
+    },
+    {
+      "id": "ovl-guidance",
+      "publisher": "OpenVehicleLab",
+      "title": "General workshop hints of this project",
+      "document": "Our own words: why a value matters and what to compare it with. Not a document about your car, and not checked by a car maker",
+      "revision": "2026-12",
+      "read": "2026-12-24",
+      "market": "International",
+      "appliesTo": "Petrol cars in general",
+      "access": "Written for this project",
+      "claimType": "SensorGuidance",
+      "claim": "Why the value matters"
+    },
+    {
+      "id": "wikipedia-2026-12-26",
+      "publisher": "Wikipedia",
+      "title": "OBD-II PIDs",
+      "document": "https://en.wikipedia.org/wiki/OBD-II_PIDs",
+      "revision": "no date given",
+      "read": "2026-12-26",
+      "market": "International",
+      "appliesTo": "Standard OBD-II values; not checked for any single car",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "SensorDefinition",
+      "claim": "What the value is and its unit"
+    },
+    {
+      "id": "css-2026-12-26",
+      "publisher": "CSS Electronics",
+      "title": "OBD2 PID overview",
+      "document": "https://www.csselectronics.com/pages/obd2-pid-table-on-board-diagnostics-j1979",
+      "revision": "no date given",
+      "read": "2026-12-26",
+      "market": "International",
+      "appliesTo": "Standard OBD-II values; not checked for any single car",
+      "access": "Public web page. Only the meaning was used, in our own words",
+      "claimType": "SensorDefinition",
+      "claim": "What the value is and its unit"
+    }
+  ],
+  "sensors": [
+    {
+      "id": "obd.hybrid_battery_remaining_life",
+      "dataOrigin": "Calculated",
+      "name": "Hybrid battery remaining",
+      "group": "Electrical Power",
+      "meaning": "What the car reports as the remaining life of the hybrid battery pack.",
+      "whyItMatters": "The computer estimates it. One reading is not a battery test.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.coolant_temp_sensor1",
+      "dataOrigin": "DirectPhysical",
+      "name": "Coolant temperature, sensor 1",
+      "group": "Cooling",
+      "meaning": "Coolant temperature from the first sensor of a car that reports two.",
+      "whyItMatters": "Compare it with the second sensor and with how long the engine has run.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.coolant_temp_sensor2",
+      "dataOrigin": "DirectPhysical",
+      "name": "Coolant temperature, sensor 2",
+      "group": "Cooling",
+      "meaning": "Coolant temperature from the second sensor, often at the radiator outlet.",
+      "whyItMatters": "A warm second sensor on a cold drive can mean that the thermostat lets coolant through.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.odometer",
+      "dataOrigin": "Counter",
+      "name": "Odometer",
+      "group": "Vehicle Speed & Driveline",
+      "meaning": "The distance the car reports it has travelled.",
+      "whyItMatters": "It dates a recording against the car's service history.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.calculated_engine_load",
+      "dataOrigin": "Calculated",
+      "name": "Engine load",
+      "group": "Engine & Combustion",
+      "meaning": "How hard the engine works, as a share of the most it could do at this engine speed. The engine computer calculates it, mainly from the airflow.",
+      "whyItMatters": "Almost every other value depends on load. Compare two recordings only at a similar load.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.coolant_temp",
+      "dataOrigin": "DirectPhysical",
+      "name": "Coolant temperature",
+      "group": "Cooling",
+      "meaning": "Temperature of the liquid that cools the engine.",
+      "whyItMatters": "It shows whether the engine warms up and then holds its temperature. The mixture, the idle speed and the cooling fan depend on it.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.short_term_fuel_trim_bank1",
+      "dataOrigin": "Calculated",
+      "name": "Fuel trim, short term (bank 1)",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "The quick correction of the fuel amount on bank 1, the side with cylinder 1. Above zero, the computer adds fuel. Below zero, it takes fuel away.",
+      "whyItMatters": "It moves all the time while the oxygen sensor steers the mixture. Read it together with the long-term trim.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.long_term_fuel_trim_bank1",
+      "dataOrigin": "LearnedAdaptation",
+      "name": "Fuel trim, long term (bank 1)",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "The correction of the fuel amount that the computer has learned over time on bank 1, the side with cylinder 1. Above zero, it adds fuel. Below zero, it takes fuel away.",
+      "whyItMatters": "A value far from zero in one direction points to an air leak, a fuel pressure fault or a wrong sensor value. Compare idle with a higher engine speed: an air leak shows most at idle.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.short_term_fuel_trim_bank2",
+      "dataOrigin": "Calculated",
+      "name": "Fuel trim, short term (bank 2)",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "The quick correction of the fuel amount on bank 2, the other side of a V engine. Above zero, the computer adds fuel. Below zero, it takes fuel away.",
+      "whyItMatters": "It moves all the time while the oxygen sensor steers the mixture. Read it together with the long-term trim.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.long_term_fuel_trim_bank2",
+      "dataOrigin": "LearnedAdaptation",
+      "name": "Fuel trim, long term (bank 2)",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "The correction of the fuel amount that the computer has learned over time on bank 2, the other side of a V engine. Above zero, it adds fuel. Below zero, it takes fuel away.",
+      "whyItMatters": "A value far from zero in one direction points to an air leak, a fuel pressure fault or a wrong sensor value. Compare it with bank 1: one bad bank points to a cause on that side.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.fuel_pressure",
+      "dataOrigin": "DirectPhysical",
+      "name": "Fuel pressure",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "Pressure in the fuel supply, compared with the outside air.",
+      "whyItMatters": "Too little pressure gives a lean mixture and loss of power.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.intake_manifold_abs_pressure",
+      "dataOrigin": "DirectPhysical",
+      "name": "Intake manifold pressure",
+      "group": "Air Intake & Throttle",
+      "meaning": "Air pressure between the throttle and the engine, measured from zero pressure.",
+      "whyItMatters": "It is low when the throttle is closed and rises when you press the accelerator. An air leak makes it too high at idle.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.engine_speed",
+      "dataOrigin": "DirectPhysical",
+      "name": "Engine speed",
+      "group": "Engine & Combustion",
+      "meaning": "How many turns the crankshaft makes per minute.",
+      "whyItMatters": "Most other values only make sense together with it. An uneven idle can point to a misfire or an air leak.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.vehicle_speed",
+      "dataOrigin": "Unknown",
+      "name": "Vehicle speed",
+      "group": "Vehicle Speed & Driveline",
+      "meaning": "Speed of the car as the engine computer knows it.",
+      "whyItMatters": "It tells driving from standing still in a recording. It may differ a little from the speedometer.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.timing_advance",
+      "dataOrigin": "Commanded",
+      "name": "Ignition timing",
+      "group": "Ignition & Timing",
+      "meaning": "How long before the top of the piston stroke the spark comes, as an angle.",
+      "whyItMatters": "The computer moves the spark later when it hears knocking or protects the engine. That costs power and fuel.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.intake_air_temp",
+      "dataOrigin": "DirectPhysical",
+      "name": "Intake air temperature",
+      "group": "Air Intake & Throttle",
+      "meaning": "Temperature of the air that goes into the engine.",
+      "whyItMatters": "Cold air holds more oxygen, so the computer uses it to work out the fuel amount.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.maf_air_flow",
+      "dataOrigin": "DirectPhysical",
+      "name": "Airflow into the engine",
+      "group": "Air Intake & Throttle",
+      "meaning": "Weight of the air that flows into the engine each second, measured by the airflow sensor (MAF).",
+      "whyItMatters": "The computer works out the fuel from it. A dirty sensor that reads too low makes the mixture lean.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.throttle_position",
+      "dataOrigin": "DirectPhysical",
+      "name": "Throttle position",
+      "group": "Air Intake & Throttle",
+      "meaning": "How far the throttle is open. It may show more than zero when closed.",
+      "whyItMatters": "It should follow the accelerator without jumps.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.engine_run_time",
+      "dataOrigin": "Counter",
+      "name": "Time since engine start",
+      "group": "Engine & Combustion",
+      "meaning": "How long the engine has been running since the last start.",
+      "whyItMatters": "It shows how far a warm-up has come, which helps to judge temperatures and fuel trims.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.distance_with_mil_on",
+      "dataOrigin": "Counter",
+      "name": "Distance with the engine lamp on",
+      "group": "Emissions & Readiness",
+      "meaning": "How far the car has driven since the engine warning lamp came on.",
+      "whyItMatters": "It tells how long a fault has been there.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.fuel_rail_pressure_relative",
+      "dataOrigin": "DirectPhysical",
+      "name": "Fuel rail pressure, compared with the intake",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "Pressure in the fuel rail, compared with the pressure in the intake manifold.",
+      "whyItMatters": "This difference decides how much fuel an injector gives when it opens.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.fuel_rail_gauge_pressure",
+      "dataOrigin": "DirectPhysical",
+      "name": "Fuel rail pressure",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "Pressure in the fuel rail, compared with the outside air. Mostly for engines that inject straight into the cylinder.",
+      "whyItMatters": "It should follow what the computer asks for. If it falls during hard acceleration, the fuel supply may be too weak.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.commanded_evap_purge",
+      "dataOrigin": "Commanded",
+      "name": "Wanted purge of fuel vapour",
+      "group": "Emissions & Readiness",
+      "meaning": "How far the computer opens the valve that lets fuel vapour from the tank flow to the engine.",
+      "whyItMatters": "Vapour adds fuel, so it can move the fuel trims for a while.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.fuel_tank_level",
+      "dataOrigin": "Unknown",
+      "name": "Fuel level",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "How full the tank is.",
+      "whyItMatters": "The leak test of the vapour system only runs at certain fuel levels, and an almost empty tank can cause misfires.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.warmups_since_codes_cleared",
+      "dataOrigin": "Counter",
+      "name": "Warm-ups since codes were cleared",
+      "group": "Emissions & Readiness",
+      "meaning": "How many times the engine has warmed up from cold since the fault codes were last cleared.",
+      "whyItMatters": "A low number means that some self-tests may not have run yet, so \"no codes\" says little.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.distance_since_codes_cleared",
+      "dataOrigin": "Counter",
+      "name": "Distance since codes were cleared",
+      "group": "Emissions & Readiness",
+      "meaning": "How far the car has driven since the fault codes were last cleared.",
+      "whyItMatters": "A short distance means that someone cleared codes lately. Faults may then not have come back yet.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.evap_vapor_pressure",
+      "dataOrigin": "DirectPhysical",
+      "name": "Pressure in the fuel vapour system",
+      "group": "Emissions & Readiness",
+      "meaning": "Pressure in the tank and vapour system, compared with the outside air. It can be below zero.",
+      "whyItMatters": "The computer uses it to find leaks. A value that never changes can point to a leak or a faulty sensor.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.barometric_pressure",
+      "dataOrigin": "Unknown",
+      "name": "Outside air pressure",
+      "group": "Air Intake & Throttle",
+      "meaning": "Pressure of the outside air. It changes with height and weather.",
+      "whyItMatters": "With the ignition on and the engine off, the intake manifold pressure should be about the same. That is an easy check of both values.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.catalyst_temp_bank1_sensor1",
+      "dataOrigin": "EstimatedModelled",
+      "name": "Catalytic converter temperature (bank 1, position 1)",
+      "group": "Emissions & Readiness",
+      "meaning": "Temperature at measuring place 1 of the catalytic converter of bank 1. Many cars calculate it and have no real sensor there.",
+      "whyItMatters": "The converter only cleans well when it is hot. A misfire can make it far too hot. Do not read small differences into a calculated value.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.catalyst_temp_bank2_sensor1",
+      "dataOrigin": "EstimatedModelled",
+      "name": "Catalytic converter temperature (bank 2, position 1)",
+      "group": "Emissions & Readiness",
+      "meaning": "Temperature at measuring place 1 of the catalytic converter of bank 2. Many cars calculate it and have no real sensor there.",
+      "whyItMatters": "The converter only cleans well when it is hot. A misfire can make it far too hot. Do not read small differences into a calculated value.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.catalyst_temp_bank1_sensor2",
+      "dataOrigin": "EstimatedModelled",
+      "name": "Catalytic converter temperature (bank 1, position 2)",
+      "group": "Emissions & Readiness",
+      "meaning": "Temperature at measuring place 2 of the catalytic converter of bank 1. Many cars calculate it and have no real sensor there.",
+      "whyItMatters": "The converter only cleans well when it is hot. A misfire can make it far too hot. Do not read small differences into a calculated value.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.catalyst_temp_bank2_sensor2",
+      "dataOrigin": "EstimatedModelled",
+      "name": "Catalytic converter temperature (bank 2, position 2)",
+      "group": "Emissions & Readiness",
+      "meaning": "Temperature at measuring place 2 of the catalytic converter of bank 2. Many cars calculate it and have no real sensor there.",
+      "whyItMatters": "The converter only cleans well when it is hot. A misfire can make it far too hot. Do not read small differences into a calculated value.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.control_module_voltage",
+      "dataOrigin": "DirectPhysical",
+      "name": "Voltage at the engine computer",
+      "group": "Electrical Power",
+      "meaning": "Supply voltage that the engine computer measures at its own plug.",
+      "whyItMatters": "It shows how well battery and alternator do while starting and driving. Low voltage can cause many false fault codes.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.absolute_load",
+      "dataOrigin": "Calculated",
+      "name": "Cylinder filling (absolute load)",
+      "group": "Engine & Combustion",
+      "meaning": "How much air gets into the cylinders, compared with cylinders filled with air at normal outside pressure.",
+      "whyItMatters": "It allows a fairer comparison between engine speeds than the plain engine load. Turbo engines can go above one hundred.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.commanded_air_fuel_equiv_ratio",
+      "dataOrigin": "Commanded",
+      "name": "Wanted air and fuel mixture (lambda)",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "The mixture that the computer asks for. One means exactly enough air to burn all fuel. Lower is richer, higher is leaner.",
+      "whyItMatters": "It is what the computer wants, not what it gets. Compare it with the fuel trims to see whether the engine reaches it.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.relative_throttle_position",
+      "dataOrigin": "Calculated",
+      "name": "Throttle position, from learned closed point",
+      "group": "Air Intake & Throttle",
+      "meaning": "How far the throttle is open, counted from the closed position that the computer has learned.",
+      "whyItMatters": "A dirty throttle body changes the closed point, so this can differ from the plain throttle position.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.ambient_air_temp",
+      "dataOrigin": "DirectPhysical",
+      "name": "Outside temperature",
+      "group": "Air Intake & Throttle",
+      "meaning": "Temperature of the air outside the car.",
+      "whyItMatters": "On an engine that stood overnight, it should be close to the coolant and intake air temperature.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.absolute_throttle_position_b",
+      "dataOrigin": "DirectPhysical",
+      "name": "Throttle position, sensor B",
+      "group": "Air Intake & Throttle",
+      "meaning": "The second signal for the position of the throttle.",
+      "whyItMatters": "The computer compares the signals to notice a fault. They may show different numbers, but should move together.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.absolute_throttle_position_c",
+      "dataOrigin": "DirectPhysical",
+      "name": "Throttle position, sensor C",
+      "group": "Air Intake & Throttle",
+      "meaning": "The third signal for the position of the throttle.",
+      "whyItMatters": "The computer compares the signals to notice a fault. They may show different numbers, but should move together.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.accelerator_pedal_position_d",
+      "dataOrigin": "DirectPhysical",
+      "name": "Accelerator pedal, sensor D",
+      "group": "Air Intake & Throttle",
+      "meaning": "The first signal for how far the accelerator pedal is pressed.",
+      "whyItMatters": "The computer compares the pedal signals for safety. They may show different numbers, but should move together without jumps.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.accelerator_pedal_position_e",
+      "dataOrigin": "DirectPhysical",
+      "name": "Accelerator pedal, sensor E",
+      "group": "Air Intake & Throttle",
+      "meaning": "The second signal for how far the accelerator pedal is pressed.",
+      "whyItMatters": "The computer compares the pedal signals for safety. They may show different numbers, but should move together without jumps.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.accelerator_pedal_position_f",
+      "dataOrigin": "DirectPhysical",
+      "name": "Accelerator pedal, sensor F",
+      "group": "Air Intake & Throttle",
+      "meaning": "The third signal for how far the accelerator pedal is pressed.",
+      "whyItMatters": "Only cars with a third pedal signal report it. It should move together with the others.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.commanded_throttle_actuator",
+      "dataOrigin": "Commanded",
+      "name": "Wanted throttle position",
+      "group": "Air Intake & Throttle",
+      "meaning": "How far the computer wants the throttle to be open.",
+      "whyItMatters": "If the real throttle position does not follow, the throttle may be dirty or its motor faulty.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.time_run_with_mil_on",
+      "dataOrigin": "Counter",
+      "name": "Running time with the engine lamp on",
+      "group": "Emissions & Readiness",
+      "meaning": "How long the engine has run since the engine warning lamp came on.",
+      "whyItMatters": "It tells how long a fault has been there, also when the car hardly moved.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.time_since_codes_cleared",
+      "dataOrigin": "Counter",
+      "name": "Time since codes were cleared",
+      "group": "Emissions & Readiness",
+      "meaning": "How much time has passed since the fault codes were last cleared.",
+      "whyItMatters": "A short time means that the car may not have finished its self-tests yet.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.evap_absolute_vapor_pressure",
+      "dataOrigin": "DirectPhysical",
+      "name": "Pressure in the fuel vapour system, from zero",
+      "group": "Emissions & Readiness",
+      "meaning": "Pressure in the tank and vapour system, measured from zero pressure.",
+      "whyItMatters": "The same information as the other vapour pressure, but the outside air pressure is included.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.short_term_secondary_o2_trim_bank1",
+      "dataOrigin": "Calculated",
+      "name": "Fuel trim from the rear oxygen sensor, short term (bank 1)",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "A small, quick correction of the mixture, based on the oxygen sensor after the catalytic converter of bank 1.",
+      "whyItMatters": "It fine-tunes the mixture for the converter. Many cars do not report it.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.long_term_secondary_o2_trim_bank1",
+      "dataOrigin": "LearnedAdaptation",
+      "name": "Fuel trim from the rear oxygen sensor, long term (bank 1)",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "The learned part of the correction that is based on the oxygen sensor after the catalytic converter of bank 1.",
+      "whyItMatters": "A large value can point to an ageing front sensor or a small exhaust leak. Many cars do not report it.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.short_term_secondary_o2_trim_bank2",
+      "dataOrigin": "Calculated",
+      "name": "Fuel trim from the rear oxygen sensor, short term (bank 2)",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "A small, quick correction of the mixture, based on the oxygen sensor after the catalytic converter of bank 2.",
+      "whyItMatters": "It fine-tunes the mixture for the converter. Many cars do not report it.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.long_term_secondary_o2_trim_bank2",
+      "dataOrigin": "LearnedAdaptation",
+      "name": "Fuel trim from the rear oxygen sensor, long term (bank 2)",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "The learned part of the correction that is based on the oxygen sensor after the catalytic converter of bank 2.",
+      "whyItMatters": "A large value can point to an ageing front sensor or a small exhaust leak. Many cars do not report it.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.relative_accelerator_pedal_position",
+      "dataOrigin": "Calculated",
+      "name": "Accelerator pedal, from learned rest point",
+      "group": "Air Intake & Throttle",
+      "meaning": "How far the accelerator pedal is pressed, counted from its learned rest position.",
+      "whyItMatters": "It shows what the driver asks for. Compare it with the throttle position to see what the computer does with it.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.engine_oil_temp",
+      "dataOrigin": "Unknown",
+      "name": "Engine oil temperature",
+      "group": "Lubrication",
+      "meaning": "Temperature of the engine oil.",
+      "whyItMatters": "Oil warms up later than coolant. Camshaft adjustment needs warm oil to work well.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.fuel_injection_timing",
+      "dataOrigin": "Unknown",
+      "name": "Fuel injection timing",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "The moment of fuel injection, as an angle of the crankshaft.",
+      "whyItMatters": "Of use mainly to compare recordings of the same car at the same speed and load.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.engine_fuel_rate",
+      "dataOrigin": "Calculated",
+      "name": "Fuel use per hour",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "How much fuel the engine burns per hour, as calculated by the computer.",
+      "whyItMatters": "Together with the vehicle speed it gives the fuel use on a trip. It is a calculation: a full-tank measurement is more certain.",
+      "sources": [
+        "wikipedia",
+        "css",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.demanded_engine_torque",
+      "dataOrigin": "Commanded",
+      "name": "Wanted engine torque",
+      "group": "Engine & Combustion",
+      "meaning": "How much turning force is asked for, as a share of the reference torque.",
+      "whyItMatters": "Compare it with the delivered torque. A large difference means the engine does not give, or is not allowed to give, what is asked.",
+      "sources": [
+        "wikipedia",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.actual_engine_torque",
+      "dataOrigin": "EstimatedModelled",
+      "name": "Delivered engine torque",
+      "group": "Engine & Combustion",
+      "meaning": "How much turning force the engine gives, as a share of the reference torque. The computer calculates it.",
+      "whyItMatters": "It shows the effect of the accelerator, gear changes and any power limit.",
+      "sources": [
+        "wikipedia",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.engine_reference_torque",
+      "dataOrigin": "Identification",
+      "name": "Reference torque",
+      "group": "Engine & Combustion",
+      "meaning": "The fixed turning force that the two torque shares are counted from.",
+      "whyItMatters": "Without it, the torque shares cannot be turned into a real turning force.",
+      "sources": [
+        "wikipedia",
+        "motor",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.commanded_egr",
+      "dataOrigin": "Commanded",
+      "name": "Exhaust recirculation requested",
+      "group": "Emissions & Readiness",
+      "meaning": "How far the computer asks the exhaust recirculation valve to open.",
+      "whyItMatters": "Compare it with the recirculation error when the idle is rough or a code names the valve.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.egr_error",
+      "dataOrigin": "Calculated",
+      "name": "Exhaust recirculation error",
+      "group": "Emissions & Readiness",
+      "meaning": "How far the actual valve position differs from what the computer asked for.",
+      "whyItMatters": "A difference that stays large suggests checking the valve and its passages.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.fuel_rail_absolute_pressure",
+      "dataOrigin": "DirectPhysical",
+      "name": "Fuel rail pressure, absolute",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "Pressure of the fuel in the rail that feeds the injectors, measured from a vacuum.",
+      "whyItMatters": "Watch it together with engine speed and fuel trim when power is low or starting is hard.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.maf_sensor_a",
+      "dataOrigin": "DirectPhysical",
+      "name": "Air flow, sensor A",
+      "group": "Air Intake & Throttle",
+      "meaning": "Weight of air entering the engine at the first air flow sensor of a car that reports two.",
+      "whyItMatters": "Compare it with the second sensor and with engine speed.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.maf_sensor_b",
+      "dataOrigin": "DirectPhysical",
+      "name": "Air flow, sensor B",
+      "group": "Air Intake & Throttle",
+      "meaning": "Weight of air entering the engine at the second air flow sensor.",
+      "whyItMatters": "Compare it with the first sensor under the same condition.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.egt_bank1_sensor1",
+      "dataOrigin": "DirectPhysical",
+      "name": "Exhaust temperature, bank 1, sensor 1",
+      "group": "Emissions & Readiness",
+      "meaning": "Temperature of the exhaust gas at one point on the first cylinder bank.",
+      "whyItMatters": "Compare it with the other exhaust sensors under the same load.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.egt_bank1_sensor2",
+      "dataOrigin": "DirectPhysical",
+      "name": "Exhaust temperature, bank 1, sensor 2",
+      "group": "Emissions & Readiness",
+      "meaning": "Temperature of the exhaust gas at one point on the first cylinder bank.",
+      "whyItMatters": "Compare it with the other exhaust sensors under the same load.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.egt_bank1_sensor3",
+      "dataOrigin": "DirectPhysical",
+      "name": "Exhaust temperature, bank 1, sensor 3",
+      "group": "Emissions & Readiness",
+      "meaning": "Temperature of the exhaust gas at one point on the first cylinder bank.",
+      "whyItMatters": "Compare it with the other exhaust sensors under the same load.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.egt_bank1_sensor4",
+      "dataOrigin": "DirectPhysical",
+      "name": "Exhaust temperature, bank 1, sensor 4",
+      "group": "Emissions & Readiness",
+      "meaning": "Temperature of the exhaust gas at one point on the first cylinder bank.",
+      "whyItMatters": "Compare it with the other exhaust sensors under the same load.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.egt_bank2_sensor1",
+      "dataOrigin": "DirectPhysical",
+      "name": "Exhaust temperature, bank 2, sensor 1",
+      "group": "Emissions & Readiness",
+      "meaning": "Temperature of the exhaust gas at one point on the second cylinder bank.",
+      "whyItMatters": "Compare it with the other exhaust sensors under the same load.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.egt_bank2_sensor2",
+      "dataOrigin": "DirectPhysical",
+      "name": "Exhaust temperature, bank 2, sensor 2",
+      "group": "Emissions & Readiness",
+      "meaning": "Temperature of the exhaust gas at one point on the second cylinder bank.",
+      "whyItMatters": "Compare it with the other exhaust sensors under the same load.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.egt_bank2_sensor3",
+      "dataOrigin": "DirectPhysical",
+      "name": "Exhaust temperature, bank 2, sensor 3",
+      "group": "Emissions & Readiness",
+      "meaning": "Temperature of the exhaust gas at one point on the second cylinder bank.",
+      "whyItMatters": "Compare it with the other exhaust sensors under the same load.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.egt_bank2_sensor4",
+      "dataOrigin": "DirectPhysical",
+      "name": "Exhaust temperature, bank 2, sensor 4",
+      "group": "Emissions & Readiness",
+      "meaning": "Temperature of the exhaust gas at one point on the second cylinder bank.",
+      "whyItMatters": "Compare it with the other exhaust sensors under the same load.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.dpf_temp_bank1_inlet",
+      "dataOrigin": "DirectPhysical",
+      "name": "Particle filter temperature, bank 1, inlet",
+      "group": "Emissions & Readiness",
+      "meaning": "Exhaust gas temperature at the inlet of the diesel particle filter.",
+      "whyItMatters": "It shows whether the filter is hot, for example while it cleans itself.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.dpf_temp_bank1_outlet",
+      "dataOrigin": "DirectPhysical",
+      "name": "Particle filter temperature, bank 1, outlet",
+      "group": "Emissions & Readiness",
+      "meaning": "Exhaust gas temperature at the outlet of the diesel particle filter.",
+      "whyItMatters": "It shows whether the filter is hot, for example while it cleans itself.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.dpf_temp_bank2_inlet",
+      "dataOrigin": "DirectPhysical",
+      "name": "Particle filter temperature, bank 2, inlet",
+      "group": "Emissions & Readiness",
+      "meaning": "Exhaust gas temperature at the inlet of the diesel particle filter.",
+      "whyItMatters": "It shows whether the filter is hot, for example while it cleans itself.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.dpf_temp_bank2_outlet",
+      "dataOrigin": "DirectPhysical",
+      "name": "Particle filter temperature, bank 2, outlet",
+      "group": "Emissions & Readiness",
+      "meaning": "Exhaust gas temperature at the outlet of the diesel particle filter.",
+      "whyItMatters": "It shows whether the filter is hot, for example while it cleans itself.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.engine_friction_percent_torque",
+      "dataOrigin": "EstimatedModelled",
+      "name": "Engine friction torque",
+      "group": "Engine & Combustion",
+      "meaning": "Turning force the engine needs only to keep itself turning, as a share of the reference torque. The computer calculates it.",
+      "whyItMatters": "Read it together with the delivered torque.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.engine_fuel_rate_multi",
+      "dataOrigin": "EstimatedModelled",
+      "name": "Fuel used by the engine, by weight",
+      "group": "Fuel Delivery & Injection",
+      "meaning": "Weight of fuel the engine uses, as the computer calculates it.",
+      "whyItMatters": "Watch it together with air flow and load.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    },
+    {
+      "id": "obd.engine_exhaust_flow_rate",
+      "dataOrigin": "EstimatedModelled",
+      "name": "Exhaust flow",
+      "group": "Emissions & Readiness",
+      "meaning": "Weight of exhaust gas leaving the engine, as the computer calculates it.",
+      "whyItMatters": "Read it together with air flow and the exhaust temperatures.",
+      "sources": [
+        "wikipedia-2026-12-26",
+        "css-2026-12-26",
+        "ovl-guidance"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+<UserControl x:Class="OpenVehicleLab.Desktop.ReplayMonitor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:chrome="clr-namespace:OpenVehicleLab.Desktop.Controls.Chrome"
+    xmlns:charts="clr-namespace:OpenVehicleLab.Desktop.Controls.Charts"
+    xmlns:instruments="clr-namespace:OpenVehicleLab.Desktop.Controls.Instruments"
+    xmlns:replay="clr-namespace:OpenVehicleLab.Desktop.Replay"
+    xmlns:cockpit="clr-namespace:OpenVehicleLab.Desktop.Cockpit"
+    Foreground="{DynamicResource Ink}">
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="Recorded channels" Style="{StaticResource ScreenTitle}"/>
+            <Label DockPanel.Dock="Top" Target="{Binding ElementName=Search}" Padding="0,6" Content="_Find a signal or ECU"/>
+            <TextBox x:Name="Search" DockPanel.Dock="Top" Padding="8,6" TextChanged="FilterChanged" AutomationProperties.Name="Find a signal or ECU"/>
+            <TextBlock x:Name="Count" DockPanel.Dock="Top" Margin="0,6" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/>
+            <Button x:Name="Faults" DockPanel.Dock="Bottom" Margin="0,8,0,0" Click="OpenFaults" MinHeight="38"/>
+            <StackPanel x:Name="KeyMomentPanel" DockPanel.Dock="Bottom" Margin="0,8,0,0" Visibility="Collapsed">
+                <Label Target="{Binding ElementName=KeyMomentList}" Padding="0,4" Content="_Key moments"/>
+                <ComboBox x:Name="KeyMomentList" SelectionChanged="KeyMomentChanged" AutomationProperties.Name="Key moments"/>
+            </StackPanel>
+            <StackPanel x:Name="BookmarkPanel" DockPanel.Dock="Bottom" Margin="0,8,0,0" Visibility="Collapsed">
+                <Label Target="{Binding ElementName=Bookmarks}" Padding="0,4" Content="_Jump to a marked moment"/>
+                <ComboBox x:Name="Bookmarks" SelectionChanged="BookmarkChanged" AutomationProperties.Name="Jump to a marked moment"/>
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                <WrapPanel>
+                    <Button x:Name="PinButton" Content="Pin to compare" Click="PinClicked" AutomationProperties.Name="Pin or unpin the selected sensor"/>
+                    <Button x:Name="ClearPinsButton" Content="Clear" Click="ClearPinsClicked" AutomationProperties.Name="Clear comparison"/>
+                </WrapPanel>
+                <CheckBox x:Name="ShareAxis" Content="Same scale for same unit" Margin="0,4,0,0" Click="ShareAxisClicked"/>
+                <TextBlock x:Name="CompareStatus" TextWrapping="Wrap" MaxHeight="48" FontSize="12" Foreground="{DynamicResource Muted}"
+                           ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+            </StackPanel>
+            <ListBox x:Name="Channels" SelectionChanged="ChannelChanged" AutomationProperties.Name="Recorded channels"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="6">
+                            <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding SourceEcu}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding SourceEcu}"/>
+                            <TextBlock Text="{Binding SignalId}" Foreground="{DynamicResource Muted}" FontFamily="Consolas" FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding SignalId}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" x:Name="Welcome">
+            <StackPanel VerticalAlignment="Center" MaxWidth="660">
+                <TextBlock Text="OFFLINE   /   SENSOR REPLAY" FontWeight="Bold" Foreground="{DynamicResource Teal}"/>
+                <TextBlock x:Name="EmptyTitle" FontSize="26" FontWeight="SemiBold" Margin="0,8" TextWrapping="Wrap"/>
+                <TextBlock x:Name="Hint" FontSize="15" LineHeight="23" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+                <Button x:Name="ClearSearch" Content="Clear search" HorizontalAlignment="Left" Margin="0,18,0,0" Visibility="Collapsed" Click="StartClicked"/>
+                <UniformGrid x:Name="EntryCards" Rows="1" Margin="-4,14,-4,0">
+                <Border x:Name="DemoCard" Style="{StaticResource Card}" Margin="4" Padding="12">
+                    <DockPanel>
+                        <Button x:Name="Start" DockPanel.Dock="Bottom" Padding="4,6" Content="Load OBD Demo" Margin="0,10,0,0" Style="{StaticResource Primary}" Click="StartClicked"/>
+                        <StackPanel>
+                            <chrome:ChromeIcon Data="{DynamicResource IconPlay}" Stroke="{DynamicResource TealDeep}" Width="24" Height="24" HorizontalAlignment="Left"/>
+                            <TextBlock Text="Synthetic demo" FontWeight="SemiBold" Margin="0,8,0,4" TextWrapping="Wrap"/>
+                            <TextBlock Text="Invented readings to explore. No vehicle involved." Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Border x:Name="SqliteCard" Style="{StaticResource Card}" Margin="4" Padding="12">
+                    <DockPanel>
+                        <Button x:Name="OpenSqliteCard" DockPanel.Dock="Bottom" Padding="4,6" Content="Open SQLite Session" Margin="0,10,0,0" Click="OpenSqliteClicked"/>
+                        <StackPanel>
+                            <chrome:ChromeIcon Data="{DynamicResource IconEvidence}" Stroke="{DynamicResource TealDeep}" Width="24" Height="24" HorizontalAlignment="Left"/>
+                            <TextBlock Text="Recorded session" FontWeight="SemiBold" Margin="0,8,0,4" TextWrapping="Wrap"/>
+                            <TextBlock Text="A session file recorded or exported earlier." Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <Border x:Name="CsvCard" Style="{StaticResource Card}" Margin="4" Padding="12">
+                    <DockPanel>
+                        <Button x:Name="ImportCsvCard" DockPanel.Dock="Bottom" Padding="4,6" Content="Import CSV" Margin="0,10,0,0" Click="ImportCsvClicked"/>
+                        <StackPanel>
+                            <chrome:ChromeIcon Data="{DynamicResource IconCompare}" Stroke="{DynamicResource TealDeep}" Width="24" Height="24" HorizontalAlignment="Left"/>
+                            <TextBlock Text="CSV recording" FontWeight="SemiBold" Margin="0,8,0,4" TextWrapping="Wrap"/>
+                            <TextBlock Text="Readings from another tool, kept as unverified." Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                </UniformGrid>
+            </StackPanel>
+        </ScrollViewer>
+        <ScrollViewer x:Name="Detail" Grid.Column="2" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+            <Grid MinHeight="340">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*" MinHeight="100"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Border Style="{StaticResource Card}" Padding="12,8">
+                    <DockPanel>
+                        <instruments:InstrumentReadoutTile x:Name="Tile" DockPanel.Dock="Left" VerticalAlignment="Top" Margin="0,0,14,0"/>
+                        <StackPanel>
+                            <TextBlock x:Name="ChannelName" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="Reading" FontWeight="SemiBold" FontFamily="{StaticResource Mono}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                            <TextBlock x:Name="Quality" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            <TextBlock x:Name="Source" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+                <DockPanel Grid.Row="1" Margin="0,6,0,2">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Clock segment" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox x:Name="Segments" MinWidth="70" AutomationProperties.Name="Clock segment" SelectionChanged="SegmentChanged"/>
+                    </StackPanel>
+                    <TextBlock x:Name="ChartTitle" TextWrapping="Wrap" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </DockPanel>
+                <Grid Grid.Row="2" ClipToBounds="True">
+                    <charts:TelemetryChartControl x:Name="Chart" Visibility="Hidden"/>
+                    <TextBlock x:Name="Explanation" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12"/>
+                </Grid>
+                <DockPanel Grid.Row="3" Margin="0,4">
+                    <TextBlock x:Name="Position" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0" FontFamily="Consolas"/>
+                    <Slider x:Name="Seek" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True" TickFrequency="1" ValueChanged="SeekChanged" AutomationProperties.Name="Replay sample"/>
+                </DockPanel>
+                <WrapPanel Grid.Row="4">
+                    <Button x:Name="Play" Style="{StaticResource Primary}" Width="138" AutomationProperties.Name="Play samples" Click="TogglePlayback">
+                        <StackPanel Orientation="Horizontal">
+                            <chrome:ChromeIcon x:Name="PlayIcon" Data="{DynamicResource IconPlay}" Margin="0,0,6,0"
+                                               Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                            <TextBlock x:Name="PlayText" Text="Play samples"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="Previous" AutomationProperties.Name="Previous" Click="StepBack">
+                        <StackPanel Orientation="Horizontal">
+                            <chrome:ChromeIcon Data="{DynamicResource IconStepBack}" Margin="0,0,6,0"
+                                               Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                            <TextBlock Text="Previous"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="Next" AutomationProperties.Name="Next" Click="StepForward">
+                        <StackPanel Orientation="Horizontal">
+                            <chrome:ChromeIcon Data="{DynamicResource IconStepForward}" Margin="0,0,6,0"
+                                               Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                            <TextBlock Text="Next"/>
+                        </StackPanel>
+                    </Button>
+                    <ComboBox x:Name="Speed" SelectedIndex="1" VerticalContentAlignment="Center" Margin="0,0,12,0" AutomationProperties.Name="Replay pace" SelectionChanged="SpeedChanged">
+                        <ComboBoxItem Content="1 sample/s"/>
+                        <ComboBoxItem Content="2 samples/s"/>
+                        <ComboBoxItem Content="5 samples/s"/>
+                    </ComboBox>
+                    <Button x:Name="InspectButton" Content="Inspect history" Click="InspectClicked"/>
+                </WrapPanel>
+                <replay:ScopeOverlayPanel x:Name="ScopePanel" Grid.Row="5" Margin="0,8,0,0"/>
+                <cockpit:CockpitDashboardPanel x:Name="Cockpit" Grid.Row="6" Margin="0,8,0,0"/>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

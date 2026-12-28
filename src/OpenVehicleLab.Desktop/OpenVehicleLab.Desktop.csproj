@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- The car build needs the Windows SDK version that has Bluetooth LE. It adds no package reference. -->
+    <TargetFramework Condition="'$(OvlCar)' == 'true'">net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>OpenVehicleLab.Desktop</RootNamespace>
+    <AssemblyName>OpenVehicleLab.Desktop</AssemblyName>
+    <ApplicationIcon>Assets\OpenVehicleLab.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\OpenVehicleLab.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenVehicleLab.Adapters.Wire\OpenVehicleLab.Adapters.Wire.csproj" />
+    <ProjectReference Include="..\OpenVehicleLab.Core\OpenVehicleLab.Core.csproj" />
+    <ProjectReference Include="..\OpenVehicleLab.Storage.Sqlite\OpenVehicleLab.Storage.Sqlite.csproj" />
+  </ItemGroup>
+
+  <!-- Desk-bench live view. Off by default: the ordinary app has no serial code and stays locked.
+       Build with -p:OvlBench=true. Opening a port still needs a local, time-limited grant. -->
+  <PropertyGroup Condition="'$(OvlBench)' == 'true'">
+    <DefineConstants>$(DefineConstants);OVL_BENCH</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(OvlBench)' != 'true'">
+    <Compile Remove="Bench\**" />
+  </ItemGroup>
+
+  <!-- Car reader view. Off by default. Build with -p:OvlCar=true. It can open a port only under a local, time-limited
+       BenchPretendCar, G2CarListen or G3CarRead grant, and it never opens the desk-bench listen-only scope. -->
+  <PropertyGroup Condition="'$(OvlCar)' == 'true'">
+    <DefineConstants>$(DefineConstants);OVL_CAR</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(OvlCar)' != 'true'">
+    <Compile Remove="Car\**" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(OvlCar)' == 'true' And '$(OvlBench)' != 'true'">
+    <Compile Include="Bench\BenchSerial.cs" />
+  </ItemGroup>
+  <!-- Optional builds need one more package; keep them from rewriting the ordinary lock file. -->
+  <PropertyGroup Condition="'$(OvlBench)' == 'true' Or '$(OvlCar)' == 'true'">
+    <NuGetLockFilePath>$(MSBuildProjectDirectory)\obj\packages.serial.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(OvlBench)' == 'true' Or '$(OvlCar)' == 'true'">
+    <PackageReference Include="System.IO.Ports" />
+    <Compile Include="..\OpenVehicleLab.Cli\Hosting\SetupApiPortReader.cs" Link="Bench\SetupApiPortReader.cs" />
+    <Compile Include="..\OpenVehicleLab.Cli\Hosting\PresentPortDevice.cs" Link="Bench\PresentPortDevice.cs" />
+    <Compile Include="..\OpenVehicleLab.Cli\Hosting\BuildIdentity.cs" Link="Bench\BuildIdentity.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="OpenVehicleLab.Desktop.Tests" />
+  </ItemGroup>
+</Project>

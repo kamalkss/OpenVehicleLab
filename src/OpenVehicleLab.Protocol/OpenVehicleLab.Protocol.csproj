@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>OpenVehicleLab.Protocol</AssemblyName>
+    <RootNamespace>OpenVehicleLab.Protocol</RootNamespace>
+  </PropertyGroup>
+</Project>

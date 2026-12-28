@@ -1,0 +1,10 @@
+SECONDS;PID;VALUE;UNITS
+0.00;Engine RPM;825;rpm
+0.00;Coolant temp;86;degC
+0.00;Calculated load value;24.5;%
+0.50;Engine RPM;1450;rpm
+0.50;Coolant temp;86;degC
+0.50;Calculated load value;41.2;%
+1.00;Engine RPM;2200;rpm
+1.00;Coolant temp;88;degC
+1.00;Calculated load value;55.0;%

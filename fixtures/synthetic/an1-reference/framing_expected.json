@@ -1,0 +1,392 @@
+{
+  "framing": [
+    {
+      "chunks": [
+        "7",
+        "E",
+        "8",
+        " ",
+        "0",
+        "4",
+        " 41 0C 1A F8",
+        "\r",
+        "\r",
+        ">"
+      ],
+      "eof": false,
+      "expected_events": [
+        {
+          "chunk_count": 9,
+          "first_chunk": 0,
+          "text": "7E8 04 41 0C 1A F8\r\r",
+          "type": "Frame"
+        }
+      ],
+      "id": "fragmented-1char",
+      "max_chars": 8192
+    },
+    {
+      "chunks": [
+        "7E8 04 41 0C 1A F8\r\r",
+        ">"
+      ],
+      "eof": false,
+      "expected_events": [
+        {
+          "chunk_count": 1,
+          "first_chunk": 0,
+          "text": "7E8 04 41 0C 1A F8\r\r",
+          "type": "Frame"
+        }
+      ],
+      "id": "split-prompt",
+      "max_chars": 8192
+    },
+    {
+      "chunks": [
+        "41 0C 1A F8\r\r>41 0D 3C\r\r>"
+      ],
+      "eof": false,
+      "expected_events": [
+        {
+          "chunk_count": 1,
+          "first_chunk": 0,
+          "text": "41 0C 1A F8\r\r",
+          "type": "Frame"
+        },
+        {
+          "chunk_count": 1,
+          "first_chunk": 0,
+          "text": "41 0D 3C\r\r",
+          "type": "Frame"
+        }
+      ],
+      "id": "two-frames-one-chunk",
+      "max_chars": 8192
+    },
+    {
+      "chunks": [
+        "41 0C 1A F8\r\r>41 0D",
+        " 3C\r\r>"
+      ],
+      "eof": false,
+      "expected_events": [
+        {
+          "chunk_count": 1,
+          "first_chunk": 0,
+          "text": "41 0C 1A F8\r\r",
+          "type": "Frame"
+        },
+        {
+          "chunk_count": 2,
+          "first_chunk": 0,
+          "text": "41 0D 3C\r\r",
+          "type": "Frame"
+        }
+      ],
+      "id": "trailing-partial-then-completion",
+      "max_chars": 8192
+    },
+    {
+      "chunks": [
+        ">"
+      ],
+      "eof": false,
+      "expected_events": [
+        {
+          "chunk_count": 0,
+          "first_chunk": 0,
+          "text": "",
+          "type": "Frame"
+        }
+      ],
+      "id": "prompt-only-empty-body",
+      "max_chars": 8192
+    },
+    {
+      "chunks": [
+        "AAAAAAAAAA",
+        "BBBBBBBBBB",
+        "CC>41 0D 3C\r>"
+      ],
+      "eof": false,
+      "expected_events": [
+        {
+          "buffered_chars": 20,
+          "type": "Overflow"
+        },
+        {
+          "type": "ResyncComplete"
+        },
+        {
+          "chunk_count": 1,
+          "first_chunk": 2,
+          "text": "41 0D 3C\r",
+          "type": "Frame"
+        }
+      ],
+      "id": "overflow-then-resync",
+      "max_chars": 16
+    },
+    {
+      "chunks": [
+        "41 0C 1A"
+      ],
+      "eof": true,
+      "expected_events": [
+        {
+          "partial": "41 0C 1A",
+          "type": "Eof"
+        }
+      ],
+      "id": "eof-mid-response",
+      "max_chars": 8192
+    }
+  ],
+  "generator": "fixtures/synthetic/an1-reference/framing_oracle.py",
+  "isotp_assembly": [
+    {
+      "expected": {
+        "payload_hex": "410C1AF8",
+        "status": "Ok"
+      },
+      "id": "single-frame",
+      "lines": [
+        "7E8 04 41 0C 1A F8 00 00"
+      ]
+    },
+    {
+      "expected": {
+        "payload_hex": "410C1AF8",
+        "status": "Ok"
+      },
+      "id": "single-frame-unpadded",
+      "lines": [
+        "7E8 04 41 0C 1A F8"
+      ]
+    },
+    {
+      "expected": {
+        "payload_hex": "43040133013402000201",
+        "status": "Ok"
+      },
+      "id": "multi-frame-padded",
+      "lines": [
+        "7E8 10 0A 43 04 01 33 01 34",
+        "7E8 21 02 00 02 01 55 55 55"
+      ]
+    },
+    {
+      "expected": {
+        "declared": 10,
+        "have": 6,
+        "payload_hex": null,
+        "status": "TruncatedMultiFrame"
+      },
+      "id": "first-frame-only-truncated",
+      "lines": [
+        "7E8 10 0A 43 04 01 33 01 34"
+      ]
+    },
+    {
+      "expected": {
+        "expected": 1,
+        "got": 2,
+        "payload_hex": null,
+        "status": "SequenceError"
+      },
+      "id": "consecutive-sequence-gap",
+      "lines": [
+        "7E8 10 0A 43 04 01 33 01 34",
+        "7E8 22 02 00 02 01 55 55 55"
+      ]
+    },
+    {
+      "expected": {
+        "declared": 15,
+        "have": 13,
+        "payload_hex": null,
+        "status": "TruncatedMultiFrame"
+      },
+      "id": "consecutive-missing-tail",
+      "lines": [
+        "7E8 10 0F 43 04 01 33 01 34",
+        "7E8 21 02 00 02 01 55 55 55"
+      ]
+    }
+  ],
+  "observed_baseline_behaviour": {
+    "error-token-with-data": "'7E8 04 41 0C 1A F8' + 'CAN ERROR' returned Status=CanError with zero responders; the valid data line was dropped from the result.",
+    "first-frame-only-truncated": "ParseDiagnosticExchange returned Status=Ok, IsIsoTpReassembled=false, payload=10 14 49 02 01 31 47 31 (PCI bytes included) for a lone First Frame line.",
+    "identical-headerless-lines": "Two identical headerless lines '41 0C 1A F8' from distinct responders merged under one key and were rejected as Malformed (multiple lines without ISO-TP First Frame).",
+    "late-reply-within-drain": "After 010C timed out, 010D read 010C's late reply: live observation flagged UnrelatedResponse (PID mismatch) but the persisted raw envelope for 010D carried the stale payload with RequestedParameter=0x0D.",
+    "provenance": "Executed 2026-12-17 by Agent 6 against baseline e5af2ae using an uncommitted scratch console (core sources copied, scripted in-memory transport; no hardware). Reproduce by writing an equivalent probe; results are informational, not asserted by this file.",
+    "two-frames-one-chunk": "ElmResponseParser.ReadUntilPromptAsync returned only '41 0C 1A F8'; the second reply '41 0D 3C' was silently discarded (no event, no quality record)."
+  },
+  "origin": "Synthetic",
+  "response_echo_check": [
+    {
+      "expected": "Match",
+      "id": "match",
+      "payload": "41 0D 3C",
+      "pid": 13,
+      "service": 1
+    },
+    {
+      "expected": "PidMismatch",
+      "id": "stale-pid",
+      "payload": "41 0C 1A F8",
+      "pid": 13,
+      "service": 1
+    },
+    {
+      "expected": "ServiceMismatch",
+      "id": "wrong-service",
+      "payload": "43 04 01 33",
+      "pid": 13,
+      "service": 1
+    },
+    {
+      "expected": "NegativeResponse",
+      "id": "negative-response",
+      "payload": "7F 01 12",
+      "pid": 13,
+      "service": 1
+    }
+  ],
+  "schema": "ovl.rt1.framing.reference.v1",
+  "session_correlation": [
+    {
+      "commands": [
+        {
+          "id": "010C",
+          "request_ms": 0
+        },
+        {
+          "id": "010D",
+          "request_ms": 0
+        }
+      ],
+      "drain_ms": 100,
+      "expected": [
+        {
+          "id": "010C",
+          "latency_ms": 40,
+          "outcome": "OnTime",
+          "write_ms": 0
+        },
+        {
+          "id": "010D",
+          "latency_ms": 50,
+          "outcome": "OnTime",
+          "write_ms": 40
+        }
+      ],
+      "frame_arrivals_ms": [
+        40,
+        90
+      ],
+      "id": "all-on-time",
+      "timeout_ms": 100
+    },
+    {
+      "commands": [
+        {
+          "id": "010C",
+          "request_ms": 0
+        },
+        {
+          "id": "010D",
+          "request_ms": 0
+        }
+      ],
+      "drain_ms": 100,
+      "expected": [
+        {
+          "id": "010C",
+          "late_frame_ms": 150,
+          "latency_ms": 150,
+          "outcome": "TimeoutThenLateFrame",
+          "timeout_at_ms": 100,
+          "write_ms": 0
+        },
+        {
+          "id": "010D",
+          "latency_ms": 20,
+          "outcome": "OnTime",
+          "write_ms": 150
+        }
+      ],
+      "frame_arrivals_ms": [
+        150,
+        170
+      ],
+      "id": "late-reply-within-drain",
+      "timeout_ms": 100
+    },
+    {
+      "commands": [
+        {
+          "id": "010C",
+          "request_ms": 0
+        },
+        {
+          "id": "010D",
+          "request_ms": 0
+        }
+      ],
+      "drain_ms": 100,
+      "expected": [
+        {
+          "drain_expired_ms": 200,
+          "id": "010C",
+          "outcome": "TimeoutResyncFailed",
+          "timeout_at_ms": 100,
+          "write_ms": 0
+        },
+        {
+          "id": "(session)",
+          "outcome": "Faulted",
+          "reason": "ResyncFailed"
+        }
+      ],
+      "frame_arrivals_ms": [],
+      "id": "reply-never-arrives",
+      "timeout_ms": 100
+    },
+    {
+      "commands": [
+        {
+          "id": "010C",
+          "request_ms": 0
+        },
+        {
+          "id": "010D",
+          "request_ms": 0
+        }
+      ],
+      "drain_ms": 100,
+      "expected": [
+        {
+          "drain_expired_ms": 200,
+          "id": "010C",
+          "outcome": "TimeoutResyncFailed",
+          "timeout_at_ms": 100,
+          "write_ms": 0
+        },
+        {
+          "id": "(session)",
+          "outcome": "Faulted",
+          "reason": "ResyncFailed"
+        }
+      ],
+      "frame_arrivals_ms": [
+        250,
+        270
+      ],
+      "id": "late-reply-after-drain",
+      "timeout_ms": 100
+    }
+  ],
+  "time_unit": "virtual milliseconds"
+}

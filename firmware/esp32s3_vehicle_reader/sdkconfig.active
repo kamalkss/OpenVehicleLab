@@ -1,0 +1,3 @@
+# Opt-in overlay for the desk bench and Gate G3. Not used unless named explicitly in SDKCONFIG_DEFAULTS.
+CONFIG_OVL_CAR_ACTIVE_READS=y
+CONFIG_OVL_CAR_FLOW_CONTROL=y

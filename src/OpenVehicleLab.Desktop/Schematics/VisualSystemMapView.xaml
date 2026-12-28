@@ -1,0 +1,63 @@
+<UserControl x:Class="OpenVehicleLab.Desktop.Schematics.VisualSystemMapView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="NodeCard" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Card" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="8,5">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Card" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Card" Property="BorderBrush" Value="{DynamicResource Focus}"/>
+                                <Setter TargetName="Card" Property="BorderThickness" Value="3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <DockPanel Margin="14">
+        <WrapPanel x:Name="SystemBar" DockPanel.Dock="Top"/>
+        <TextBlock x:Name="SubtitleText" DockPanel.Dock="Top" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,8,0,0"/>
+        <TextBlock x:Name="SummaryText" DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,2,0,0"/>
+        <TextBlock x:Name="EmptyText" DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,2,0,0"
+                   Text="No recording is open, so every part says Not read. Click a part to read its guide."/>
+        <WrapPanel x:Name="Legend" DockPanel.Dock="Bottom" Margin="0,8,0,0"/>
+        <TextBlock DockPanel.Dock="Bottom" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" FontSize="11" Margin="0,6,0,0"
+                   Text="Our own simplified drawing, not a wiring or layout diagram of any car."/>
+        <Border DockPanel.Dock="Right" Width="300" Margin="12,8,0,0" Padding="12" CornerRadius="8" BorderThickness="1"
+                Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <TextBlock x:Name="TitleText" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" Text="Choose a part"/>
+                    <TextBlock x:Name="PartSubtitleText" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+                    <TextBlock x:Name="StatusText" FontWeight="Bold" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    <Border x:Name="OriginBadge" HorizontalAlignment="Left" Margin="0,4,0,0" Padding="8,2" CornerRadius="4"
+                            Background="{DynamicResource InfoSoft}" BorderBrush="{DynamicResource InfoLine}" BorderThickness="1" Visibility="Collapsed">
+                        <TextBlock x:Name="OriginText" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource Info}"/>
+                    </Border>
+                    <TextBlock x:Name="LiveText" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    <TextBlock x:Name="DetailText" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    <Button x:Name="WikiButton" Content="Read in Diagnosis Wiki" Margin="0,12,0,0" Padding="9,5" IsEnabled="False" Click="WikiClicked"/>
+                    <Button x:Name="PlotButton" Content="Plot in Replay (up to 4 traces)" Margin="0,6,0,0" Padding="9,5" IsEnabled="False"
+                            ToolTip="Pins the values of this part that the recording holds and opens Replay" ToolTipService.ShowOnDisabled="True" Click="PlotClicked"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+        <Viewbox Stretch="Uniform" StretchDirection="DownOnly" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,8,0,0">
+            <Canvas x:Name="Drawing"/>
+        </Viewbox>
+    </DockPanel>
+</UserControl>

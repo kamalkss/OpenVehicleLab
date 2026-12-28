@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OpenVehicleLab.Core/OpenVehicleLab.Core.csproj" />
+    <Project Path="src/OpenVehicleLab.Protocol/OpenVehicleLab.Protocol.csproj" />
+    <Project Path="src/OpenVehicleLab.Adapters.Wire/OpenVehicleLab.Adapters.Wire.csproj" />
+    <Project Path="src/OpenVehicleLab.Storage.Sqlite/OpenVehicleLab.Storage.Sqlite.csproj" />
+    <Project Path="src/OpenVehicleLab.Cli/OpenVehicleLab.Cli.csproj" />
+    <Project Path="src/OpenVehicleLab.Mcp/OpenVehicleLab.Mcp.csproj" />
+    <Project Path="src/OpenVehicleLab.Desktop/OpenVehicleLab.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OpenVehicleLab.Core.Tests/OpenVehicleLab.Core.Tests.csproj" />
+    <Project Path="tests/OpenVehicleLab.Desktop.Tests/OpenVehicleLab.Desktop.Tests.csproj" />
+    <Project Path="tests/OpenVehicleLab.Protocol.Tests/OpenVehicleLab.Protocol.Tests.csproj" />
+    <Project Path="tests/OpenVehicleLab.Adapters.Wire.Tests/OpenVehicleLab.Adapters.Wire.Tests.csproj" />
+    <Project Path="tests/OpenVehicleLab.Storage.Tests/OpenVehicleLab.Storage.Tests.csproj" />
+  </Folder>
+</Solution>

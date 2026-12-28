@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>OpenVehicleLab.Adapters.Wire</AssemblyName>
+    <RootNamespace>OpenVehicleLab.Adapters.Wire</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The command gates are internal: nothing outside this assembly may choose one. Their refusals are tested directly. -->
+    <InternalsVisibleTo Include="OpenVehicleLab.Adapters.Wire.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenVehicleLab.Core\OpenVehicleLab.Core.csproj" />
+    <ProjectReference Include="..\OpenVehicleLab.Protocol\OpenVehicleLab.Protocol.csproj" />
+  </ItemGroup>
+</Project>

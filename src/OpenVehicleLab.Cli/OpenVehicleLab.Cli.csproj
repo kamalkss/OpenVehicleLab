@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <AssemblyName>ovl</AssemblyName>
+        <RootNamespace>OpenVehicleLab.Cli</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\OpenVehicleLab.Core\OpenVehicleLab.Core.csproj" />
+        <ProjectReference Include="..\OpenVehicleLab.Storage.Sqlite\OpenVehicleLab.Storage.Sqlite.csproj" />
+        <ProjectReference Include="..\OpenVehicleLab.Adapters.Wire\OpenVehicleLab.Adapters.Wire.csproj" />
+        <PackageReference Include="System.IO.Ports" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="OpenVehicleLab.Storage.Tests" />
+        <InternalsVisibleTo Include="OpenVehicleLab.Adapters.Wire.Tests" />
+    </ItemGroup>
+</Project>

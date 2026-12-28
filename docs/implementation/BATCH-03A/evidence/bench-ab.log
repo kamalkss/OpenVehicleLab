@@ -1,0 +1,270 @@
+##### round=1 tree=baseline class=RecorderThroughputBenchmarkTests
+  OpenVehicleLab.Core -> <path>
+  OpenVehicleLab.Protocol -> <path>
+  OpenVehicleLab.Storage.Sqlite -> <path>
+  OpenVehicleLab.Adapters.Wire -> <path>
+  OpenVehicleLab.Cli -> <path>
+  OpenVehicleLab.Storage.Tests -> <path>
+Test run for <path> (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+<path>
+  Passed MeasureSustainedRecordingThroughput(100,3) [583 ms]
+  Standard Output Messages:
+ BENCHMARK target=100 obs/s | total=300 | elapsed=540.7 ms | achieved=554.9 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=53248 | walBytes=0 | deltaManagedBytes=2419536
+  Passed MeasureSustainedRecordingThroughput(1000,3) [349 ms]
+  Standard Output Messages:
+ BENCHMARK target=1000 obs/s | total=3000 | elapsed=338.0 ms | achieved=8875.4 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=258048 | walBytes=0 | deltaManagedBytes=549800
+  Passed MeasureSustainedRecordingThroughput(5000,3) [1 s]
+  Standard Output Messages:
+ BENCHMARK target=5000 obs/s | total=15000 | elapsed=1918.9 ms | achieved=7817.1 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=1142784 | walBytes=0 | deltaManagedBytes=1963544
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 4.8422 Seconds
+##### round=1 tree=baseline class=InspectionThroughputBenchmarkTests
+  OpenVehicleLab.Core -> <path>
+  OpenVehicleLab.Protocol -> <path>
+  OpenVehicleLab.Storage.Sqlite -> <path>
+  OpenVehicleLab.Adapters.Wire -> <path>
+  OpenVehicleLab.Cli -> <path>
+  OpenVehicleLab.Storage.Tests -> <path>
+Test run for <path> (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+<path>
+  Passed MeasureInspectAsyncLatencyAndAllocationsAcrossWorkloads [10 s]
+  Standard Output Messages:
+ ENV OS=Microsoft Windows 10.0.26300 | Arch=X64 | Framework=.NET 10.0.16 | CPUs=8
+ INSPECT_BENCH session=bench-warmup | cursor=15 | obs=15 | qual=0 | completeness=Complete | p50_ms=8.906 | p95_ms=16.192 | p99_ms=30.188 | mean_ms=10.316 | mean_alloc_bytes=17256 | db_bytes=32768 | wal_bytes=0
+ INSPECT_BENCH session=bench-warmup-5m | cursor=450 | obs=450 | qual=0 | completeness=Complete | p50_ms=10.583 | p95_ms=28.224 | p99_ms=41.429 | mean_ms=12.550 | mean_alloc_bytes=17284 | db_bytes=73728 | wal_bytes=0
+ INSPECT_BENCH session=bench-5k-noq | cursor=5000 | obs=5000 | qual=0 | completeness=Complete | p50_ms=19.194 | p95_ms=33.522 | p99_ms=44.956 | mean_ms=21.067 | mean_alloc_bytes=17136 | db_bytes=405504 | wal_bytes=0
+ INSPECT_BENCH session=bench-5k-qual | cursor=5000 | obs=4900 | qual=100 | completeness=Incomplete | p50_ms=19.792 | p95_ms=29.177 | p99_ms=32.358 | mean_ms=20.698 | mean_alloc_bytes=43171 | db_bytes=405504 | wal_bytes=0
+ INSPECT_BENCH session=bench-25k-noq | cursor=25000 | obs=25000 | qual=0 | completeness=Complete | p50_ms=54.202 | p95_ms=72.517 | p99_ms=139.253 | mean_ms=58.783 | mean_alloc_bytes=17168 | db_bytes=1892352 | wal_bytes=0
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 12.9515 Seconds
+##### round=1 tree=integration class=RecorderThroughputBenchmarkTests
+  OpenVehicleLab.Core -> <path>
+  OpenVehicleLab.Protocol -> <path>
+  OpenVehicleLab.Storage.Sqlite -> <path>
+  OpenVehicleLab.Adapters.Wire -> <path>
+  OpenVehicleLab.Cli -> <path>
+  OpenVehicleLab.Storage.Tests -> <path>
+Test run for <path> (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+<path>
+  Passed MeasureSustainedRecordingThroughput(100,3) [524 ms]
+  Standard Output Messages:
+ BENCHMARK target=100 obs/s | total=300 | elapsed=483.8 ms | achieved=620.1 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=53248 | walBytes=0 | deltaManagedBytes=2330168
+  Passed MeasureSustainedRecordingThroughput(1000,3) [350 ms]
+  Standard Output Messages:
+ BENCHMARK target=1000 obs/s | total=3000 | elapsed=337.1 ms | achieved=8898.5 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=258048 | walBytes=0 | deltaManagedBytes=1006728
+  Passed MeasureSustainedRecordingThroughput(5000,3) [1 s]
+  Standard Output Messages:
+ BENCHMARK target=5000 obs/s | total=15000 | elapsed=1542.4 ms | achieved=9724.8 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=1142784 | walBytes=0 | deltaManagedBytes=6838088
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 4.7701 Seconds
+##### round=1 tree=integration class=InspectionThroughputBenchmarkTests
+  OpenVehicleLab.Protocol -> <path>
+  OpenVehicleLab.Core -> <path>
+  OpenVehicleLab.Storage.Sqlite -> <path>
+  OpenVehicleLab.Adapters.Wire -> <path>
+  OpenVehicleLab.Cli -> <path>
+  OpenVehicleLab.Storage.Tests -> <path>
+Test run for <path> (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+<path>
+  Passed MeasureInspectAsyncLatencyAndAllocationsAcrossWorkloads [13 s]
+  Standard Output Messages:
+ ENV OS=Microsoft Windows 10.0.26300 | Arch=X64 | Framework=.NET 10.0.16 | CPUs=8
+ INSPECT_BENCH session=bench-warmup | cursor=15 | obs=15 | qual=0 | completeness=Complete | p50_ms=8.798 | p95_ms=28.921 | p99_ms=101.829 | mean_ms=13.198 | mean_alloc_bytes=22976 | db_bytes=32768 | wal_bytes=0
+ INSPECT_BENCH session=bench-warmup-5m | cursor=450 | obs=450 | qual=0 | completeness=Complete | p50_ms=13.761 | p95_ms=29.041 | p99_ms=37.576 | mean_ms=15.367 | mean_alloc_bytes=22941 | db_bytes=73728 | wal_bytes=0
+ INSPECT_BENCH session=bench-5k-noq | cursor=5000 | obs=5000 | qual=0 | completeness=Complete | p50_ms=23.547 | p95_ms=34.547 | p99_ms=42.772 | mean_ms=24.636 | mean_alloc_bytes=22536 | db_bytes=405504 | wal_bytes=0
+ INSPECT_BENCH session=bench-5k-qual | cursor=5000 | obs=4900 | qual=100 | completeness=Incomplete | p50_ms=26.278 | p95_ms=36.375 | p99_ms=43.494 | mean_ms=27.150 | mean_alloc_bytes=48555 | db_bytes=405504 | wal_bytes=0
+ INSPECT_BENCH session=bench-25k-noq | cursor=25000 | obs=25000 | qual=0 | completeness=Complete | p50_ms=79.156 | p95_ms=102.740 | p99_ms=123.730 | mean_ms=82.478 | mean_alloc_bytes=22552 | db_bytes=1892352 | wal_bytes=0
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 15.3986 Seconds
+##### round=2 tree=baseline class=RecorderThroughputBenchmarkTests
+  OpenVehicleLab.Core -> <path>
+  OpenVehicleLab.Protocol -> <path>
+  OpenVehicleLab.Storage.Sqlite -> <path>
+  OpenVehicleLab.Adapters.Wire -> <path>
+  OpenVehicleLab.Cli -> <path>
+  OpenVehicleLab.Storage.Tests -> <path>
+Test run for <path> (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+<path>
+  Passed MeasureSustainedRecordingThroughput(100,3) [598 ms]
+  Standard Output Messages:
+ BENCHMARK target=100 obs/s | total=300 | elapsed=555.1 ms | achieved=540.4 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=53248 | walBytes=0 | deltaManagedBytes=2321984
+  Passed MeasureSustainedRecordingThroughput(1000,3) [405 ms]
+  Standard Output Messages:
+ BENCHMARK target=1000 obs/s | total=3000 | elapsed=391.4 ms | achieved=7665.3 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=258048 | walBytes=0 | deltaManagedBytes=550232
+  Passed MeasureSustainedRecordingThroughput(5000,3) [1 s]
+  Standard Output Messages:
+ BENCHMARK target=5000 obs/s | total=15000 | elapsed=1542.7 ms | achieved=9722.9 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=1142784 | walBytes=0 | deltaManagedBytes=2144232
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 4.6957 Seconds
+##### round=2 tree=baseline class=InspectionThroughputBenchmarkTests
+  OpenVehicleLab.Core -> <path>
+  OpenVehicleLab.Protocol -> <path>
+  OpenVehicleLab.Storage.Sqlite -> <path>
+  OpenVehicleLab.Adapters.Wire -> <path>
+  OpenVehicleLab.Cli -> <path>
+  OpenVehicleLab.Storage.Tests -> <path>
+Test run for <path> (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+<path>
+  Passed MeasureInspectAsyncLatencyAndAllocationsAcrossWorkloads [11 s]
+  Standard Output Messages:
+ ENV OS=Microsoft Windows 10.0.26300 | Arch=X64 | Framework=.NET 10.0.16 | CPUs=8
+ INSPECT_BENCH session=bench-warmup | cursor=15 | obs=15 | qual=0 | completeness=Complete | p50_ms=8.909 | p95_ms=20.054 | p99_ms=27.504 | mean_ms=10.940 | mean_alloc_bytes=17256 | db_bytes=32768 | wal_bytes=0
+ INSPECT_BENCH session=bench-warmup-5m | cursor=450 | obs=450 | qual=0 | completeness=Complete | p50_ms=12.971 | p95_ms=37.806 | p99_ms=59.468 | mean_ms=15.941 | mean_alloc_bytes=17273 | db_bytes=73728 | wal_bytes=0
+ INSPECT_BENCH session=bench-5k-noq | cursor=5000 | obs=5000 | qual=0 | completeness=Complete | p50_ms=25.709 | p95_ms=43.577 | p99_ms=55.069 | mean_ms=27.196 | mean_alloc_bytes=17145 | db_bytes=405504 | wal_bytes=0
+ INSPECT_BENCH session=bench-5k-qual | cursor=5000 | obs=4900 | qual=100 | completeness=Incomplete | p50_ms=23.109 | p95_ms=36.558 | p99_ms=49.204 | mean_ms=25.464 | mean_alloc_bytes=43171 | db_bytes=405504 | wal_bytes=0
+ INSPECT_BENCH session=bench-25k-noq | cursor=25000 | obs=25000 | qual=0 | completeness=Complete | p50_ms=54.573 | p95_ms=77.472 | p99_ms=81.893 | mean_ms=57.333 | mean_alloc_bytes=17168 | db_bytes=1892352 | wal_bytes=0
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 13.9605 Seconds
+##### round=2 tree=integration class=RecorderThroughputBenchmarkTests
+  OpenVehicleLab.Protocol -> <path>
+  OpenVehicleLab.Core -> <path>
+  OpenVehicleLab.Adapters.Wire -> <path>
+  OpenVehicleLab.Storage.Sqlite -> <path>
+  OpenVehicleLab.Cli -> <path>
+  OpenVehicleLab.Storage.Tests -> <path>
+Test run for <path> (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+<path>
+  Passed MeasureSustainedRecordingThroughput(100,3) [363 ms]
+  Standard Output Messages:
+ BENCHMARK target=100 obs/s | total=300 | elapsed=319.2 ms | achieved=940.0 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=53248 | walBytes=0 | deltaManagedBytes=2435856
+  Passed MeasureSustainedRecordingThroughput(1000,3) [310 ms]
+  Standard Output Messages:
+ BENCHMARK target=1000 obs/s | total=3000 | elapsed=299.1 ms | achieved=10031.7 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=258048 | walBytes=0 | deltaManagedBytes=727880
+  Passed MeasureSustainedRecordingThroughput(5000,3) [1 s]
+  Standard Output Messages:
+ BENCHMARK target=5000 obs/s | total=15000 | elapsed=1229.9 ms | achieved=12196.2 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=1142784 | walBytes=0 | deltaManagedBytes=3844304
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 3.5825 Seconds
+##### round=2 tree=integration class=InspectionThroughputBenchmarkTests
+  OpenVehicleLab.Core -> <path>
+  OpenVehicleLab.Protocol -> <path>
+  OpenVehicleLab.Storage.Sqlite -> <path>
+  OpenVehicleLab.Adapters.Wire -> <path>
+  OpenVehicleLab.Cli -> <path>
+  OpenVehicleLab.Storage.Tests -> <path>
+Test run for <path> (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+<path>
+  Passed MeasureInspectAsyncLatencyAndAllocationsAcrossWorkloads [10 s]
+  Standard Output Messages:
+ ENV OS=Microsoft Windows 10.0.26300 | Arch=X64 | Framework=.NET 10.0.16 | CPUs=8
+ INSPECT_BENCH session=bench-warmup | cursor=15 | obs=15 | qual=0 | completeness=Complete | p50_ms=6.226 | p95_ms=7.012 | p99_ms=8.066 | mean_ms=6.316 | mean_alloc_bytes=22976 | db_bytes=32768 | wal_bytes=0
+ INSPECT_BENCH session=bench-warmup-5m | cursor=450 | obs=450 | qual=0 | completeness=Complete | p50_ms=7.795 | p95_ms=9.178 | p99_ms=100.748 | mean_ms=9.736 | mean_alloc_bytes=22968 | db_bytes=73728 | wal_bytes=0
+ INSPECT_BENCH session=bench-5k-noq | cursor=5000 | obs=5000 | qual=0 | completeness=Complete | p50_ms=20.085 | p95_ms=24.310 | p99_ms=48.493 | mean_ms=20.783 | mean_alloc_bytes=22542 | db_bytes=405504 | wal_bytes=0
+ INSPECT_BENCH session=bench-5k-qual | cursor=5000 | obs=4900 | qual=100 | completeness=Incomplete | p50_ms=21.905 | p95_ms=36.403 | p99_ms=51.575 | mean_ms=23.838 | mean_alloc_bytes=48555 | db_bytes=405504 | wal_bytes=0
+ INSPECT_BENCH session=bench-25k-noq | cursor=25000 | obs=25000 | qual=0 | completeness=Complete | p50_ms=78.681 | p95_ms=110.066 | p99_ms=115.469 | mean_ms=82.034 | mean_alloc_bytes=22552 | db_bytes=1892352 | wal_bytes=0
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 12.4330 Seconds
+##### round=3 tree=baseline class=RecorderThroughputBenchmarkTests
+  OpenVehicleLab.Core -> <path>
+  OpenVehicleLab.Protocol -> <path>
+  OpenVehicleLab.Storage.Sqlite -> <path>
+  OpenVehicleLab.Adapters.Wire -> <path>
+  OpenVehicleLab.Cli -> <path>
+  OpenVehicleLab.Storage.Tests -> <path>
+Test run for <path> (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+<path>
+  Passed MeasureSustainedRecordingThroughput(100,3) [555 ms]
+  Standard Output Messages:
+ BENCHMARK target=100 obs/s | total=300 | elapsed=491.9 ms | achieved=609.9 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=53248 | walBytes=0 | deltaManagedBytes=2321032
+  Passed MeasureSustainedRecordingThroughput(1000,3) [332 ms]
+  Standard Output Messages:
+ BENCHMARK target=1000 obs/s | total=3000 | elapsed=319.1 ms | achieved=9401.7 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=258048 | walBytes=0 | deltaManagedBytes=491456
+  Passed MeasureSustainedRecordingThroughput(5000,3) [1 s]
+  Standard Output Messages:
+ BENCHMARK target=5000 obs/s | total=15000 | elapsed=1154.2 ms | achieved=12996.5 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=1142784 | walBytes=0 | deltaManagedBytes=2448888
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 3.6742 Seconds
+##### round=3 tree=baseline class=InspectionThroughputBenchmarkTests
+  OpenVehicleLab.Core -> <path>
+  OpenVehicleLab.Protocol -> <path>
+  OpenVehicleLab.Storage.Sqlite -> <path>
+  OpenVehicleLab.Adapters.Wire -> <path>
+  OpenVehicleLab.Cli -> <path>
+  OpenVehicleLab.Storage.Tests -> <path>
+Test run for <path> (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+<path>
+  Passed MeasureInspectAsyncLatencyAndAllocationsAcrossWorkloads [7 s]
+  Standard Output Messages:
+ ENV OS=Microsoft Windows 10.0.26300 | Arch=X64 | Framework=.NET 10.0.16 | CPUs=8
+ INSPECT_BENCH session=bench-warmup | cursor=15 | obs=15 | qual=0 | completeness=Complete | p50_ms=6.023 | p95_ms=6.455 | p99_ms=6.808 | mean_ms=6.050 | mean_alloc_bytes=17256 | db_bytes=32768 | wal_bytes=0
+ INSPECT_BENCH session=bench-warmup-5m | cursor=450 | obs=450 | qual=0 | completeness=Complete | p50_ms=6.662 | p95_ms=9.364 | p99_ms=31.188 | mean_ms=7.342 | mean_alloc_bytes=17296 | db_bytes=73728 | wal_bytes=0
+ INSPECT_BENCH session=bench-5k-noq | cursor=5000 | obs=5000 | qual=0 | completeness=Complete | p50_ms=14.231 | p95_ms=20.288 | p99_ms=31.975 | mean_ms=15.175 | mean_alloc_bytes=17161 | db_bytes=405504 | wal_bytes=0
+ INSPECT_BENCH session=bench-5k-qual | cursor=5000 | obs=4900 | qual=100 | completeness=Incomplete | p50_ms=14.820 | p95_ms=16.624 | p99_ms=41.479 | mean_ms=15.279 | mean_alloc_bytes=43104 | db_bytes=405504 | wal_bytes=0
+ INSPECT_BENCH session=bench-25k-noq | cursor=25000 | obs=25000 | qual=0 | completeness=Complete | p50_ms=42.669 | p95_ms=47.185 | p99_ms=47.618 | mean_ms=42.098 | mean_alloc_bytes=17182 | db_bytes=1892352 | wal_bytes=0
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 9.5604 Seconds
+##### round=3 tree=integration class=RecorderThroughputBenchmarkTests
+  OpenVehicleLab.Core -> <path>
+  OpenVehicleLab.Protocol -> <path>
+  OpenVehicleLab.Storage.Sqlite -> <path>
+  OpenVehicleLab.Adapters.Wire -> <path>
+  OpenVehicleLab.Cli -> <path>
+  OpenVehicleLab.Storage.Tests -> <path>
+Test run for <path> (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+<path>
+  Passed MeasureSustainedRecordingThroughput(100,3) [373 ms]
+  Standard Output Messages:
+ BENCHMARK target=100 obs/s | total=300 | elapsed=341.3 ms | achieved=879.0 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=53248 | walBytes=0 | deltaManagedBytes=2435856
+  Passed MeasureSustainedRecordingThroughput(1000,3) [182 ms]
+  Standard Output Messages:
+ BENCHMARK target=1000 obs/s | total=3000 | elapsed=172.9 ms | achieved=17347.7 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=258048 | walBytes=0 | deltaManagedBytes=710424
+  Passed MeasureSustainedRecordingThroughput(5000,3) [888 ms]
+  Standard Output Messages:
+ BENCHMARK target=5000 obs/s | total=15000 | elapsed=879.5 ms | achieved=17054.6 obs/s | completeness=Complete | lost=0 | unknownLoss=False | dbBytes=1142784 | walBytes=0 | deltaManagedBytes=6987416
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 2.7297 Seconds
+##### round=3 tree=integration class=InspectionThroughputBenchmarkTests
+  OpenVehicleLab.Core -> <path>
+  OpenVehicleLab.Protocol -> <path>
+  OpenVehicleLab.Storage.Sqlite -> <path>
+  OpenVehicleLab.Adapters.Wire -> <path>
+  OpenVehicleLab.Cli -> <path>
+  OpenVehicleLab.Storage.Tests -> <path>
+Test run for <path> (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+<path>
+  Passed MeasureInspectAsyncLatencyAndAllocationsAcrossWorkloads [6 s]
+  Standard Output Messages:
+ ENV OS=Microsoft Windows 10.0.26300 | Arch=X64 | Framework=.NET 10.0.16 | CPUs=8
+ INSPECT_BENCH session=bench-warmup | cursor=15 | obs=15 | qual=0 | completeness=Complete | p50_ms=4.304 | p95_ms=5.014 | p99_ms=6.080 | mean_ms=4.440 | mean_alloc_bytes=23056 | db_bytes=32768 | wal_bytes=0
+ INSPECT_BENCH session=bench-warmup-5m | cursor=450 | obs=450 | qual=0 | completeness=Complete | p50_ms=5.130 | p95_ms=6.954 | p99_ms=7.415 | mean_ms=5.382 | mean_alloc_bytes=23134 | db_bytes=73728 | wal_bytes=0
+ INSPECT_BENCH session=bench-5k-noq | cursor=5000 | obs=5000 | qual=0 | completeness=Complete | p50_ms=9.900 | p95_ms=12.597 | p99_ms=13.786 | mean_ms=10.151 | mean_alloc_bytes=22584 | db_bytes=405504 | wal_bytes=0
+ INSPECT_BENCH session=bench-5k-qual | cursor=5000 | obs=4900 | qual=100 | completeness=Incomplete | p50_ms=11.896 | p95_ms=17.354 | p99_ms=33.701 | mean_ms=12.829 | mean_alloc_bytes=48547 | db_bytes=405504 | wal_bytes=0
+ INSPECT_BENCH session=bench-25k-noq | cursor=25000 | obs=25000 | qual=0 | completeness=Complete | p50_ms=35.707 | p95_ms=57.249 | p99_ms=62.859 | mean_ms=39.223 | mean_alloc_bytes=22552 | db_bytes=1892352 | wal_bytes=0
+Test Run Successful.
+Total tests: 1
+     Passed: 1
+ Total time: 7.2659 Seconds

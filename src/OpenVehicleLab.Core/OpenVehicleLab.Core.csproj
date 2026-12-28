@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>OpenVehicleLab.Core</AssemblyName>
+    <RootNamespace>OpenVehicleLab.Core</RootNamespace>
+  </PropertyGroup>
+  <!-- The car files are part of the program, so every program shows the same words and no file can be missing. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\vehicle-profiles\**\*.json">
+      <LogicalName>$([System.String]::Copy('vehicle-profiles/%(RecursiveDir)%(Filename)%(Extension)').Replace('\', '/'))</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

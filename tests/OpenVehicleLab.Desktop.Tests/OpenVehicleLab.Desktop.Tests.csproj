@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- The car build needs the Windows SDK version that has Bluetooth LE. It adds no package reference. -->
+    <TargetFramework Condition="'$(OvlCar)' == 'true'">net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>OpenVehicleLab.Desktop.Tests</AssemblyName>
+    <RootNamespace>OpenVehicleLab.Desktop.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!-- The car view exists only in the car build: dotnet test -p:OvlCar=true -->
+  <PropertyGroup Condition="'$(OvlCar)' == 'true'">
+    <DefineConstants>$(DefineConstants);OVL_CAR</DefineConstants>
+    <NuGetLockFilePath>$(MSBuildProjectDirectory)\obj\packages.serial.lock.json</NuGetLockFilePath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\OpenVehicleLab.Adapters.Wire\OpenVehicleLab.Adapters.Wire.csproj" />
+    <ProjectReference Include="..\..\src\OpenVehicleLab.Desktop\OpenVehicleLab.Desktop.csproj" />
+    <ProjectReference Include="..\..\src\OpenVehicleLab.Core\OpenVehicleLab.Core.csproj" />
+    <ProjectReference Include="..\..\src\OpenVehicleLab.Protocol\OpenVehicleLab.Protocol.csproj" />
+    <ProjectReference Include="..\..\src\OpenVehicleLab.Storage.Sqlite\OpenVehicleLab.Storage.Sqlite.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="NUnit" />
+    <PackageReference Include="NUnit3TestAdapter" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\TestSupport\PretendCarBench.cs" Link="TestSupport\PretendCarBench.cs" />
+    <Compile Include="..\OpenVehicleLab.Core.Tests\Diagnostics\SyntheticRecording.cs" Link="TestSupport\SyntheticRecording.cs" />
+    <Compile Include="..\OpenVehicleLab.Storage.Tests\Wave8RecordingSource.cs" Link="TestSupport\Wave8RecordingSource.cs" />
+  </ItemGroup>
+</Project>

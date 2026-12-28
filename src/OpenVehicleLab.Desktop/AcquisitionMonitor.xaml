@@ -1,0 +1,108 @@
+<UserControl x:Class="OpenVehicleLab.Desktop.AcquisitionMonitor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:charts="clr-namespace:OpenVehicleLab.Desktop.Controls.Charts"
+    xmlns:instruments="clr-namespace:OpenVehicleLab.Desktop.Controls.Instruments"
+    xmlns:cockpit="clr-namespace:OpenVehicleLab.Desktop.Cockpit"
+    Foreground="{DynamicResource Ink}">
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: Simulator channels & discovery status -->
+        <DockPanel Grid.Column="0">
+            <TextBlock x:Name="ChannelsTitle" DockPanel.Dock="Top" Text="Simulator channels" Style="{StaticResource ScreenTitle}"/>
+            <Label x:Name="ChannelFilterLabel" DockPanel.Dock="Top" Target="{Binding ElementName=SimSearch}" Padding="0,6" Content="_Filter simulator PIDs"/>
+            <TextBox x:Name="SimSearch" DockPanel.Dock="Top" Padding="8,6" TextChanged="SimSearch_TextChanged" AutomationProperties.Name="Filter simulator PIDs"/>
+            <WrapPanel x:Name="SelectionBar" DockPanel.Dock="Top" Margin="0,6,0,0">
+                <Button x:Name="SelectAllChannelsButton" Content="Select all" Padding="10,4" Margin="0,0,6,0" Click="SelectAllChannelsButton_Click" AutomationProperties.Name="Select all sensors"/>
+                <Button x:Name="ClearChannelsButton" Content="Clear" Padding="10,4" Click="ClearChannelsButton_Click" AutomationProperties.Name="Clear selected sensors"/>
+            </WrapPanel>
+            <TextBlock x:Name="SimChannelSummary" DockPanel.Dock="Top" Margin="0,6" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/>
+            <Button x:Name="ViewCapturedFaultsButton" DockPanel.Dock="Bottom" Margin="0,8,0,0" MinHeight="38" Content="Open captured faults" IsEnabled="False" Click="ViewCapturedFaultsButton_Click" AutomationProperties.Name="Open captured faults"/>
+            <ListBox x:Name="SimChannelsList" SelectionChanged="SimChannelsList_SelectionChanged" AutomationProperties.Name="Simulator channels"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="6">
+                            <CheckBox x:Name="PollCheck" DockPanel.Dock="Left" VerticalAlignment="Top" Margin="0,2,8,0"
+                                      IsChecked="{Binding IsSelectedForPolling, Mode=TwoWay}"
+                                      IsEnabled="{Binding CanModifySelection}"
+                                      Click="PollCheck_Click"
+                                      AutomationProperties.Name="{Binding DisplayName}"/>
+                            <StackPanel>
+                                <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding SourceEcu, StringFormat='ECU: {0}'}" Foreground="{DynamicResource Muted}" FontSize="11" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding DiscoveryLabel}" Foreground="{DynamicResource Muted}" FontSize="12" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding LatestValueSummary}" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource Ink}" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+
+        <!-- Right: Shared Slate Instrument Strip + Rolling Chart + Acquisition Controls -->
+        <DockPanel Grid.Column="2">
+        <!-- Outside the scroll area: Stop must stay in view at any window size. -->
+        <WrapPanel x:Name="CommandBar" DockPanel.Dock="Bottom" Margin="0,6,0,0">
+            <Button x:Name="ConnectSimulatorButton" Content="Connect simulator" Style="{StaticResource Primary}" Click="ConnectSimulatorButton_Click" AutomationProperties.Name="Connect simulator"/>
+            <Button x:Name="StartRecordingButton" Content="Start recording" Style="{StaticResource Primary}" IsEnabled="False" Click="StartRecordingButton_Click" AutomationProperties.Name="Start simulator recording"/>
+            <Button x:Name="MarkEventButton" Content="Mark event" IsEnabled="False" Click="MarkEventButton_Click" ToolTip="Marks this moment in the recording. Keyboard: Space." AutomationProperties.Name="Mark event"/>
+            <Button x:Name="StopRecordingButton" Content="Stop" IsEnabled="False" Click="StopRecordingButton_Click" AutomationProperties.Name="Stop simulator recording"/>
+            <Button x:Name="OpenSessionButton" Content="Open captured session" IsEnabled="False" Click="OpenSessionButton_Click" AutomationProperties.Name="Open captured session"/>
+            <Button x:Name="InspectCapturedEvidenceButton" Content="Evidence" IsEnabled="False" Click="InspectCapturedEvidenceButton_Click" AutomationProperties.Name="Inspect captured evidence"/>
+            <Button x:Name="InspectChannelEvidenceButton" Content="Channel evidence" IsEnabled="False" Click="InspectChannelEvidenceButton_Click" AutomationProperties.Name="Inspect selected channel evidence"/>
+        </WrapPanel>
+        <ScrollViewer x:Name="Readings" VerticalScrollBarVisibility="Auto">
+            <Grid MinHeight="372">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*" MinHeight="120"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Style="{StaticResource Card}" Padding="16,12">
+                    <DockPanel>
+                        <instruments:InstrumentReadoutTile x:Name="Tile" DockPanel.Dock="Left" VerticalAlignment="Top" Margin="0,0,14,0"/>
+                        <StackPanel>
+                            <TextBlock x:Name="AcqChannelName" Text="Simulated ELM/STN Acquisition" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="AcqReading" Text="Not connected" FontWeight="SemiBold" FontFamily="{StaticResource Mono}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                            <TextBlock x:Name="AcqStateText" Text="State: Disconnected" Foreground="{DynamicResource TealDeep}" FontWeight="Bold" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                            <TextBlock x:Name="AcqAgeText" Text="Age: -" Foreground="{DynamicResource Muted}" FontFamily="Consolas" Margin="0,3,0,0"/>
+                            <TextBlock x:Name="AcqHeartbeatText" Text="Stream heartbeat: -" Foreground="{DynamicResource Muted}" FontFamily="Consolas" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0" AutomationProperties.Name="Global stream heartbeat"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <TextBlock Grid.Row="1" x:Name="AcqChartTitle" Text="Rolling synthetic sample window (latest 120 points in current run)" TextWrapping="Wrap" Margin="0,10,0,4" FontWeight="SemiBold"/>
+
+                <Grid x:Name="ChartArea" Grid.Row="2" ClipToBounds="True">
+                    <charts:TelemetryChartControl x:Name="AcqChart" Visibility="Hidden"/>
+                    <TextBlock x:Name="AcqChartEmpty" Text="Connect simulator and start recording to view real timestamped observations."
+                               Foreground="{DynamicResource Muted}" TextWrapping="Wrap" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12" TextAlignment="Center"/>
+                </Grid>
+
+                <StackPanel Grid.Row="3" Margin="0,8">
+                    <TextBlock x:Name="AcqQualityText" Text="Connect the scripted synthetic adapter to run allowlisted discovery and record to SQLite." TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="AcqProvenanceText" FontWeight="SemiBold" Text="SIMULATOR ONLY (SyntheticDeclared) • Physical serial ports remain disabled until G1–G5 approval." Foreground="{DynamicResource Ink}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                    <cockpit:CockpitDashboardPanel x:Name="Cockpit" Margin="0,6,0,0" Visibility="Collapsed"/>
+                    <Expander x:Name="CaptureMetadata" Header="Capture &amp; Timing Metadata" Foreground="{DynamicResource Ink}" Margin="0,6,0,0">
+                        <StackPanel>
+                        <TextBlock x:Name="AcqFinalizationText" Text="Finalization: Not started (no recording run in this monitor yet)." Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,3,0,0" AutomationProperties.Name="Session finalization status"/>
+                        <TextBlock x:Name="AcqPersistenceText" Text="Persistence: No active capture." Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0" AutomationProperties.Name="Session persistence status"/>
+                        <TextBlock x:Name="AcqAppendRefText" Text="Append ref: Provisional (no committed append ref)" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0" AutomationProperties.Name="Append reference state"/>
+                        <TextBlock x:Name="AcqTimingText" Text="Timing: Unavailable" Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,2,0,0" AutomationProperties.Name="Exchange timing metadata"/>
+                        </StackPanel>
+                    </Expander>
+                    <TextBlock x:Name="AcqDtcSummaryText" Margin="0,6,0,0" Text="Captured DTCs: none recorded yet." Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+        </DockPanel>
+    </Grid>
+</UserControl>

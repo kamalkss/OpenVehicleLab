@@ -1,0 +1,237 @@
+{
+  "capability_model": [
+    {
+      "events": [
+        {
+          "base": 0,
+          "ecu": "7E8",
+          "kind": "bitmap",
+          "pids": [
+            4,
+            5,
+            12,
+            13,
+            17
+          ]
+        },
+        {
+          "base": 0,
+          "ecu": "7E9",
+          "kind": "bitmap",
+          "pids": [
+            4,
+            5
+          ]
+        },
+        {
+          "ecu": "7E8",
+          "kind": "positive",
+          "pid": 12
+        },
+        {
+          "ecu": "7E9",
+          "kind": "positive",
+          "pid": 13
+        },
+        {
+          "ecu": null,
+          "kind": "positive",
+          "pid": 5
+        },
+        {
+          "ecu": "7E8",
+          "kind": "positive",
+          "pid": 13
+        },
+        {
+          "ecu": "7E8",
+          "kind": "failure",
+          "pid": 13
+        },
+        {
+          "ecu": "7E8",
+          "kind": "failure",
+          "pid": 13
+        },
+        {
+          "ecu": "7E8",
+          "kind": "failure",
+          "pid": 13
+        },
+        {
+          "ecu": "7E8",
+          "kind": "failure",
+          "pid": 17
+        },
+        {
+          "ecu": "7E8",
+          "kind": "failure",
+          "pid": 17
+        },
+        {
+          "ecu": "7E8",
+          "kind": "failure",
+          "pid": 17
+        }
+      ],
+      "expected": {
+        "declared_unsupported_pid_count_by_ecu": {
+          "7E8": 27,
+          "7E9": 29
+        },
+        "states": {
+          "7E8/0x04": "DeclaredSupported",
+          "7E8/0x05": "DeclaredSupported",
+          "7E8/0x0C": "Observed",
+          "7E8/0x0D": "Failed",
+          "7E8/0x11": "Failed",
+          "7E9/0x04": "DeclaredSupported",
+          "7E9/0x05": "DeclaredSupported",
+          "7E9/0x0D": "Conflict"
+        },
+        "unknown_responder_positive_counts": {
+          "0x05": 1
+        }
+      },
+      "fail_threshold": 3,
+      "id": "multi-ecu-same-parameter",
+      "mask_7E8_range_00": "0x18188000",
+      "mask_roundtrip_7E8": [
+        "0x04",
+        "0x05",
+        "0x0C",
+        "0x0D",
+        "0x11"
+      ]
+    }
+  ],
+  "clock_segments": [
+    {
+      "id": "boot-reset-new-segment",
+      "per_segment_samples": {
+        "1": [
+          [
+            0,
+            10
+          ],
+          [
+            1000000,
+            11
+          ],
+          [
+            2000000,
+            12
+          ],
+          [
+            3000000,
+            13
+          ]
+        ],
+        "2": [
+          [
+            500000,
+            40
+          ],
+          [
+            1500000,
+            42
+          ]
+        ]
+      },
+      "per_segment_span_ticks": {
+        "1": 3000000,
+        "2": 1000000
+      },
+      "rule": "Rolling windows, rates and correlations are computed per segment. A tick delta between segment 1 and 2 is undefined (ClockArithmetic.DeltaTicks throws). A segment that reappears after another (1,2,1) is an ordering anomaly to be flagged, not merged silently.",
+      "samples_segment_ticks_value": [
+        [
+          1,
+          0,
+          10
+        ],
+        [
+          1,
+          1000000,
+          11
+        ],
+        [
+          1,
+          2000000,
+          12
+        ],
+        [
+          2,
+          500000,
+          40
+        ],
+        [
+          2,
+          1500000,
+          42
+        ],
+        [
+          1,
+          3000000,
+          13
+        ]
+      ],
+      "tick_frequency_hz": 1000000
+    }
+  ],
+  "exchange_timing": [
+    {
+      "expected_latencies": {
+        "adapter_plus_ecu_response_us": 38000,
+        "admission_wait_us": 600,
+        "end_to_end_us": 190000,
+        "parse_us": 400,
+        "persistence_us": 147100,
+        "request_to_response_us": 41900,
+        "response_transfer_us": 3500,
+        "write_us": 400
+      },
+      "expected_sample_time_bounds": {
+        "earliest_us": 1000400,
+        "half_width_us": 20750,
+        "latest_us": 1041900,
+        "nominal_us": 1041900
+      },
+      "id": "full-seven-stage",
+      "stages_us": {
+        "commit_confirmed": 1190000,
+        "first_byte": 1038400,
+        "host_observed": 1042300,
+        "request_start": 1000000,
+        "response_complete": 1041900,
+        "storage_admitted": 1042900,
+        "write_complete": 1000400
+      }
+    },
+    {
+      "expected_latencies": {
+        "adapter_plus_ecu_response_us": null,
+        "admission_wait_us": null,
+        "end_to_end_us": null,
+        "parse_us": null,
+        "persistence_us": null,
+        "request_to_response_us": null,
+        "response_transfer_us": null,
+        "write_us": null
+      },
+      "id": "baseline-today-only-request-start-recorded",
+      "note": "At baseline e5af2ae only a request-start-like tick (taken before the transport lock wait) is persisted per record; live callback also carries a post-reply UTC. Every latency above is therefore not inferable from persisted evidence.",
+      "stages_us": {
+        "commit_confirmed": null,
+        "first_byte": null,
+        "host_observed": null,
+        "request_start": 1000000,
+        "response_complete": null,
+        "storage_admitted": null,
+        "write_complete": null
+      }
+    }
+  ],
+  "generator": "fixtures/synthetic/an1-reference/capability_timing_oracle.py",
+  "origin": "Synthetic",
+  "schema": "ovl.rt1.capability-timing.reference.v1"
+}

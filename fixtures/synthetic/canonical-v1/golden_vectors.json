@@ -1,0 +1,656 @@
+{
+  "format": "OVL-CANON-1",
+  "origin": "Synthetic",
+  "generatedBy": "fixtures/synthetic/canonical-v1/reference_oracle.py (Python stdlib)",
+  "splitMix64Vectors": {
+    "0": [
+      "16294208416658607535",
+      "7960286522194355700",
+      "487617019471545679",
+      "17909611376780542444"
+    ],
+    "42": [
+      "13679457532755275413",
+      "2949826092126892291",
+      "5139283748462763858",
+      "6349198060258255764"
+    ],
+    "18446744073709551615": [
+      "16490336266968443936",
+      "16834447057089888969",
+      "4048727598324417001",
+      "7862637804313477842"
+    ]
+  },
+  "syntheticRawV1Vector": {
+    "signalTag": 1,
+    "rawValue": 2968,
+    "flags": 0,
+    "expectedHex": "0100980b00000000"
+  },
+  "vectors": [
+    {
+      "name": "01-empty-complete",
+      "description": "Empty valid evidence scope with 1 registered clock segment and Complete terminal state.",
+      "canonicalVersion": "OVL-CANON-1",
+      "session": {
+        "schemaVersion": "1.0",
+        "provenance": {
+          "origin": "Synthetic",
+          "acquisitionMethod": "Generator",
+          "verification": "SyntheticDeclared",
+          "sourceId": "synthetic.oracle",
+          "sourceVersion": "1.0.0",
+          "generatorId": "ovl-sim",
+          "generatorVersion": "1.0.0",
+          "scenarioId": "empty-scope",
+          "scenarioVersion": "1.0",
+          "scenarioContentHash": null,
+          "seed": 42
+        },
+        "clockSegments": [
+          {
+            "segmentId": 1,
+            "sourceId": "synthetic.oracle",
+            "clockKind": "virtual-monotonic",
+            "tickFrequencyHz": 1000,
+            "bootId": "boot-1",
+            "resolutionTicks": 1,
+            "mappingUncertaintyNs": null,
+            "startedAtAppend": 0
+          }
+        ],
+        "records": [],
+        "terminalAppendIndex": 0,
+        "operationalOutcome": "StoppedNormally",
+        "completeness": "Complete",
+        "completenessReasons": []
+      },
+      "expectedCanonicalHex": "4f564c2d43414e4f4e2d310a00000003312e300101010000001073796e7468657469632e6f7261636c6500000005312e302e3001000000076f766c2d73696d0100000005312e302e30010000000b656d7074792d73636f70650100000003312e300001000000000000002a00000001000000010000001073796e7468657469632e6f7261636c65000000117669727475616c2d6d6f6e6f746f6e696300000000000003e80100000006626f6f742d310100000000000000010000000000000000000000000000000000454e442d4f564c2d43414e4f4e2d310a0000000000000000010100000000",
+      "expectedDigest": "ovl-evid-1:sha256:de5c864bda0751888924858aa038fe0a4fed8179ec271ee40e8a945def6fd08c"
+    },
+    {
+      "name": "02-valid-zero",
+      "description": "Single Supported/Valid measurement with numeric value 0.0 (mantissa 0, scale -1).",
+      "canonicalVersion": "OVL-CANON-1",
+      "session": {
+        "schemaVersion": "1.0",
+        "provenance": {
+          "origin": "Synthetic",
+          "acquisitionMethod": "Generator",
+          "verification": "SyntheticDeclared",
+          "sourceId": "synthetic.oracle",
+          "sourceVersion": "1.0.0",
+          "generatorId": "ovl-sim",
+          "generatorVersion": "1.0.0",
+          "scenarioId": "valid-zero",
+          "scenarioVersion": "1.0",
+          "scenarioContentHash": null,
+          "seed": 42
+        },
+        "clockSegments": [
+          {
+            "segmentId": 1,
+            "sourceId": "synthetic.oracle",
+            "clockKind": "virtual-monotonic",
+            "tickFrequencyHz": 1000,
+            "bootId": "boot-1",
+            "resolutionTicks": 1,
+            "mappingUncertaintyNs": null,
+            "startedAtAppend": 0
+          }
+        ],
+        "records": [
+          {
+            "appendIndex": 1,
+            "kind": "SyntheticSample",
+            "segmentId": 1,
+            "ticks": 0,
+            "channel": "sim.ch0",
+            "sourceSequence": 1,
+            "sample": {
+              "signalId": "synthetic.engine_speed",
+              "availability": "Supported",
+              "validity": "Valid",
+              "unit": "rpm",
+              "value": {
+                "mantissa": 0,
+                "scaleExponent": -1
+              }
+            }
+          }
+        ],
+        "terminalAppendIndex": 1,
+        "operationalOutcome": "StoppedNormally",
+        "completeness": "Complete",
+        "completenessReasons": []
+      },
+      "expectedCanonicalHex": "4f564c2d43414e4f4e2d310a00000003312e300101010000001073796e7468657469632e6f7261636c6500000005312e302e3001000000076f766c2d73696d0100000005312e302e30010000000a76616c69642d7a65726f0100000003312e300001000000000000002a00000001000000010000001073796e7468657469632e6f7261636c65000000117669727475616c2d6d6f6e6f746f6e696300000000000003e80100000006626f6f742d310100000000000000010000000000000000000000000000000001000000000000000101000000010000000000000000010000000773696d2e6368300100000000000000010000001673796e7468657469632e656e67696e655f73706565640101010000000372706d010000000000000000ff454e442d4f564c2d43414e4f4e2d310a0000000000000001010100000000",
+      "expectedDigest": "ovl-evid-1:sha256:2135e0cebe435e781b61500e53ffe46e18253c87b964ded8b885e341615f02c9"
+    },
+    {
+      "name": "03-missing-measurement",
+      "description": "Single Supported/Missing measurement with explicit null value tag (0x00).",
+      "canonicalVersion": "OVL-CANON-1",
+      "session": {
+        "schemaVersion": "1.0",
+        "provenance": {
+          "origin": "Synthetic",
+          "acquisitionMethod": "Generator",
+          "verification": "SyntheticDeclared",
+          "sourceId": "synthetic.oracle",
+          "sourceVersion": "1.0.0",
+          "generatorId": "ovl-sim",
+          "generatorVersion": "1.0.0",
+          "scenarioId": "missing-sample",
+          "scenarioVersion": "1.0",
+          "scenarioContentHash": null,
+          "seed": 42
+        },
+        "clockSegments": [
+          {
+            "segmentId": 1,
+            "sourceId": "synthetic.oracle",
+            "clockKind": "virtual-monotonic",
+            "tickFrequencyHz": 1000,
+            "bootId": "boot-1",
+            "resolutionTicks": 1,
+            "mappingUncertaintyNs": null,
+            "startedAtAppend": 0
+          }
+        ],
+        "records": [
+          {
+            "appendIndex": 1,
+            "kind": "SyntheticSample",
+            "segmentId": 1,
+            "ticks": 1000,
+            "channel": "sim.ch0",
+            "sourceSequence": 1,
+            "sample": {
+              "signalId": "synthetic.coolant_temp",
+              "availability": "Supported",
+              "validity": "Missing",
+              "unit": "degC",
+              "value": null
+            }
+          }
+        ],
+        "terminalAppendIndex": 1,
+        "operationalOutcome": "StoppedNormally",
+        "completeness": "Complete",
+        "completenessReasons": []
+      },
+      "expectedCanonicalHex": "4f564c2d43414e4f4e2d310a00000003312e300101010000001073796e7468657469632e6f7261636c6500000005312e302e3001000000076f766c2d73696d0100000005312e302e30010000000e6d697373696e672d73616d706c650100000003312e300001000000000000002a00000001000000010000001073796e7468657469632e6f7261636c65000000117669727475616c2d6d6f6e6f746f6e696300000000000003e80100000006626f6f742d3101000000000000000100000000000000000000000000000000010000000000000001010000000100000000000003e8010000000773696d2e6368300100000000000000010000001673796e7468657469632e636f6f6c616e745f74656d70010201000000046465674300454e442d4f564c2d43414e4f4e2d310a0000000000000001010100000000",
+      "expectedDigest": "ovl-evid-1:sha256:a15653207b1a5dbba14452c1d83adca3b41fcfdeef8e13a6d1b8c875d839389a"
+    },
+    {
+      "name": "04-raw-8byte-observation",
+      "description": "Single 8-byte ovl.synthetic.raw.v1 observation preserving little-endian bytes 0100980b00000000.",
+      "canonicalVersion": "OVL-CANON-1",
+      "session": {
+        "schemaVersion": "1.0",
+        "provenance": {
+          "origin": "Synthetic",
+          "acquisitionMethod": "Generator",
+          "verification": "SyntheticDeclared",
+          "sourceId": "synthetic.oracle",
+          "sourceVersion": "1.0.0",
+          "generatorId": "ovl-sim",
+          "generatorVersion": "1.0.0",
+          "scenarioId": "raw-observation",
+          "scenarioVersion": "1.0",
+          "scenarioContentHash": null,
+          "seed": 42
+        },
+        "clockSegments": [
+          {
+            "segmentId": 1,
+            "sourceId": "synthetic.oracle",
+            "clockKind": "virtual-monotonic",
+            "tickFrequencyHz": 1000,
+            "bootId": "boot-1",
+            "resolutionTicks": 1,
+            "mappingUncertaintyNs": null,
+            "startedAtAppend": 0
+          }
+        ],
+        "records": [
+          {
+            "appendIndex": 1,
+            "kind": "RawBytes",
+            "segmentId": 1,
+            "ticks": 500,
+            "channel": "sim.raw0",
+            "sourceSequence": 1,
+            "rawPayload": {
+              "formatId": "ovl.synthetic.raw.v1",
+              "hex": "0100980b00000000"
+            }
+          }
+        ],
+        "terminalAppendIndex": 1,
+        "operationalOutcome": "StoppedNormally",
+        "completeness": "Complete",
+        "completenessReasons": []
+      },
+      "expectedCanonicalHex": "4f564c2d43414e4f4e2d310a00000003312e300101010000001073796e7468657469632e6f7261636c6500000005312e302e3001000000076f766c2d73696d0100000005312e302e30010000000f7261772d6f62736572766174696f6e0100000003312e300001000000000000002a00000001000000010000001073796e7468657469632e6f7261636c65000000117669727475616c2d6d6f6e6f746f6e696300000000000003e80100000006626f6f742d3101000000000000000100000000000000000000000000000000010000000000000001020000000100000000000001f4010000000873696d2e72617730010000000000000001000000146f766c2e73796e7468657469632e7261772e7631000000080100980b00000000454e442d4f564c2d43414e4f4e2d310a0000000000000001010100000000",
+      "expectedDigest": "ovl-evid-1:sha256:6eaba9be92b6c628cc661a719bdd35703c361ffd8f959a1aecba1a1369ac0bf0"
+    },
+    {
+      "name": "05-known-quality-gap",
+      "description": "Known loss event (3 lost records, seq 2..4) resulting in Incomplete(KnownSourceLoss).",
+      "canonicalVersion": "OVL-CANON-1",
+      "session": {
+        "schemaVersion": "1.0",
+        "provenance": {
+          "origin": "Synthetic",
+          "acquisitionMethod": "Generator",
+          "verification": "SyntheticDeclared",
+          "sourceId": "synthetic.oracle",
+          "sourceVersion": "1.0.0",
+          "generatorId": "ovl-sim",
+          "generatorVersion": "1.0.0",
+          "scenarioId": "known-gap",
+          "scenarioVersion": "1.0",
+          "scenarioContentHash": null,
+          "seed": 42
+        },
+        "clockSegments": [
+          {
+            "segmentId": 1,
+            "sourceId": "synthetic.oracle",
+            "clockKind": "virtual-monotonic",
+            "tickFrequencyHz": 1000,
+            "bootId": "boot-1",
+            "resolutionTicks": 1,
+            "mappingUncertaintyNs": null,
+            "startedAtAppend": 0
+          }
+        ],
+        "records": [
+          {
+            "appendIndex": 1,
+            "kind": "QualityEvent",
+            "segmentId": 1,
+            "ticks": 2000,
+            "channel": "sim.ch0",
+            "sourceSequence": null,
+            "quality": {
+              "kind": "KnownGap",
+              "stage": "source",
+              "knownCount": 3,
+              "sequenceStart": 2,
+              "sequenceEnd": 4
+            }
+          }
+        ],
+        "terminalAppendIndex": 1,
+        "operationalOutcome": "StoppedNormally",
+        "completeness": "Incomplete",
+        "completenessReasons": [
+          "KnownSourceLoss"
+        ]
+      },
+      "expectedCanonicalHex": "4f564c2d43414e4f4e2d310a00000003312e300101010000001073796e7468657469632e6f7261636c6500000005312e302e3001000000076f766c2d73696d0100000005312e302e3001000000096b6e6f776e2d6761700100000003312e300001000000000000002a00000001000000010000001073796e7468657469632e6f7261636c65000000117669727475616c2d6d6f6e6f746f6e696300000000000003e80100000006626f6f742d3101000000000000000100000000000000000000000000000000010000000000000001030000000100000000000007d0010000000773696d2e636830000100000006736f75726365010000000000000003010000000000000002010000000000000004454e442d4f564c2d43414e4f4e2d310a00000000000000010102000000010000000f4b6e6f776e536f757263654c6f7373",
+      "expectedDigest": "ovl-evid-1:sha256:07f3fcc8f9e150534782d755e64053c44011214ad7bccaa401d805ddbb61fb14"
+    },
+    {
+      "name": "06-unknown-quality-gap",
+      "description": "Unknown loss event (knownCount null) resulting in Incomplete(UnknownSourceLoss).",
+      "canonicalVersion": "OVL-CANON-1",
+      "session": {
+        "schemaVersion": "1.0",
+        "provenance": {
+          "origin": "Synthetic",
+          "acquisitionMethod": "Generator",
+          "verification": "SyntheticDeclared",
+          "sourceId": "synthetic.oracle",
+          "sourceVersion": "1.0.0",
+          "generatorId": "ovl-sim",
+          "generatorVersion": "1.0.0",
+          "scenarioId": "unknown-gap",
+          "scenarioVersion": "1.0",
+          "scenarioContentHash": null,
+          "seed": 42
+        },
+        "clockSegments": [
+          {
+            "segmentId": 1,
+            "sourceId": "synthetic.oracle",
+            "clockKind": "virtual-monotonic",
+            "tickFrequencyHz": 1000,
+            "bootId": "boot-1",
+            "resolutionTicks": 1,
+            "mappingUncertaintyNs": null,
+            "startedAtAppend": 0
+          }
+        ],
+        "records": [
+          {
+            "appendIndex": 1,
+            "kind": "QualityEvent",
+            "segmentId": 1,
+            "ticks": 4000,
+            "channel": "sim.ch0",
+            "sourceSequence": null,
+            "quality": {
+              "kind": "UnknownGap",
+              "stage": "transport",
+              "knownCount": null,
+              "sequenceStart": null,
+              "sequenceEnd": null
+            }
+          }
+        ],
+        "terminalAppendIndex": 1,
+        "operationalOutcome": "StoppedNormally",
+        "completeness": "Incomplete",
+        "completenessReasons": [
+          "UnknownSourceLoss"
+        ]
+      },
+      "expectedCanonicalHex": "4f564c2d43414e4f4e2d310a00000003312e300101010000001073796e7468657469632e6f7261636c6500000005312e302e3001000000076f766c2d73696d0100000005312e302e30010000000b756e6b6e6f776e2d6761700100000003312e300001000000000000002a00000001000000010000001073796e7468657469632e6f7261636c65000000117669727475616c2d6d6f6e6f746f6e696300000000000003e80100000006626f6f742d310100000000000000010000000000000000000000000000000001000000000000000103000000010000000000000fa0010000000773696d2e6368300002000000097472616e73706f7274000000454e442d4f564c2d43414e4f4e2d310a000000000000000101020000000100000011556e6b6e6f776e536f757263654c6f7373",
+      "expectedDigest": "ovl-evid-1:sha256:434af574e2d4077aaf40377d395a35cbaaddf6080163123c230306ed9a9f0964"
+    },
+    {
+      "name": "07-multiple-clock-segments",
+      "description": "Two clock segments with boot reset and post-reset sequence 0.",
+      "canonicalVersion": "OVL-CANON-1",
+      "session": {
+        "schemaVersion": "1.0",
+        "provenance": {
+          "origin": "Synthetic",
+          "acquisitionMethod": "Generator",
+          "verification": "SyntheticDeclared",
+          "sourceId": "synthetic.oracle",
+          "sourceVersion": "1.0.0",
+          "generatorId": "ovl-sim",
+          "generatorVersion": "1.0.0",
+          "scenarioId": "multi-segment",
+          "scenarioVersion": "1.0",
+          "scenarioContentHash": null,
+          "seed": 42
+        },
+        "clockSegments": [
+          {
+            "segmentId": 1,
+            "sourceId": "synthetic.oracle",
+            "clockKind": "virtual-monotonic",
+            "tickFrequencyHz": 1000,
+            "bootId": "boot-1",
+            "resolutionTicks": 1,
+            "mappingUncertaintyNs": null,
+            "startedAtAppend": 0
+          },
+          {
+            "segmentId": 2,
+            "sourceId": "synthetic.oracle",
+            "clockKind": "virtual-monotonic",
+            "tickFrequencyHz": 1000,
+            "bootId": "boot-2",
+            "resolutionTicks": 1,
+            "mappingUncertaintyNs": null,
+            "startedAtAppend": 1
+          }
+        ],
+        "records": [
+          {
+            "appendIndex": 1,
+            "kind": "SyntheticSample",
+            "segmentId": 1,
+            "ticks": 1000,
+            "channel": "sim.ch0",
+            "sourceSequence": 1,
+            "sample": {
+              "signalId": "synthetic.engine_speed",
+              "availability": "Supported",
+              "validity": "Valid",
+              "unit": "rpm",
+              "value": {
+                "mantissa": 7500,
+                "scaleExponent": -1
+              }
+            }
+          },
+          {
+            "appendIndex": 2,
+            "kind": "SyntheticSample",
+            "segmentId": 2,
+            "ticks": 0,
+            "channel": "sim.ch0",
+            "sourceSequence": 0,
+            "sample": {
+              "signalId": "synthetic.engine_speed",
+              "availability": "Supported",
+              "validity": "Valid",
+              "unit": "rpm",
+              "value": {
+                "mantissa": 8000,
+                "scaleExponent": -1
+              }
+            }
+          }
+        ],
+        "terminalAppendIndex": 2,
+        "operationalOutcome": "StoppedNormally",
+        "completeness": "Complete",
+        "completenessReasons": []
+      },
+      "expectedCanonicalHex": "4f564c2d43414e4f4e2d310a00000003312e300101010000001073796e7468657469632e6f7261636c6500000005312e302e3001000000076f766c2d73696d0100000005312e302e30010000000d6d756c74692d7365676d656e740100000003312e300001000000000000002a00000002000000010000001073796e7468657469632e6f7261636c65000000117669727475616c2d6d6f6e6f746f6e696300000000000003e80100000006626f6f742d31010000000000000001000000000000000000000000020000001073796e7468657469632e6f7261636c65000000117669727475616c2d6d6f6e6f746f6e696300000000000003e80100000006626f6f742d3201000000000000000100000000000000000100000000000000020000000000000001010000000100000000000003e8010000000773696d2e6368300100000000000000010000001673796e7468657469632e656e67696e655f73706565640101010000000372706d010000000000001d4cff000000000000000201000000020000000000000000010000000773696d2e6368300100000000000000000000001673796e7468657469632e656e67696e655f73706565640101010000000372706d010000000000001f40ff454e442d4f564c2d43414e4f4e2d310a0000000000000002010100000000",
+      "expectedDigest": "ovl-evid-1:sha256:30a338d9afaf1f24ba9d4e5340ebeb98998e430777f95a04d2b377d200a80fb1"
+    },
+    {
+      "name": "08-duplicate-source-sequence",
+      "description": "Duplicate source sequence preserved verbatim with explicit DuplicateSequence quality event.",
+      "canonicalVersion": "OVL-CANON-1",
+      "session": {
+        "schemaVersion": "1.0",
+        "provenance": {
+          "origin": "Synthetic",
+          "acquisitionMethod": "Generator",
+          "verification": "SyntheticDeclared",
+          "sourceId": "synthetic.oracle",
+          "sourceVersion": "1.0.0",
+          "generatorId": "ovl-sim",
+          "generatorVersion": "1.0.0",
+          "scenarioId": "duplicate-seq",
+          "scenarioVersion": "1.0",
+          "scenarioContentHash": null,
+          "seed": 42
+        },
+        "clockSegments": [
+          {
+            "segmentId": 1,
+            "sourceId": "synthetic.oracle",
+            "clockKind": "virtual-monotonic",
+            "tickFrequencyHz": 1000,
+            "bootId": "boot-1",
+            "resolutionTicks": 1,
+            "mappingUncertaintyNs": null,
+            "startedAtAppend": 0
+          }
+        ],
+        "records": [
+          {
+            "appendIndex": 1,
+            "kind": "SyntheticSample",
+            "segmentId": 1,
+            "ticks": 0,
+            "channel": "sim.ch0",
+            "sourceSequence": 1,
+            "sample": {
+              "signalId": "synthetic.engine_speed",
+              "availability": "Supported",
+              "validity": "Valid",
+              "unit": "rpm",
+              "value": {
+                "mantissa": 7800,
+                "scaleExponent": -1
+              }
+            }
+          },
+          {
+            "appendIndex": 2,
+            "kind": "SyntheticSample",
+            "segmentId": 1,
+            "ticks": 1000,
+            "channel": "sim.ch0",
+            "sourceSequence": 1,
+            "sample": {
+              "signalId": "synthetic.engine_speed",
+              "availability": "Supported",
+              "validity": "Valid",
+              "unit": "rpm",
+              "value": {
+                "mantissa": 7800,
+                "scaleExponent": -1
+              }
+            }
+          },
+          {
+            "appendIndex": 3,
+            "kind": "QualityEvent",
+            "segmentId": 1,
+            "ticks": 1000,
+            "channel": "sim.ch0",
+            "sourceSequence": 1,
+            "quality": {
+              "kind": "DuplicateSequence",
+              "stage": "source",
+              "knownCount": 1,
+              "sequenceStart": 1,
+              "sequenceEnd": 1
+            }
+          }
+        ],
+        "terminalAppendIndex": 3,
+        "operationalOutcome": "StoppedNormally",
+        "completeness": "Complete",
+        "completenessReasons": []
+      },
+      "expectedCanonicalHex": "4f564c2d43414e4f4e2d310a00000003312e300101010000001073796e7468657469632e6f7261636c6500000005312e302e3001000000076f766c2d73696d0100000005312e302e30010000000d6475706c69636174652d7365710100000003312e300001000000000000002a00000001000000010000001073796e7468657469632e6f7261636c65000000117669727475616c2d6d6f6e6f746f6e696300000000000003e80100000006626f6f742d310100000000000000010000000000000000000000000000000003000000000000000101000000010000000000000000010000000773696d2e6368300100000000000000010000001673796e7468657469632e656e67696e655f73706565640101010000000372706d010000000000001e78ff0000000000000002010000000100000000000003e8010000000773696d2e6368300100000000000000010000001673796e7468657469632e656e67696e655f73706565640101010000000372706d010000000000001e78ff0000000000000003030000000100000000000003e8010000000773696d2e6368300100000000000000010400000006736f75726365010000000000000001010000000000000001010000000000000001454e442d4f564c2d43414e4f4e2d310a0000000000000003010100000000",
+      "expectedDigest": "ovl-evid-1:sha256:071cd92f004d4531de39e817a72ffc4a1156949af04d333cd2dce5c5d848a3ce"
+    },
+    {
+      "name": "09-normal-complete-terminal",
+      "description": "Normal complete terminal state baseline for comparison against 10-incomplete-terminal.",
+      "canonicalVersion": "OVL-CANON-1",
+      "session": {
+        "schemaVersion": "1.0",
+        "provenance": {
+          "origin": "Synthetic",
+          "acquisitionMethod": "Generator",
+          "verification": "SyntheticDeclared",
+          "sourceId": "synthetic.oracle",
+          "sourceVersion": "1.0.0",
+          "generatorId": "ovl-sim",
+          "generatorVersion": "1.0.0",
+          "scenarioId": "terminal-compare",
+          "scenarioVersion": "1.0",
+          "scenarioContentHash": null,
+          "seed": 42
+        },
+        "clockSegments": [
+          {
+            "segmentId": 1,
+            "sourceId": "synthetic.oracle",
+            "clockKind": "virtual-monotonic",
+            "tickFrequencyHz": 1000,
+            "bootId": "boot-1",
+            "resolutionTicks": 1,
+            "mappingUncertaintyNs": null,
+            "startedAtAppend": 0
+          }
+        ],
+        "records": [
+          {
+            "appendIndex": 1,
+            "kind": "SyntheticSample",
+            "segmentId": 1,
+            "ticks": 0,
+            "channel": "sim.ch0",
+            "sourceSequence": 1,
+            "sample": {
+              "signalId": "synthetic.coolant_temp",
+              "availability": "Supported",
+              "validity": "Valid",
+              "unit": "degC",
+              "value": {
+                "mantissa": 200,
+                "scaleExponent": -1
+              }
+            }
+          }
+        ],
+        "terminalAppendIndex": 1,
+        "operationalOutcome": "StoppedNormally",
+        "completeness": "Complete",
+        "completenessReasons": []
+      },
+      "expectedCanonicalHex": "4f564c2d43414e4f4e2d310a00000003312e300101010000001073796e7468657469632e6f7261636c6500000005312e302e3001000000076f766c2d73696d0100000005312e302e3001000000107465726d696e616c2d636f6d706172650100000003312e300001000000000000002a00000001000000010000001073796e7468657469632e6f7261636c65000000117669727475616c2d6d6f6e6f746f6e696300000000000003e80100000006626f6f742d310100000000000000010000000000000000000000000000000001000000000000000101000000010000000000000000010000000773696d2e6368300100000000000000010000001673796e7468657469632e636f6f6c616e745f74656d7001010100000004646567430100000000000000c8ff454e442d4f564c2d43414e4f4e2d310a0000000000000001010100000000",
+      "expectedDigest": "ovl-evid-1:sha256:b5295a564c7f83563f052bb2c811c5091740a6d775247ef146c8a152e492fcc0"
+    },
+    {
+      "name": "10-incomplete-terminal",
+      "description": "Identical record prefix to 09-normal-complete-terminal but Cancelled/Incomplete; must yield different bytes and digest.",
+      "canonicalVersion": "OVL-CANON-1",
+      "session": {
+        "schemaVersion": "1.0",
+        "provenance": {
+          "origin": "Synthetic",
+          "acquisitionMethod": "Generator",
+          "verification": "SyntheticDeclared",
+          "sourceId": "synthetic.oracle",
+          "sourceVersion": "1.0.0",
+          "generatorId": "ovl-sim",
+          "generatorVersion": "1.0.0",
+          "scenarioId": "terminal-compare",
+          "scenarioVersion": "1.0",
+          "scenarioContentHash": null,
+          "seed": 42
+        },
+        "clockSegments": [
+          {
+            "segmentId": 1,
+            "sourceId": "synthetic.oracle",
+            "clockKind": "virtual-monotonic",
+            "tickFrequencyHz": 1000,
+            "bootId": "boot-1",
+            "resolutionTicks": 1,
+            "mappingUncertaintyNs": null,
+            "startedAtAppend": 0
+          }
+        ],
+        "records": [
+          {
+            "appendIndex": 1,
+            "kind": "SyntheticSample",
+            "segmentId": 1,
+            "ticks": 0,
+            "channel": "sim.ch0",
+            "sourceSequence": 1,
+            "sample": {
+              "signalId": "synthetic.coolant_temp",
+              "availability": "Supported",
+              "validity": "Valid",
+              "unit": "degC",
+              "value": {
+                "mantissa": 200,
+                "scaleExponent": -1
+              }
+            }
+          }
+        ],
+        "terminalAppendIndex": 1,
+        "operationalOutcome": "Cancelled",
+        "completeness": "Incomplete",
+        "completenessReasons": [
+          "CancelledBeforeEnd"
+        ]
+      },
+      "expectedCanonicalHex": "4f564c2d43414e4f4e2d310a00000003312e300101010000001073796e7468657469632e6f7261636c6500000005312e302e3001000000076f766c2d73696d0100000005312e302e3001000000107465726d696e616c2d636f6d706172650100000003312e300001000000000000002a00000001000000010000001073796e7468657469632e6f7261636c65000000117669727475616c2d6d6f6e6f746f6e696300000000000003e80100000006626f6f742d310100000000000000010000000000000000000000000000000001000000000000000101000000010000000000000000010000000773696d2e6368300100000000000000010000001673796e7468657469632e636f6f6c616e745f74656d7001010100000004646567430100000000000000c8ff454e442d4f564c2d43414e4f4e2d310a00000000000000010202000000010000001243616e63656c6c65644265666f7265456e64",
+      "expectedDigest": "ovl-evid-1:sha256:8f630cb8d26ac7c78e1f5f86ae4c65fe215b797097dec6bd1dfac8a262e2989d"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+<UserControl x:Class="OpenVehicleLab.Desktop.Discovery.DiscoveryWorkbenchView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="4,0">
+        <Border DockPanel.Dock="Top" Style="{DynamicResource CautionCard}" Margin="0,6,0,6">
+            <TextBlock x:Name="BannerText" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="{DynamicResource Caution}"/>
+        </Border>
+        <TextBlock x:Name="StatusText" DockPanel.Dock="Top" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,0,0,6" AutomationProperties.LiveSetting="Polite"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*" MinHeight="70"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*" MinHeight="70"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Button x:Name="FindButton" Content="Find CAN signal candidates" HorizontalAlignment="Left" Style="{DynamicResource Primary}" Padding="10,4" Click="FindClicked" AutomationProperties.Name="Find CAN signal candidates"/>
+            <DataGrid x:Name="CandidateGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" AutomationProperties.Name="Unverified signal candidates">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="CAN ID or module" Binding="{Binding CanId}" Width="Auto"/>
+                    <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="*"/>
+                    <DataGridTextColumn Header="Reference" Binding="{Binding ReferenceSignal}" Width="Auto"/>
+                    <DataGridTextColumn Header="R²" Binding="{Binding RSquared}" Width="Auto"/>
+                    <DataGridTextColumn Header="Formula" Binding="{Binding Formula}" Width="*"/>
+                    <DataGridTextColumn Header="Pairs" Binding="{Binding PairedSamples}" Width="Auto"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="Auto"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <WrapPanel Grid.Row="2" Margin="0,8,0,4">
+                <Label Content="_Make" Target="{Binding ElementName=MakeBox}"/>
+                <TextBox x:Name="MakeBox" Width="90" Margin="0,0,8,0" VerticalAlignment="Center" MaxLength="40"/>
+                <Label Content="M_odel" Target="{Binding ElementName=ModelBox}"/>
+                <TextBox x:Name="ModelBox" Width="90" Margin="0,0,8,0" VerticalAlignment="Center" MaxLength="40"/>
+                <Label Content="_Year" Target="{Binding ElementName=YearBox}"/>
+                <TextBox x:Name="YearBox" Width="50" Margin="0,0,8,0" VerticalAlignment="Center" MaxLength="4"/>
+                <Button x:Name="ImportButton" Content="Import OBDb v3 JSON (Level 0)" Padding="10,4" Click="ImportClicked" AutomationProperties.Name="Import OBDb v3 JSON at level 0"/>
+            </WrapPanel>
+            <DataGrid x:Name="ImportGrid" Grid.Row="3" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" AutomationProperties.Name="Imported signals and skipped items">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Signal" Binding="{Binding SignalId}" Width="*"/>
+                    <DataGridTextColumn Header="Module" Binding="{Binding Target}" Width="Auto"/>
+                    <DataGridTextColumn Header="Request" Binding="{Binding Request}" Width="Auto"/>
+                    <DataGridTextColumn Header="Unit" Binding="{Binding Unit}" Width="Auto"/>
+                    <DataGridTextColumn Header="Level" Binding="{Binding Level}" Width="Auto"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="Auto"/>
+                    <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="2*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <WrapPanel Grid.Row="4" Margin="0,6,0,4">
+                <Label Content="Si_gnal" Target="{Binding ElementName=SignalBox}"/>
+                <ComboBox x:Name="SignalBox" MinWidth="140" Margin="0,0,8,0" SelectionChanged="ChoiceChanged"/>
+                <Label Content="Standard _reading" Target="{Binding ElementName=AnchorBox}"/>
+                <ComboBox x:Name="AnchorBox" MinWidth="140" Margin="0,0,8,0"/>
+                <Label Content="_Calibration ID" Target="{Binding ElementName=CalibrationBox}"/>
+                <ComboBox x:Name="CalibrationBox" IsEditable="True" MinWidth="110" Margin="0,0,8,0"/>
+                <Button x:Name="CheckButton" Content="Run Dual-Anchor Check against Open Recording" Padding="10,4" Click="CheckClicked" AutomationProperties.Name="Run dual-anchor check against open recording"/>
+                <Button x:Name="SaveButton" Content="Save ovl.vehicle-def.v2..." Padding="10,4" Click="SaveClicked" AutomationProperties.Name="Save the imported definition"/>
+            </WrapPanel>
+        </Grid>
+    </DockPanel>
+</UserControl>

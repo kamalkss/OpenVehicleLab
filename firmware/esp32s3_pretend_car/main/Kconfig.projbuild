@@ -1,0 +1,12 @@
+menu "OpenVehicleLab pretend car"
+
+    config OVL_PRETEND_HONDA
+        bool "Answer like the 29-bit Honda profile instead of the 11-bit Lexus profile"
+        default n
+
+    config OVL_PRETEND_BUTTON_GPIO
+        int "Pin of the button that steps through faults (BOOT is GPIO0 on most boards)"
+        range 0 48
+        default 0
+
+endmenu

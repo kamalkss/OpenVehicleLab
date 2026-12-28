@@ -1,0 +1,8 @@
+{
+  "formatVersion": "ovl.car-faults.v1",
+  "car": "honda-civic-2008-uk",
+  "version": "honda-civic-2008-uk.v1",
+  "reviewStatus": "CuratedForCar_NotVehicleVerified",
+  "sources": [],
+  "faults": []
+}

@@ -1,0 +1,7 @@
+SECONDS,"Engine RPM (rpm)","Coolant Temp (°C)","Fuel Rail Pressure (kPa)","Boost Pressure (psi)","Battery Voltage (V)","Note, ""Custom"""
+0.00,850,82,4000,-9.5,14.1,"idle ""warm"""
+1.00,0,83,4050,-9.8,14.2,"engine stop / valid zero"
+2.00,-,-,N/A,,12.6,"missing values not zero"
+SECONDS,"Engine RPM (rpm)","Coolant Temp (°C)","Fuel Rail Pressure (kPa)","Boost Pressure (psi)","Battery Voltage (V)","Note, ""Custom"""
+0.50,1500,85,6200,2.1,14.3,"backwards timestamp opens new clock segment"
+1.50,2100,87,8500,4.5,14.3,"climbing under load"

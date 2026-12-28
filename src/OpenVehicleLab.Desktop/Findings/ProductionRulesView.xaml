@@ -1,0 +1,99 @@
+<UserControl x:Class="OpenVehicleLab.Desktop.Findings.ProductionRulesView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="Wrapped" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+    <DockPanel Margin="4,0">
+        <WrapPanel DockPanel.Dock="Top" Margin="0,6,0,4">
+            <Button x:Name="FindingsModeButton" Content="Findings" Style="{DynamicResource SegmentOn}" Click="FindingsModeClicked" AutomationProperties.Name="Show production rule findings"/>
+            <Button x:Name="NotAssessedModeButton" Content="Not assessed and off" Style="{DynamicResource Segment}" Margin="0,0,12,0" Click="NotAssessedModeClicked" AutomationProperties.Name="Show rules that were not assessed or are off"/>
+            <Button x:Name="EditLimitsButton" Content="Edit limits..." Padding="8,3" IsEnabled="False" Click="EditLimitsClicked" AutomationProperties.Name="Edit the limits of this car"/>
+            <Button x:Name="LoadLimitsButton" Content="Load Threshold Pack JSON..." Padding="8,3" Click="LoadLimitsClicked" AutomationProperties.Name="Load threshold pack JSON"/>
+            <Button x:Name="RemoveLimitsButton" Content="Remove limits" Padding="8,3" Click="RemoveLimitsClicked" AutomationProperties.Name="Remove loaded limits"/>
+        </WrapPanel>
+        <TextBlock x:Name="LimitStatusText" DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" Margin="0,0,0,4" AutomationProperties.LiveSetting="Polite"/>
+        <Border x:Name="ErrorPanel" DockPanel.Dock="Top" Style="{DynamicResource CautionCard}" Margin="0,0,0,4" Visibility="Collapsed">
+            <ScrollViewer MaxHeight="90" VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="ErrorList" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate><TextBlock Text="{Binding StringFormat=• {0}}" TextWrapping="Wrap"/></DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+        <Grid>
+            <Grid x:Name="FindingsPanel">
+                <TextBlock x:Name="EmptyText" TextWrapping="Wrap" Margin="8" Foreground="{DynamicResource Muted}"/>
+                <Grid x:Name="FindingsContent">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.5*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <DataGrid x:Name="FindingsGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single"
+                              SelectionChanged="FindingSelected" AutomationProperties.Name="Production rule findings">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Rule" Binding="{Binding RuleId}" Width="50"/>
+                            <DataGridTextColumn Header="Confidence" Binding="{Binding Confidence}" Width="85"/>
+                            <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*" MinWidth="170" ElementStyle="{StaticResource Wrapped}"/>
+                            <DataGridTextColumn Header="ECU" Binding="{Binding SourceEcu}" Width="60"/>
+                            <DataGridTextColumn Header="Threshold" Binding="{Binding Threshold}" Width="150" ElementStyle="{StaticResource Wrapped}"/>
+                            <DataGridTextColumn Header="Threshold source" Binding="{Binding ThresholdSource}" Width="150" ElementStyle="{StaticResource Wrapped}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <Border Grid.Column="1" Style="{DynamicResource Card}" Margin="8,0,0,0" Padding="10,8">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel x:Name="DetailPanel">
+                                <TextBlock Text="{Binding Title}" Style="{DynamicResource SectionTitle}"/>
+                                <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" Margin="0,2,0,6"/>
+                                <TextBlock Text="Could be explained by" Style="{DynamicResource SectionTitle}"/>
+                                <ItemsControl x:Name="HypothesesList" ItemsSource="{Binding CompetingHypotheses}" Focusable="False" Margin="0,0,0,6">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate><TextBlock Text="{Binding StringFormat=• {0}}" TextWrapping="Wrap"/></DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="Next cheapest checks" Style="{DynamicResource SectionTitle}"/>
+                                <ItemsControl x:Name="ChecksList" ItemsSource="{Binding NextChecks}" Focusable="False" Margin="0,0,0,6">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate><TextBlock Text="{Binding StringFormat=• {0}}" TextWrapping="Wrap"/></DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="Evidence" Style="{DynamicResource SectionTitle}"/>
+                                <TextBlock x:Name="EvidenceNoteText" TextWrapping="Wrap"/>
+                                <ItemsControl x:Name="EvidenceList" Focusable="False" Margin="0,2,0,6">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Content="{Binding}" ContentStringFormat="#{0}" Padding="6,1" MinHeight="24" Margin="0,0,4,4" Click="EvidenceClicked"
+                                                    AutomationProperties.Name="{Binding StringFormat=Open record {0} in the evidence tab}"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="Limitations" Style="{DynamicResource SectionTitle}"/>
+                                <TextBlock Text="{Binding Limitations}" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Grid>
+            <DockPanel x:Name="NotAssessedPanel" Visibility="Collapsed">
+                <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,4" Text="These checks gave no answer. Silence is not a pass. Rules marked Off need a limit with a cited source for this car."/>
+                <DataGrid x:Name="NotAssessedGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" AutomationProperties.Name="Rules that were not assessed or are off">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Rule" Binding="{Binding RuleId}" Width="50"/>
+                        <DataGridTextColumn Header="Name" Binding="{Binding RuleName}" Width="210" ElementStyle="{StaticResource Wrapped}"/>
+                        <DataGridTextColumn Header="State" Binding="{Binding State}" Width="130"/>
+                        <DataGridTextColumn Header="Why" Binding="{Binding Reason}" Width="*" MinWidth="220" ElementStyle="{StaticResource Wrapped}"/>
+                        <DataGridTextColumn Header="Missing" Binding="{Binding MissingInputs}" Width="220" ElementStyle="{StaticResource Wrapped}"/>
+                        <DataGridTextColumn Header="ECU" Binding="{Binding SourceEcu}" Width="60"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</UserControl>
