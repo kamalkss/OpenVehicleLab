@@ -4,7 +4,7 @@
 
 - It permits nothing. Nothing here was built, measured or connected. No firmware for it exists.
 - It does not replace the [V1 design](CAR_UNIT_HARDWARE_SPEC.md), which stays the design for a classic CAN car.
-- Rules it must meet: [SAFETY.md](../../SAFETY.md) and the [G2 design draft](../single-bus/G2_PROTECTED_DESIGN_DRAFT.md).
+- Rules it must meet: [SAFETY.md](../../SAFETY.md) and the G2 design draft.
 - **What was read and what was not is listed in [section 10](#10-sources-and-what-was-not-read).** A figure marked *not read* must be checked before anyone orders a part.
 
 ## 1. Why a V2

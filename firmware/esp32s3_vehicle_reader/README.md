@@ -1,7 +1,7 @@
 # Car reader firmware (ESP32-S3 + CAN Pal)
 
 **Not cleared for a car.** Gates G1 to G3 are unpassed. Building this grants no permission to flash, transmit or connect.
-See [the real-vehicle plan](../../docs/agents/REAL_VEHICLE_PLAN.md) and [SAFETY.md](../../docs/SAFETY.md).
+See the real-vehicle plan and [SAFETY.md](../../docs/SAFETY.md).
 
 ## What it does
 

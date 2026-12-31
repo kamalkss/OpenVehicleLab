@@ -1,5 +1,8 @@
 # Contributing
 
-This is a pre-release project. Its source is public, and it is licensed for noncommercial use only ([LICENSE.md](LICENSE.md)), with [paid commercial licences](COMMERCIAL.md). Because the owner sells those, a contribution is accepted only after its author agrees in writing that the owner may license it commercially. Read AGENTS.md, safety and publication rules before contributing.
+Open an issue before a large change. [Build and test](docs/DEVELOPING.md) first; `tools/verify-all.ps1` must pass.
 
-Use one authorized task per branch and PR. Document design decisions, tests and failures. Keep the portable core independent of adapters. Do not add real vehicle data, proprietary manuals, uncontrolled commands or hardware tests. Reviewers challenge safety, correctness, privacy and simplicity. Owner controls merges and publication. No unsupported compatibility or diagnostic claims.
+- Never add a VIN, number plate, location, real car recording, password or copied manufacturer manual.
+- Do not add anything that writes to a car, clears codes or sends arbitrary messages. See [safety notes](docs/SAFETY.md).
+
+The owner sells commercial licenses ([COMMERCIAL.md](COMMERCIAL.md)), so a contribution is accepted only after its author agrees in writing that the owner may license it commercially.

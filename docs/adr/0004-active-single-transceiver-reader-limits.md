@@ -29,7 +29,7 @@
 
 A read-only diagnostic application can still alter vehicle bus traffic if it transmits request frames, triggers multi-ECU functional responses, sends ISO-TP flow control (`0x30`) frames, generates dominant ACK/error frames, or fails to cease transmission on host loss or fault. Therefore, active diagnostic polling cannot be enabled by unlocking `esp32s3_passive_can` or repurposing a bench traffic generator.
 
-On 2026-12-18 the owner chose the project's own ESP32 unit as the main `G3` route (D-1) and allowed flow control for long replies (D-3), with the rule **read, never write**: fixed read requests and the "continue" frame a long reply needs, and nothing that changes anything stored in the car. See the [decision queue](../agents/DECISION_QUEUE.md) and the [real-vehicle plan](../agents/REAL_VEHICLE_PLAN.md). This ADR writes those choices down; the owner accepted it on 2026-12-19.
+On 2026-12-18 the owner chose the project's own ESP32 unit as the main `G3` route (D-1) and allowed flow control for long replies (D-3), with the rule **read, never write**: fixed read requests and the "continue" frame a long reply needs, and nothing that changes anything stored in the car. See the decision queue and the real-vehicle plan. This ADR writes those choices down; the owner accepted it on 2026-12-19.
 
 ---
 

@@ -2,7 +2,7 @@
 
 - **Status:** preparation only, 2026-12-22. It permits nothing. Gates G1 to G5 are unpassed.
 - **Desk only.** Never connect either board to a vehicle, and keep the OBD plug off the desk.
-- Rules: [SAFETY.md](../SAFETY.md). Full test list: [section 7.1](../agents/REAL_VEHICLE_PLAN.md).
+- Rules: [SAFETY.md](../SAFETY.md). Full test list: section 7.1.
 - The later car unit: [design](car-unit/CAR_UNIT_HARDWARE_SPEC.md), [pass check worksheet](car-unit/PASS_CHECK_WORKSHEET.md) and [what the PC tests cover](car-unit/BENCH_TEST_MATRIX.md). All unbuilt and unreviewed.
 - Where older pages say the second board is a plain ESP32, or that there is only one CAN Pal, this page is right.
 

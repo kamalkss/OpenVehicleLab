@@ -150,7 +150,7 @@ public sealed partial class CarReadTableTests
     private static string ReadRepoFile(string relative)
     {
         string dir = AppContext.BaseDirectory;
-        while (dir is not null && !File.Exists(Path.Combine(dir, "AGENTS.md")))
+        while (dir is not null && !File.Exists(Path.Combine(dir, "OpenVehicleLab.slnx")))
         {
             dir = Path.GetDirectoryName(dir)!;
         }

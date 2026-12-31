@@ -1,7 +1,7 @@
 # The 12 bench tests: what the PC shows, and what it cannot
 
 - **Verified offline against PC simulator; physical board qualification (`G1`–`G3`) remains unpassed.**
-- Tests: `tests/OpenVehicleLab.Adapters.Wire.Tests/BenchQualificationMatrixTests.cs`. List: [section 7.1 of the vehicle plan](../../agents/REAL_VEHICLE_PLAN.md).
+- Tests: `tests/OpenVehicleLab.Adapters.Wire.Tests/BenchQualificationMatrixTests.cs`. List: section 7.1 of the vehicle plan.
 - They run the real app code and the real `car_reader` firmware logic against the invented `pretend_car`, all on one PC. No port is opened.
 - The simulator writes its own log of every start, stop and frame at the bus. The tests read that log instead of trusting the reader's report.
 

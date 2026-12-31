@@ -2,8 +2,8 @@
 
 - **Status:** DRAFT for owner review. Nothing in this document is approved. No port has been opened, no board flashed, no transceiver powered by this project's software.
 - **Scope:** Gate `G1` isolated 2-node desktop CAN bench only. **No vehicle. No OBD-II connector. No G2–G5 activity.**
-- **Modelled on:** [OVL-006H-B.md](OVL-006H-B.md) (the synthetic-firmware checkpoint). That checkpoint does **not** cover this firmware: it excluded any CAN transceiver and any TWAI initialization. This one is the equivalent for `esp32s3_passive_can` and `esp32_bench_can_generator`.
-- **Sources:** [SAFETY.md](../SAFETY.md), [G1_BENCH_TJA1051T3_GUIDE.md](../hardware/G1_BENCH_TJA1051T3_GUIDE.md), [OVL-007-G1 summary](../implementation/OVL-007-G1/00_SUMMARY_AND_VERIFICATION.md).
+- **Modelled on:** OVL-006H-B.md (the synthetic-firmware checkpoint). That checkpoint does **not** cover this firmware: it excluded any CAN transceiver and any TWAI initialization. This one is the equivalent for `esp32s3_passive_can` and `esp32_bench_can_generator`.
+- **Sources:** [SAFETY.md](../SAFETY.md), [G1_BENCH_TJA1051T3_GUIDE.md](../hardware/G1_BENCH_TJA1051T3_GUIDE.md), OVL-007-G1 summary.
 
 ## Physical safety boundary
 
@@ -14,7 +14,7 @@
 
 ## Checkpoint items (owner fills the Status column; every item must be CONFIRMED before power-on or flashing)
 
-> **SB12 Staged Revision Notice (DRAFT, NOT APPROVED):** Per [SAFETY_CASE.md](../hardware/single-bus/SAFETY_CASE.md) and [G1_STAGED_APPROVALS_PROPOSAL.md](../hardware/G1_STAGED_APPROVALS_PROPOSAL.md), the monolithic pre-power checkpoint is decomposed into staged, expiring decisions: **`identify`** (`S1`) -> **`backup`** (`S2a`) -> **`write`** (`S2b`) -> **`bench-observe`** (`S2c`/`S3`), preceded by offline `G0` dossier review (`S0`). Every `Status` cell below remains unapproved (`PARTIAL`, `OUTSTANDING`, `DRAFT`, or `NOT GIVEN`).
+> **SB12 Staged Revision Notice (DRAFT, NOT APPROVED):** Per SAFETY_CASE.md and [G1_STAGED_APPROVALS_PROPOSAL.md](../hardware/G1_STAGED_APPROVALS_PROPOSAL.md), the monolithic pre-power checkpoint is decomposed into staged, expiring decisions: **`identify`** (`S1`) -> **`backup`** (`S2a`) -> **`write`** (`S2b`) -> **`bench-observe`** (`S2c`/`S3`), preceded by offline `G0` dossier review (`S0`). Every `Status` cell below remains unapproved (`PARTIAL`, `OUTSTANDING`, `DRAFT`, or `NOT GIVEN`).
 
 | # | Item | Required evidence | Staged phase | Exact prerequisites | Named reviewer role | Exact equipment | Expected artifact | Status |
 |---|---|---|---|---|---|---|---|---|

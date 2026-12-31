@@ -1,5 +1,0 @@
-# Prompt — Independent Review Agent
-
-You are conducting a read-only independent review for OpenVehicleLab. Read [AGENTS.md](../../AGENTS.md), [README.md](../../README.md), [docs/ARCHITECTURE.md](../ARCHITECTURE.md), [docs/adr/0002-offline-engine.md](../adr/0002-offline-engine.md), [docs/contracts/EVIDENCE.md](../contracts/EVIDENCE.md), [docs/contracts/CANONICAL.md](../contracts/CANONICAL.md), [docs/SAFETY.md](../SAFETY.md), [docs/PUBLICATION.md](../PUBLICATION.md), and the active task brief under [docs/tasks/](../tasks/). Verify the actual branch, commit, and diff.
-
-Review only (no edits unless explicitly assigned). Challenge dependency direction, ownership, lifecycle, evidence completeness, clock semantics, count+byte bounds, durability, replay determinism, API minimalism, privacy, and unsupported claims. Classify findings by severity (`Blocker`, `Major`, `Minor`, `Question`) with exact file/line citations, reproduction steps, and minimal corrections. Separate verified facts, assumptions, and recommendations. Never claim tests you did not run, never merge, and never accept ADRs on behalf of the owner.

@@ -1,7 +1,7 @@
 # Car unit: pass check worksheet
 
 - **Print this page and fill in the print.** Keep it private, outside Git. Do not write serial numbers, photos or names in the repository.
-- It covers every row of [section 4.4 of the vehicle plan](../../agents/REAL_VEHICLE_PLAN.md). Design: [CAR_UNIT_HARDWARE_SPEC.md](CAR_UNIT_HARDWARE_SPEC.md).
+- It covers every row of section 4.4 of the vehicle plan. Design: [CAR_UNIT_HARDWARE_SPEC.md](CAR_UNIT_HARDWARE_SPEC.md).
 - **A filled-in sheet permits nothing.** Gates G1 to G5 are unpassed. Powering, flashing or transmitting on the bench needs the owner's separate approval first.
 - **Desk only. Never do these checks on a car.** One failed or skipped row means the unit does not pass.
 

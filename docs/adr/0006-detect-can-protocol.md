@@ -8,7 +8,7 @@
 ## Context
 
 - The Honda Civic 2008 (UK) is blocked because nobody has checked its protocol (`CarProfile.HondaCivic` has no protocol command).
-- Published logger guides report CAN at 500 kbit/s for the 2005-2011 range ([plan 3.1](../agents/REAL_VEHICLE_PLAN.md)). The owner's car is unchecked.
+- Published logger guides report CAN at 500 kbit/s for the 2005-2011 range (plan 3.1). The owner's car is unchecked.
 - The last check before the wire (`ApprovedCommandGate`) already allows `ATSP6` and `ATSP7`, and already refuses `ATSP0` on commercial adapters.
 
 ## Alternatives

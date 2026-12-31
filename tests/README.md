@@ -15,6 +15,6 @@ pwsh -NoProfile -File tools/verify-all.ps1        # restore --locked-mode, build
 pwsh -NoProfile -File tools/build-native-fixtures.ps1   # only the C++ producer (needed before `dotnet test` of interop tests)
 ```
 
-The native C++ fixture producer (`firmware/protocol/build/ovl_wire_fixture_producer[.exe]`) is a gitignored build artifact. Three interop tests **fail by design** (never skip) when it is missing. See [docs/implementation/BATCH-03A/LOCAL_VERIFICATION_GUIDE.md](../docs/implementation/BATCH-03A/LOCAL_VERIFICATION_GUIDE.md).
+The native C++ fixture producer (`firmware/protocol/build/ovl_wire_fixture_producer[.exe]`) is a gitignored build artifact. Three interop tests **fail by design** (never skip) when it is missing. See docs/implementation/BATCH-03A/LOCAL_VERIFICATION_GUIDE.md.
 
-Ordinary CI runs offline synthetic tests only; hardware-in-loop is a separate gated activity. See [docs/agents/TEST_AND_REVIEW.md](../docs/agents/TEST_AND_REVIEW.md).
+Ordinary CI runs offline synthetic tests only; hardware-in-loop is a separate gated activity. See docs/agents/TEST_AND_REVIEW.md.

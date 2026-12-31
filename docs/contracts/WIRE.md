@@ -1,7 +1,7 @@
 # Wire Protocol Contract — `OVL-WIRE-1` (v1.0 Accepted Offline / v1.1 G1 Passive CAN Draft)
 
 - **Status:** `v1.0` accepted for `OVL-006` / `OVL-006H-B` (`protocol_minor = 0`). `v1.1` (`protocol_minor = 1`) adds additive passive CAN listen-only capture messages (`0x05`, `0x06`) and `origin_tag = 2` (`Physical`) for Gate `G1` (`OVL-007` / `OVL-008`, bench-only; `G1`–`G5` remain unpassed until hardware verification).
-- **Related:** [OVL-006 Task Brief](../tasks/OVL-006.md) · [CAPTURE_CONTROL_V2.md](CAPTURE_CONTROL_V2.md) · [Evidence Contract](EVIDENCE.md) · [Safety Gates](../SAFETY.md)
+- **Related:** OVL-006 Task Brief · [CAPTURE_CONTROL_V2.md](CAPTURE_CONTROL_V2.md) · [Evidence Contract](EVIDENCE.md) · [Safety Gates](../SAFETY.md)
 
 ---
 

@@ -6,7 +6,7 @@
 - Nothing here has been built, measured or connected. All timing figures are calculated.
 - Measure the finished unit with the [pass check worksheet](PASS_CHECK_WORKSHEET.md). What the PC tests cover is in the [bench test matrix](BENCH_TEST_MATRIX.md).
 - A later design draft for CAN FD with an isolated transceiver: [V2 isolated CAN FD](CAR_UNIT_V2_CANFD_ISOLATED_SPEC.md).
-- Rules it must meet: [SAFETY.md](../../SAFETY.md), the [G2 design draft](../single-bus/G2_PROTECTED_DESIGN_DRAFT.md) and [section 4 of the vehicle plan](../../agents/REAL_VEHICLE_PLAN.md).
+- Rules it must meet: [SAFETY.md](../../SAFETY.md), the G2 design draft and section 4 of the vehicle plan.
 
 ## 1. Choose an option
 

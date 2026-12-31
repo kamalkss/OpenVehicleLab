@@ -4,7 +4,7 @@ Experimental diagnostic research, not certified automotive equipment. Software t
 
 | Gate | Status | Required evidence |
 |---|---|---|
-| G0 Offline | **Accepted (2026-12-08)** | Synthetic-only CLI; no serial access; deterministic replay and explicit gaps ([G0_EVIDENCE_CHECKLIST.md](G0_EVIDENCE_CHECKLIST.md)) |
+| G0 Offline | **Accepted (2026-12-08)** | Synthetic-only CLI; no serial access; deterministic replay and explicit gaps (G0_EVIDENCE_CHECKLIST.md) |
 | G1 Bench | Unpassed | Exact board schematic/pinout, compatible power and transceiver, controlled isolated bench termination, independent CAN observation |
 | G2 Vehicle passive | Unpassed | Exact wiring verified, competent electrical review, high-impedance interface without added termination, protected/isolation design, hardware TX inhibit across boot/reset/power loss, independent listen-only verification |
 | G3 Read-only OBD | Unpassed | Explicit review, exact protocol/capabilities and reference instrument, conservative limits, stationary controlled test, no arbitrary commands; disconnect and fault behavior verified |
@@ -21,7 +21,7 @@ Threat cases: malformed messages, transport interruption, reset, queue overflow,
 
 ## Bluetooth adapter (commercial ELM327 type)
 
-A commercial adapter is powered by the car's socket, so even checking it is a `G3` activity and needs the same explicit owner authorization. Before the first test follow the [first-test card](agents/FIRST_TEST_CARD.md). The app limits what it asks; it cannot limit what the adapter's closed firmware does.
+A commercial adapter is powered by the car's socket, so even checking it is a `G3` activity and needs the same explicit owner authorization. Before the first test follow the first-test card. The app limits what it asks; it cannot limit what the adapter's closed firmware does.
 
 ## USB OBD-II adapter (commercial)
 

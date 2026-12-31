@@ -7,7 +7,7 @@ A release is the owner's decision. Nothing here publishes anything by itself, an
 | Question | Why it blocks or matters |
 |---|---|
 | License | Chosen by the owner: [PolyForm Noncommercial 1.0.0](../../LICENSE.md) with [paid commercial licences](../../COMMERCIAL.md). Have a lawyer check it before charging anyone. |
-| Who can download | Everyone, once the repository is public. Before that, and before each release, check that nothing personal or restricted is in the history, branches, issues, logs or artifacts ([PUBLICATION.md](../PUBLICATION.md)). |
+| Who can download | Everyone, once the repository is public. Before that, and before each release, check that nothing personal or restricted is in the history, branches, issues, logs or artifacts. |
 | Live car reading | The setup program holds the car build. Gates G1 to G5 are unpassed ([SAFETY.md](../SAFETY.md)). |
 | Signing | Unsigned, Windows SmartScreen warns on first run. Signing needs a certificate in the owner's name. |
 
