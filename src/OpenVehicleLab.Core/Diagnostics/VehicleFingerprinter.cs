@@ -33,6 +33,10 @@ public static class VehicleFingerprinter
         // An 11-bit address is three hex digits and a 29-bit one eight, each perhaps with ":xx" behind it.
         int[] widths = [.. ecus.Select(static e => e.Split(':')[0].Length).Distinct()];
         string width = widths switch { [3] => "11-bit", [8] => "29-bit", _ => Unknown };
+        if (ecus.Length > 0 && ecus.All(KLineResponseParser.IsKLineSource))
+        {
+            width = "K-line";
+        }
 
         ImmutableArray<ObdCalibrationId> ids = report.CalibrationIds.IsDefault ? [] : report.CalibrationIds;
         ImmutableArray<string> Part(byte part) =>
@@ -66,6 +70,8 @@ public static class VehicleFingerprinter
                     t.StartsWith("89663", StringComparison.Ordinal) ? "Denso"
                     : t.StartsWith("37805-", StringComparison.Ordinal) ? "Keihin"
                     : t.StartsWith("10SW", StringComparison.Ordinal) || t.StartsWith("1037", StringComparison.Ordinal) ? "Bosch"
+                    : t.StartsWith("5WK9", StringComparison.Ordinal) || t.StartsWith("SIMOS", StringComparison.Ordinal) ? "Continental/Siemens"
+                    : t.StartsWith("IAW", StringComparison.Ordinal) ? "Magneti Marelli"
                     : null)
                 .OfType<string>().Distinct(),
         ];
@@ -74,9 +80,9 @@ public static class VehicleFingerprinter
 
     private static ImmutableArray<string> Warnings(string? manufacturer, string[] ecus, string family)
     {
-        bool toyota = manufacturer is not null
-            && (manufacturer.Equals("Toyota", StringComparison.OrdinalIgnoreCase) || manufacturer.Equals("Lexus", StringComparison.OrdinalIgnoreCase));
-        bool honda = manufacturer?.Equals("Honda", StringComparison.OrdinalIgnoreCase) == true;
+        CarBrandFamily chosen = CarBrandFamilies.FromManufacturer(manufacturer);
+        bool toyota = chosen == CarBrandFamily.ToyotaLexus;
+        bool honda = chosen == CarBrandFamily.HondaAcura;
         var warnings = ImmutableArray.CreateBuilder<string>();
         if (toyota && ecus.Any(static e => e.StartsWith("18DA", StringComparison.OrdinalIgnoreCase)))
         {

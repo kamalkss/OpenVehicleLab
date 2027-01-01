@@ -1,4 +1,5 @@
 using System.Globalization;
+using OpenVehicleLab.Core.Diagnostics.Enhanced;
 
 namespace OpenVehicleLab.Core.Diagnostics;
 
@@ -14,12 +15,16 @@ public sealed record EnhancedTarget(string TxCanId, string RxCanId, byte? Extend
 
 /// <summary>
 /// The limit on what may be asked of a module other than the standard OBD ones. Only reads pass. The airbag computers
-/// and the Honda multi-purpose camera are never asked, and neither is the vehicle number.
+/// (Toyota, VAG, Mazda and Ford, Honda) and the Honda multi-purpose camera are never asked, whatever make is chosen,
+/// and neither is the vehicle number.
 /// </summary>
 public static class EnhancedReadGuard
 {
     private const uint Gateway = 0x750;
     private const uint ToyotaAirbag = 0x780;
+
+    // Never asked, in either direction: the VAG airbag (715 / 77F) and the Ford and Mazda restraint module (737 / 73F).
+    private static readonly uint[] ExcludedIds = [0x715, 0x77F, 0x737, 0x73F];
 
     // 29-bit module addresses that are never asked: the Honda airbag and multi-purpose camera.
     private static readonly byte[] ExcludedModules = [0x53, 0xB0];
@@ -37,12 +42,12 @@ public static class EnhancedReadGuard
 
         if (tx.Length == 3 && rx.Length == 3)
         {
-            if (request is < 0x700 or > 0x7F7 or ToyotaAirbag or 0x7DF)
+            if (request is < 0x700 or > 0x7F7 or ToyotaAirbag or 0x7DF || ExcludedIds.Contains(request) || ExcludedIds.Contains(reply))
             {
                 return $"Module address {tx} is not one that may be asked.";
             }
 
-            if (reply != request + 8)
+            if (reply != request + 8 && BrandSafeModuleCatalog.UnusualReply(tx) != rx)
             {
                 return $"A module asked on {tx} answers on {request + 8:X3}.";
             }
@@ -67,6 +72,36 @@ public static class EnhancedReadGuard
         return reply == (0x18DA0000u | ((uint)tester << 8) | module) ? null : "The reply address does not belong to the request.";
     }
 
+    /// <summary>
+    /// A standard OBD read that a gate G4 link may also send, always to one module and never to 7DF: a few live values
+    /// (mode 01) used as anchors, and, for engine and gearbox only, fault codes (03, 07) and module IDs (09 04, 06, 0A).
+    /// </summary>
+    public static bool IsStandardRead(EnhancedTarget target, ReadOnlySpan<byte> request)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        if (AddressProblem(target) is not null || target.ExtendedAddress is not null)
+        {
+            return false;
+        }
+
+        return request switch
+        {
+            [0x01, var item] => IsAnchorItem(item),
+            [0x03] or [0x07] or [0x09, 0x04 or 0x06 or 0x0A] => IsPowertrain(target),
+            _ => false,
+        };
+    }
+
+    /// <summary>Coolant, engine speed, vehicle speed, intake air temperature and module voltage.</summary>
+    public static bool IsAnchorItem(byte item) => item is 0x05 or 0x0C or 0x0D or 0x0F or 0x42;
+
+    /// <summary>The usual engine and gearbox addresses, which answer standard OBD.</summary>
+    public static bool IsPowertrain(EnhancedTarget target)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        return target.TxCanId.ToUpperInvariant() is "7E0" or "7E1" or "18DA10F1" or "18DA18F1";
+    }
+
     /// <summary>Why this exact request may not be sent, or null when it is a read that may.</summary>
     public static string? Refusal(EnhancedTarget target, ReadOnlySpan<byte> request)
     {
@@ -83,6 +118,8 @@ public static class EnhancedReadGuard
             [0x19, 0x0A] => true,
             [0x19, 0x42, _, _, _] => true,
             [0x19, 0x55, _] => true,
+            // KWP2000 "codes by status", in its two plain read forms only. Clearing is another service (14) and stays refused.
+            [0x18, 0x00 or 0x02, 0xFF, 0x00] => true,
             [0x21, _] => true,
             [0x22, var high, var low] => !IsVehicleNumber((ushort)((high << 8) | low)),
             _ => false,

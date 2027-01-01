@@ -34,7 +34,10 @@ public partial class MainWindow
                 PermissionPanel.For(OpenPolicyLocation.DefaultPath()),
                 NewWizardHost()),
             () => new CarLiveView(
-                MonitorCreated, ShowLinkState, async (ws, sid) => await OpenSimulatedSessionAsync(ws, sid, EvidenceTab)))
+                MonitorCreated, ShowLinkState, async (ws, sid) => await OpenSimulatedSessionAsync(ws, sid, EvidenceTab))
+            {
+                Workspace = () => string.IsNullOrWhiteSpace(CarWorkspace) ? AcquisitionMonitor.DefaultCarWorkspace : CarWorkspace,
+            })
         {
             Visibility = Visibility.Collapsed,
         };

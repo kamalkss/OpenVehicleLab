@@ -51,7 +51,8 @@ public static class DiagnosticSessionReplay
         ArgumentNullException.ThrowIfNull(reader);
         DiagnosticReplayWindow effectiveWindow = sampleWindow ?? DiagnosticReplayWindow.Default;
         EvidenceSnapshotHeader header = reader.Header;
-        vehicleProfile ??= CarKnowledge.FromScenario(header.Provenance.ScenarioId)?.ToProfile();
+        vehicleProfile ??= CarKnowledge.FromScenario(header.Provenance.ScenarioId)?.ToProfile()
+            ?? CarBrandFamilies.ProfileFromScenario(header.Provenance.ScenarioId);
         using var evidenceHasher = new CanonicalEvidenceStreamHasher(header);
 
         var envelopes = new List<DiagnosticResponseEnvelope>();

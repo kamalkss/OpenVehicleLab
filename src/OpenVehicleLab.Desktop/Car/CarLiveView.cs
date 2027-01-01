@@ -11,6 +11,7 @@ using OpenVehicleLab.Adapters.Wire;
 using OpenVehicleLab.Cli.Hosting;
 using OpenVehicleLab.Core.Authorization;
 using OpenVehicleLab.Core.Diagnostics;
+using OpenVehicleLab.Desktop.Car.Enhanced;
 using OpenVehicleLab.Desktop.Acquisition;
 using OpenVehicleLab.Desktop.Bench;
 
@@ -40,6 +41,9 @@ internal sealed class CarLiveView : UserControl, IDisposable
     /// <summary>Where "J2534 Pass-Thru adapter" is in the list of what to read.</summary>
     internal const int J2534Target = 6;
 
+    /// <summary>Where "Multi-module scan (G4)" is in that list.</summary>
+    internal const int ModuleScanTarget = 7;
+
     private static readonly ImmutableArray<OpenScope> PretendCarPurpose = [OpenScope.BenchPretendCar];
     private static readonly ImmutableArray<OpenScope> ReadPurpose = [OpenScope.G3CarRead];
     private static readonly ImmutableArray<OpenScope> ListenPurpose = [OpenScope.G2CarListen];
@@ -51,12 +55,14 @@ internal sealed class CarLiveView : UserControl, IDisposable
     private readonly Action<CarLinkState> _linkChanged;
     private readonly Action<string, string> _openRecording;
     private readonly DispatcherTimer _limit = new() { Interval = ConnectionLimit - StopBeforeLimit };
-    private readonly ComboBox _cars = new() { Width = 300, Margin = new Thickness(0, 0, 8, 0), ItemsSource = CarProfile.All };
+    private readonly ComboBox _cars = new() { Width = 300, Margin = new Thickness(0, 0, 8, 0), ItemsSource = CarProfile.Selectable };
+    private readonly MakeGroupPicker _makeGroup = new() { Width = 260, Margin = new Thickness(0, 0, 8, 0) };
+    private readonly Try250KbitOption _try250 = new();
     private readonly ComboBox _targets = new()
     {
         Width = 220,
         Margin = new Thickness(0, 0, 8, 0),
-        ItemsSource = new[] { "Pretend car on the desk", "Real car, parked", "Real car, listen only", "Bluetooth adapter", "USB OBD-II adapter", "Bluetooth LE (BLE) adapter", "J2534 Pass-Thru adapter" },
+        ItemsSource = new[] { "Pretend car on the desk", "Real car, parked", "Real car, listen only", "Bluetooth adapter", "USB OBD-II adapter", "Bluetooth LE (BLE) adapter", "J2534 Pass-Thru adapter", "Multi-module scan (G4)" },
     };
     private readonly ComboBox _ports = new() { Width = 110, Margin = new Thickness(0, 0, 8, 0) };
     private readonly Button _refresh = new() { Content = "Detect board" };
@@ -99,7 +105,7 @@ internal sealed class CarLiveView : UserControl, IDisposable
         _banner = new Border { Child = _bannerText, Background = Brushes.Firebrick, Padding = new Thickness(10, 6, 10, 6), Visibility = Visibility.Collapsed };
 
         var bar = new WrapPanel();
-        foreach (UIElement element in new UIElement[] { _targets, _cars, _ports, _refresh })
+        foreach (UIElement element in new UIElement[] { _targets, _cars, _makeGroup, _try250, _ports, _refresh })
         {
             bar.Children.Add(element);
         }
@@ -127,9 +133,20 @@ internal sealed class CarLiveView : UserControl, IDisposable
         _cars.SelectionChanged += (_, _) =>
         {
             _permission.Car = CarName;
+            _makeGroup.ShowFor(Car);
+            _try250.ShowFor(Car);
 
             // The adapter lists do not depend on the car, and a check may be running.
-            if (_host.Content is not IAdapterView)
+            if (_host.Content is MultiModuleScanView scan)
+            {
+                _makeGroup.Visibility = Visibility.Collapsed;
+                _try250.Visibility = Visibility.Collapsed;
+                if (Car is { } chosen)
+                {
+                    scan.Car = chosen;
+                }
+            }
+            else if (_host.Content is not IAdapterView)
             {
                 Rebuild();
             }
@@ -146,11 +163,16 @@ internal sealed class CarLiveView : UserControl, IDisposable
             }
         };
         _permission.Car = CarName;
+        _makeGroup.ShowFor(Car);
+        _try250.ShowFor(Car);
         Detect();
         Rebuild();
     }
 
     private string CarName => (_cars.SelectedItem as CarProfile)?.Name ?? string.Empty;
+
+    /// <summary>The chosen car, with the make group a person chose for a car of any make.</summary>
+    private CarProfile? Car => _cars.SelectedItem is CarProfile car ? _try250.Apply(_makeGroup.Apply(car)) : null;
 
     private bool Bluetooth => _targets.SelectedIndex == 3;
 
@@ -160,7 +182,12 @@ internal sealed class CarLiveView : UserControl, IDisposable
 
     private bool J2534 => _targets.SelectedIndex == J2534Target;
 
-    private bool CommercialAdapter => Bluetooth || Usb || Ble || J2534;
+    private bool ModuleScan => _targets.SelectedIndex == ModuleScanTarget;
+
+    private bool CommercialAdapter => Bluetooth || Usb || Ble || J2534 || ModuleScan;
+
+    /// <summary>Where a module scan saves its recording.</summary>
+    internal Func<string> Workspace { get; set; } = static () => AcquisitionMonitor.DefaultCarWorkspace;
 
     private bool ListenOnly => _targets.SelectedIndex == 2;
 
@@ -170,6 +197,9 @@ internal sealed class CarLiveView : UserControl, IDisposable
     private void Rebuild()
     {
         ClearHost();
+        _permission.Visibility = Visibility.Visible;
+        _makeGroup.ShowFor(Car);
+        _try250.ShowFor(Car);
         _permission.ClearRefusal();
         ShowBoardPermission();
         _ports.Visibility = _refresh.Visibility = _boardStatus.Visibility =
@@ -214,6 +244,27 @@ internal sealed class CarLiveView : UserControl, IDisposable
             return;
         }
 
+        if (ModuleScan)
+        {
+            var scan = new MultiModuleScanView(
+                token => MultiModuleAdapters.SearchAsync(_bleRoute, _usbRoute, _j2534Route, token),
+                () => Workspace(),
+                _openRecording,
+                Clipboard.SetText);
+            if (Car is { } chosen)
+            {
+                scan.Car = chosen;
+            }
+
+            scan.BusyChanged += () => _cars.IsEnabled = _targets.IsEnabled = !scan.IsBusy;
+            _makeGroup.Visibility = Visibility.Collapsed;
+            _try250.Visibility = Visibility.Collapsed;
+            _permission.Visibility = Visibility.Collapsed;
+            _host.Content = scan;
+            _status.Text = "Reads the fault codes of several modules, not only the engine. It needs its own G4 permission, which no button gives.";
+            return;
+        }
+
         if (_cars.SelectedItem is not CarProfile car)
         {
             return;
@@ -221,7 +272,9 @@ internal sealed class CarLiveView : UserControl, IDisposable
 
         if (car.IsBlocked)
         {
-            _status.Text = $"{car.Name} cannot be connected yet: first confirm which network its diagnostic socket uses.";
+            _status.Text = car.IsGeneric
+                ? "Our own reader has no profile for a car of any make. Choose a Bluetooth LE, USB or J2534 adapter above."
+                : $"{car.Name} cannot be connected yet: first confirm which network its diagnostic socket uses.";
             return;
         }
 
@@ -250,16 +303,19 @@ internal sealed class CarLiveView : UserControl, IDisposable
     }
 
     /// <summary>Stops an active listen and lets it finish its recording. Completes at once when nothing is listening.</summary>
-    internal Task ShutdownAsync() => _listener?.ShutdownAsync() ?? Task.CompletedTask;
+    internal Task ShutdownAsync() => (_host.Content as MultiModuleScanView)?.ShutdownAsync() ?? _listener?.ShutdownAsync() ?? Task.CompletedTask;
 
     /// <summary>Something is connected, connecting, searching, checking or listening.</summary>
     internal bool IsBusy => _monitor is { IsConnected: true } or { IsLifecycleActive: true }
         || _host.Content is IAdapterView { IsBusy: true }
+        || _host.Content is MultiModuleScanView { IsBusy: true }
         || !_targets.IsEnabled;
 
     internal int TargetIndex { set => _targets.SelectedIndex = value; }
 
     internal int CarIndex { set => _cars.SelectedIndex = value; }
+
+    internal CarBrandFamily MakeGroup { set => _makeGroup.SelectedIndex = (int)value; }
 
     internal PermissionPanel Permission => _permission;
 
@@ -301,6 +357,7 @@ internal sealed class CarLiveView : UserControl, IDisposable
             _listener.Refused -= _permission.ShowRefusal;
         }
 
+        (_host.Content as MultiModuleScanView)?.Dispose();
         _limit.Stop();
         KeepPcAwake(false);
         _monitor?.Dispose();
@@ -442,17 +499,18 @@ internal sealed class CarLiveView : UserControl, IDisposable
         Scanner = new WinRtBleScanner(),
     };
 
-    internal void ReadThroughAdapter(string port) => ReadThrough($"the adapter on {port}", _bluetoothRoute.Reading(port));
+    internal void ReadThroughAdapter(string port) => ReadThrough($"the adapter on {port}", _bluetoothRoute, _bluetoothRoute.Reading(port));
 
-    internal void ReadThroughUsbAdapter(string port) => ReadThrough($"the adapter on {port}", _usbRoute.Reading(port));
+    internal void ReadThroughUsbAdapter(string port) => ReadThrough($"the adapter on {port}", _usbRoute, _usbRoute.Reading(port));
 
-    internal void ReadThroughBleAdapter(BleEndpoint endpoint) => ReadThrough("the Bluetooth LE adapter", _bleRoute.Reading(endpoint));
+    internal void ReadThroughBleAdapter(BleEndpoint endpoint) => ReadThrough("the Bluetooth LE adapter", _bleRoute, _bleRoute.Reading(endpoint));
 
-    internal void ReadThroughJ2534(J2534Endpoint endpoint) => ReadThrough("the J2534 interface", _j2534Route.Reading(endpoint));
+    internal void ReadThroughJ2534(J2534Endpoint endpoint) => ReadThrough("the J2534 interface", _j2534Route, _j2534Route.Reading(endpoint));
 
-    private void ReadThrough(string through, AdapterReading reading)
+    private void ReadThrough(string through, IAdapterRoute route, AdapterReading reading)
     {
-        if (_cars.SelectedItem is not CarProfile car || car.IsBlocked)
+        // A car of any make is read only through a way that looks for its protocol (ADR 0007).
+        if (Car is not { } car || (car.IsBlocked && !(car.IsGeneric && route.FindsProtocolFor(car))))
         {
             _status.Text = "Choose a car whose connection type is confirmed first.";
             return;

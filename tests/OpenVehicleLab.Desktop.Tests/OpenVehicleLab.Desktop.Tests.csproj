@@ -36,4 +36,9 @@
     <Compile Include="..\OpenVehicleLab.Core.Tests\Diagnostics\SyntheticRecording.cs" Link="TestSupport\SyntheticRecording.cs" />
     <Compile Include="..\OpenVehicleLab.Storage.Tests\Wave8RecordingSource.cs" Link="TestSupport\Wave8RecordingSource.cs" />
   </ItemGroup>
+
+  <ItemGroup Condition="'$(OvlCar)' == 'true'">
+    <Compile Include="..\OpenVehicleLab.Adapters.Wire.Tests\PretendEnhancedAdapter.cs" Link="TestSupport\PretendEnhancedAdapter.cs" />
+    <Compile Include="..\OpenVehicleLab.Adapters.Wire.Tests\CandidatePack.cs" Link="TestSupport\CandidatePack.cs" />
+  </ItemGroup>
 </Project>

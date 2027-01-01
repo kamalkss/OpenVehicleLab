@@ -18,20 +18,23 @@ public sealed record ObdCalibrationId(
         DiagnosticEvidenceReference? evidenceReference = null)
     {
         identifiers = [];
-        if (rawResponse.Length < 3 || rawResponse[0] != 0x49 || rawResponse[2] == 0)
+        // K-line numbers each message instead of counting the items, and the numbers are gone once they are joined.
+        int first = KLineResponseParser.IsKLineSource(sourceEcu) ? 2 : 3;
+        if (rawResponse.Length <= first || rawResponse[0] != 0x49 || (first == 3 && rawResponse[2] == 0))
         {
             return false;
         }
 
         byte part = rawResponse[1];
         int width = part switch { 0x04 => 16, 0x06 => 4, 0x0A => 20, _ => 0 };
-        if (width == 0 || rawResponse.Length != 3 + (rawResponse[2] * width))
+        int count = width == 0 ? 0 : first == 2 ? (rawResponse.Length - first) / width : rawResponse[2];
+        if (width == 0 || rawResponse.Length != first + (count * width))
         {
             return false;
         }
 
-        var builder = ImmutableArray.CreateBuilder<ObdCalibrationId>(rawResponse[2]);
-        for (int at = 3; at < rawResponse.Length; at += width)
+        var builder = ImmutableArray.CreateBuilder<ObdCalibrationId>(count);
+        for (int at = first; at < rawResponse.Length; at += width)
         {
             ReadOnlySpan<byte> field = rawResponse.Slice(at, width);
             string value;

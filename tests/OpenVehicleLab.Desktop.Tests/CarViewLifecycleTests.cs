@@ -153,6 +153,29 @@ public sealed class CarViewLifecycleTests
     });
 
     [Test]
+    public void TheCarOfAnyMakeIsReadOnlyThroughAnAdapterThatLooksForTheProtocol() => RunStaWpfTest(() =>
+    {
+        using CarLiveView view = NewView(out List<AcquisitionMonitor> monitors);
+        view.CarIndex = CarProfile.All.Length;
+        object? onTheBoard = view.HostedContent;
+        view.MakeGroup = CarBrandFamily.MazdaFordEu;
+        view.TargetIndex = Ble;
+        monitors.Clear();
+
+        view.ReadThroughAdapter("COM9");
+        int overSerialBluetooth = monitors.Count;
+        view.ReadThroughBleAdapter(new BleEndpoint(@"BLE\0A1B2C3D4E5F", "one", "1"));
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(onTheBoard, Is.Null, "our own reader has no profile for it");
+            Assert.That(overSerialBluetooth, Is.Zero);
+            Assert.That(monitors, Has.Count.EqualTo(1));
+        });
+        return Task.CompletedTask;
+    });
+
+    [Test]
     public void ReadingThroughABleAdapterIsDisposedWithTheView() => RunStaWpfTest(() =>
     {
         CarLiveView view = NewView(out List<AcquisitionMonitor> monitors);

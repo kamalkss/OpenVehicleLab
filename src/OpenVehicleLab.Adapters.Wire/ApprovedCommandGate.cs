@@ -57,6 +57,11 @@ internal sealed class ApprovedCommandGate(
             throw new InvalidOperationException("This command is not used with a commercial adapter.");
         }
 
+        if (!genericAdapter && approved && ElmOperationPolicy.IsCommercialAdapterOnly(operation!))
+        {
+            throw new InvalidOperationException("This command is used only with a commercial adapter.");
+        }
+
         if (clock() >= deadline)
         {
             throw new IOException("The permitted connection time has ended.");

@@ -25,7 +25,7 @@ A commercial adapter is powered by the car's socket, so even checking it is a `G
 
 ## USB OBD-II adapter (commercial)
 
-A commercial USB adapter follows the same rules as the Bluetooth one above: checking it is already a `G3` activity, and the app limits only what it asks, not what the adapter's closed firmware does. The adapter needs a real USB serial number; an unserialized cable is refused. Some makers give every unit the same serial number, so the number alone does not prove which adapter it is. The app tries only four fixed speeds between the PC and the adapter (115200, 38400, 500000 and 2000000 baud) and never searches the car's network speed. This route has been tested with a pretend adapter only.
+A commercial USB adapter follows the same rules as the Bluetooth one above: checking it is already a `G3` activity, and the app limits only what it asks, not what the adapter's closed firmware does. The adapter needs a real USB serial number; an unserialized cable is refused. Some makers give every unit the same serial number, so the number alone does not prove which adapter it is. The app tries only four fixed speeds between the PC and the adapter (115200, 38400, 500000 and 2000000 baud) and these speeds are not the car's network speed. For a car whose protocol is unknown it also looks for that protocol (next but one section). This route has been tested with a pretend adapter only.
 
 ## Bluetooth LE OBD-II adapter (commercial, no COM port)
 
@@ -39,9 +39,17 @@ A Bluetooth LE (BLE) adapter follows the same rules as the two above: checking i
 
 This route has been tested with a pretend adapter only.
 
-## A car whose protocol is unknown (Bluetooth LE only)
+## A car whose protocol is unknown, and the generic car
 
-The Civic profile selects no protocol. In the Bluetooth LE step-by-step connection the app looks for it ([ADR 0006](adr/0006-detect-can-protocol.md), accepted by the owner on 2026-12-28): it selects CAN 500 kbit/s 11-bit (`ATSP6`) and asks `0100` once, and if that gets no valid reply, selects 29-bit (`ATSP7`) and asks once more. It never uses the adapter's own search (`ATSP0`), another speed or K-line. If neither answers, it stops. The found setting is not saved. Every other route and the manual screens still refuse this car. It has been tested with a pretend adapter only and approves no gate.
+The Civic profile and the "Generic OBD-II / EOBD Car (Any Make)" select no protocol. [ADR 0006](adr/0006-detect-can-protocol.md) (accepted 2026-12-28) allows looking for it over Bluetooth LE with CAN 500 kbit/s only. [ADR 0007](adr/0007-universal-jp-eu-protocols-and-g4-ui.md) (**proposed, not accepted**) widens this, and the code already does:
+
+- Bluetooth LE and USB adapters select `ATSP6`, `ATSP7`, `ATSP5` and `ATSP3` in turn and ask `0100` once on each. `ATSP8` and `ATSP9` (CAN 250 kbit/s) are added only when the person ticks "Also try 250 kbit/s CAN". J2534 tries `ATSP6` and `ATSP7`, for the generic car only. The winner is confirmed with `ATDPN` and not saved.
+- Never `ATSP0` or `ATSPA`. Our own reader and serial Bluetooth adapters never look for a protocol.
+- **Risk before any car test:** with the 250 kbit/s option ticked, on a silent 500 kbit/s bus the app goes on to 250 kbit/s, and a wrong speed can cause bus errors.
+- On K-line there is no batching and no reply-count suffix, requests are at least 150 ms apart, one reply may take up to 12 s, and mode `06` is not asked. A reply line with a wrong header, length or checksum is `Malformed`.
+- The make group of a generic car is the person's choice. It is shown as "chosen by you" and is never treated as verified. The VIN is never asked.
+
+All of this has been tested with pretend adapters only and approves no gate.
 
 ## SAE J2534 Pass-Thru adapter (commercial, car build only)
 
@@ -53,30 +61,46 @@ A J2534 interface is driven by its maker's Windows driver, a DLL that runs insid
 - Listing reads the registry and the driver files. It loads no driver and touches no device.
 - **Checking** opens the interface, reads its versions and the voltage it measures, and closes it. It never connects to the car's network.
 - Reading has the same red banner, time limit, low-battery stop and event marks as the other commercial adapters. A lost interface ends the recording; the app never reconnects by itself.
-- Gaps: on 29-bit CAN only modules at ten usual addresses are heard. K-line is in the software but no car profile uses it, and it does not read fault codes.
+- Gaps: on 29-bit CAN only modules at ten usual addresses are heard. This route does not read K-line for any car.
 
 This route has been tested with a pretend driver only; no vendor driver has been loaded.
 
 ## Reading other modules (gate G4, not reviewed) — note for the owner to review
 
-The code can read fault details and data blocks from modules that standard OBD does not reach, through a J2534 interface and through an ELM327-type Bluetooth LE or USB OBD-II adapter. No screen or command uses either, gates G1 to G5 stay unpassed, and they have only run against a pretend driver and pretend adapters. The points below are about the J2534 route; the ELM327 differences follow them.
+The code can read fault details and data blocks from modules that standard OBD does not reach, through a J2534 interface and through an ELM327-type Bluetooth LE or USB OBD-II adapter. In the car build one screen uses them for fault codes only (below); no command does. Gates G1 to G5 stay unpassed, and they have only run against a pretend driver and pretend adapters. The points below are about the J2534 route; the ELM327 differences follow them.
 
 - It needs its own permission, `G4EnhancedRead`, and only the car build accepts it. No `G3` permission covers it, and the Allow button does not grant it.
-- It needs a vehicle definition that fits the chosen car, with signals of level 2 or higher. It asks only for what such a signal names, at the addresses that signal names.
-- Services: `0x19` (sub-functions 01, 02, 04, 06, 0A, 42, 55), `0x21` and `0x22`. Never `22 F190` or `22 F802` (the VIN). Everything else is refused: no clearing, sessions, security access, writing, actuator control, routines or downloads.
-- Never addressed: the airbag module (`0x780`, `18DA53F1`) and the Honda multi-purpose camera (`18DAB0F1`).
+- Data values need a vehicle definition that fits the chosen car, with signals of level 2 or higher, and only what such a signal names is asked. The fault scan needs no definition (see below).
+- Services: `0x19` (sub-functions 01, 02, 04, 06, 0A, 42, 55), `0x21`, `0x22`, the two KWP reads `18 00 FF 00` and `18 02 FF 00`, and the few standard OBD reads listed below, always to one addressed module. Never `22 F190` or `22 F802` (the VIN). Everything else is refused: no clearing, sessions, security access, writing, actuator control, routines or downloads.
+- Never addressed, whatever make is chosen: the airbag modules (`780`, VAG `715`/`77F`, Ford and Mazda `737`/`73F`, Honda `18DA53F1`), the Honda multi-purpose camera (`18DAB0F1`) and the broadcast address `7DF`.
 - A module that is silent twice in a row is not asked again in that session. A read that is refused as unsupported or locked is not repeated.
-- Open point: behind a Toyota gateway (`0x750` with a second address byte) the sub-addresses that must stay excluded are not listed yet. Only addresses that a definition names are used.
+- Open point: behind a Toyota gateway (`0x750` with a second address byte) the sub-addresses that must stay excluded are not listed yet. Only addresses that a definition names, or the one listed tyre-pressure module (`750`/`2A`), are used.
 
 ### Through a Bluetooth LE or USB OBD-II adapter (car build only, checked offline only)
 
 - Permissions are `G4BleEnhancedRead` (Bluetooth LE) and `G4UsbObdEnhancedRead` (USB). Only the car build accepts them, no `G3` permission covers them, `G4EnhancedRead` stays for J2534 only, and no button grants them. A paired Bluetooth (COM port) adapter has no such permission.
-- These links have their own last check before the wire. It allows a short list of adapter settings (never `ATSP0`, so the adapter never searches for a protocol), the address of one allowed module, and `0x19`, `0x21` and `0x22` reads that pass the same check as J2534. The `G3` check is unchanged.
+- These links have their own last check before the wire. It allows a short list of adapter settings (never `ATSP0`, so the adapter never searches for a protocol), the address of one allowed module, and `0x18`, `0x19`, `0x21`, `0x22` and standard reads that pass the same check as J2534. The `G3` check is unchanged.
 - A live value is asked only if the definition names it (level 2 or higher).
-- **Wider than the J2534 route:** the stored fault codes of a module can be read (`19 02 FF`, then `19 04` and `19 06` for at most 16 codes) at any allowed address, even one the definition does not name. Behind a `0x750` gateway the definition must still name it.
+- **Wider than the J2534 route:** the stored fault codes of a module can be read (`19 02 FF`, then `19 04` and `19 06` for at most 16 codes) at any allowed address, even one the definition does not name. Behind a `0x750` gateway the definition, or the scan list, must still name it.
 - A module setting that the adapter does not answer with `OK`, a missing prompt or a lost link ends the reading. Nothing is asked at the adapter's default address, and the app never reconnects.
 - Silent modules and refused reads are set aside as above.
 - Not known, because it has not run on an adapter: whether ELM327 firmware sends ISO-TP flow control correctly to a `0x750` sub-address, whether copies accept every setting (one that answers `?` cannot be used), and whether long replies fit the Bluetooth LE limits. 125 kbit/s is not supported.
+
+### Multi-module fault scan (car build only, ADR 0007 proposed)
+
+- **Live car** → "Multi-module scan (G4)". It reads fault codes, saved values and extended data of the modules listed for the chosen make group, and nothing else. A group without a list gets engine and gearbox only. No address range is probed.
+- Five VAG modules answer on an address that is not eight above the request; only those listed pairs are accepted.
+- It needs a `G4` permission written by hand. No button grants it.
+- One scan lasts at most 30 minutes. It never reconnects. A module that refuses with `0x33` is shown as blocked by the security gateway and is not asked again.
+- The listed addresses are not checked on any car. A module without an answer proves nothing about the car.
+- It has run against pretend modules only. Gate G4 stays unpassed.
+
+Added by Wave 14B, also against pretend adapters only:
+
+- Before any `G4` reading the battery voltage is read once; below 11.0 V with the engine off nothing is asked of the car.
+- Standard reads allowed on a `G4` link: mode `01` items `05`, `0C`, `0D`, `0F`, `42`; on engine and gearbox addresses also `03`, `07`, `09 04`, `09 06`, `09 0A`. Never `09 02`, never `7DF`.
+- **Enhanced sensors** polls only signals at level 2 or higher from the person's own pack, for at most 30 minutes.
+- **Verify 1 candidate signal** is the only way a level 0 or 1 signal is asked: one signal, one standard value of the same module, at most 20 pairs and 2 minutes. It promotes nothing unless every pair agrees within 1 %. The guard, the exclusions and the permission are the same as for every other `G4` read.
 
 ## Allow button (car build only)
 

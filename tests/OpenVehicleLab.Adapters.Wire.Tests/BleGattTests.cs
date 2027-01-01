@@ -609,7 +609,7 @@ public sealed class BleGattTests
     [TestCase("CAN ERROR")]
     [TestCase("UNABLE TO CONNECT")]
     [TestCase("7E8 06 41 00")]
-    public async Task AnUnknownCarThatAnswersNeitherCanSettingIsLeftAlone(string reply)
+    public async Task AnUnknownCarThatAnswersNoSettingIsLeftAlone(string reply)
     {
         using var world = new World(OpenScope.G3BleRead);
         world.Link.Replies = new() { ["0100"] = reply };
@@ -619,7 +619,8 @@ public sealed class BleGattTests
             async () => await session.ConnectAsync(await world.OpenRead()));
 
         Assert.That(stopped!.Message, Does.Contain("K-line").And.Contain("ignition"));
-        Assert.That(world.Link.Commands.Skip(5), Is.EqualTo((string[])["ATSP6", "0100", "ATSP7", "0100"]));
+        Assert.That(world.Link.Commands.Skip(5),
+            Is.EqualTo((string[])["ATSP6", "0100", "ATSP7", "0100", "ATSP5", "0100", "ATSP3", "0100"]));
         world.AssertClosed();
     }
 
@@ -636,11 +637,11 @@ public sealed class BleGattTests
     }
 
     [Test]
-    public void OnlyBluetoothLeLooksForTheProtocol()
+    public void ASerialBluetoothAdapterNeverLooksForTheProtocol()
     {
         Assert.That(ElmConnectionProfile.CreateBleAdapter(CarProfile.LexusIs250).DetectsProtocol, Is.False);
         Assert.Throws<InvalidOperationException>(() => ElmConnectionProfile.CreateBluetoothAdapter(CarProfile.HondaCivic));
-        Assert.Throws<InvalidOperationException>(() => ElmConnectionProfile.CreateUsbObdAdapter(CarProfile.HondaCivic));
+        Assert.That(ElmConnectionProfile.CreateUsbObdAdapter(CarProfile.HondaCivic).DetectsProtocol, Is.True);
         Assert.Throws<InvalidOperationException>(() => ElmConnectionProfile.CreateJ2534Adapter(CarProfile.HondaCivic));
     }
 

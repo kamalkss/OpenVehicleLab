@@ -37,6 +37,7 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(OvlCar)' != 'true'">
     <Compile Remove="Car\**" />
+    <Page Remove="Car\**" />
   </ItemGroup>
   <ItemGroup Condition="'$(OvlCar)' == 'true' And '$(OvlBench)' != 'true'">
     <Compile Include="Bench\BenchSerial.cs" />

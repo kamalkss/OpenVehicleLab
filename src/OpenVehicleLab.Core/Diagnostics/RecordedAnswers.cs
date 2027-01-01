@@ -78,10 +78,10 @@ public sealed class RecordedAnswers
                 : ReadAnswer.Refused;
         }
 
-        return IsWhole(payload, service, envelope.RequestedParameter) ? ReadAnswer.Answered : ReadAnswer.Damaged;
+        return IsWhole(payload, service, envelope.RequestedParameter, envelope.SourceEcu) ? ReadAnswer.Answered : ReadAnswer.Damaged;
     }
 
-    private static bool IsWhole(ReadOnlySpan<byte> payload, byte service, byte? parameter)
+    private static bool IsWhole(ReadOnlySpan<byte> payload, byte service, byte? parameter, string? sourceEcu)
     {
         if (payload[0] != (service | 0x40))
         {
@@ -90,7 +90,7 @@ public sealed class RecordedAnswers
 
         if (service is 0x03 or 0x07 or 0x0A)
         {
-            return !ObdDtcParser.ParseObdResponse(payload, null, service).IsMalformed;
+            return !ObdDtcParser.ParseObdResponse(payload, sourceEcu, service).IsMalformed;
         }
 
         if (parameter is not { } asked)

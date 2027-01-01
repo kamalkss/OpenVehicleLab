@@ -49,14 +49,14 @@ public enum OpenScope
     G3J2534Read,
 
     /// <summary>
-    /// Gate G4: reads of other modules (UDS 0x19 and 0x22, KWP 0x21) named by a reviewed vehicle definition. No G3
-    /// permission covers it. Only the car build may use it, and no screen asks for it yet.
+    /// Gate G4: reads of other modules (UDS 0x19 and 0x22, KWP 0x21) named by a reviewed vehicle definition, or
+    /// fault codes of the listed modules (ADR 0007). No G3 permission covers it. Only the car build may use it.
     /// </summary>
     G4EnhancedRead,
 
     /// <summary>
     /// Gate G4 through a Bluetooth LE ELM327-type adapter. Neither a G3 permission nor <see cref="G4EnhancedRead"/> covers
-    /// it. Only the car build may use it, and no screen asks for it yet.
+    /// it. Only the car build may use it.
     /// </summary>
     G4BleEnhancedRead,
 

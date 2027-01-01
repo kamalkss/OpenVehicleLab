@@ -104,6 +104,11 @@ public sealed class DesktopSessionService
                 vehicleProfile = car.ToProfile();
             }
 
+            else if (recognizeCar && CarBrandFamilies.ProfileFromScenario(snapshot.Provenance.ScenarioId) is { } generic)
+            {
+                vehicleProfile = generic;
+            }
+
             // A person's "no car" stays "no car".
             vehicleProfile ??= VehicleApplicabilityProfile.Unknown;
             DiagnosticInvestigationReport report = await DiagnosticSessionReplay

@@ -42,11 +42,11 @@ public static class RecordedSignalCheck
         DualAnchorResult result = DualAnchorVerifier.Verify(decoded, ReferenceSample.From(inputs.Report, [anchorSignal]), inputs.TickRates);
         if (!result.Passed)
         {
-            return Refused(result.Reason);
+            return new(null, result.Reason, result);
         }
 
         return DualAnchorVerifier.Promote(pack, signalId, anchorSignal, result, calibrationId) is { } promoted
-            ? new(promoted, string.Create(CultureInfo.InvariantCulture, $"{result.PairedSamples} paired readings agreed."))
+            ? new(promoted, string.Create(CultureInfo.InvariantCulture, $"{result.PairedSamples} paired readings agreed."), result)
             : Refused("The pack is bound to another calibration.");
     }
 

@@ -21,6 +21,7 @@ public static class SystemHealthMatrixBuilder
     [
         ("43", "stored"), ("47", "pending"), ("4A", "permanent"),
         ("5902", "by status"), ("590A", "supported"), ("5942", "emissions"), ("5955", "permanent emissions"),
+        ("58", "KWP by status"),
     ];
 
     public static SystemHealthMatrix Build(DiagnosticInvestigationReport report, BaselineComparisonResult? baseline = null)
@@ -89,7 +90,8 @@ public static class SystemHealthMatrixBuilder
         // C1201 means "engine system fault" in Toyota and Lexus brake modules; an unnamed make may be one.
         string? maker = report.VehicleProfile.Manufacturer;
         bool otherMake = maker is not null && !maker.Equals("unknown", StringComparison.OrdinalIgnoreCase)
-            && !maker.Equals("Toyota", StringComparison.OrdinalIgnoreCase) && !maker.Equals("Lexus", StringComparison.OrdinalIgnoreCase);
+            && !maker.Equals("Toyota", StringComparison.OrdinalIgnoreCase) && !maker.Equals("Lexus", StringComparison.OrdinalIgnoreCase)
+            && CarBrandFamilies.FromManufacturer(maker) != CarBrandFamily.ToyotaLexus;
         ParsedDiagnosticTroubleCode[] engine =
         [
             .. named.Where(static c => IsEngine(c.ReportingEcu!) && c.DisplayCode.StartsWith('P')

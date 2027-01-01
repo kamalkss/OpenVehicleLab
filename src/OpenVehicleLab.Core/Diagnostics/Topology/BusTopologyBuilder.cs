@@ -83,9 +83,11 @@ public static class BusTopologyBuilder
     /// <summary>Labels of a maker are given only when that maker's car is chosen.</summary>
     private static string Role(string? maker, string module)
     {
-        bool toyota = maker is not null
-            && (maker.Equals("Toyota", StringComparison.OrdinalIgnoreCase) || maker.Equals("Lexus", StringComparison.OrdinalIgnoreCase));
-        bool honda = maker?.Equals("Honda", StringComparison.OrdinalIgnoreCase) == true;
+        CarBrandFamily family = CarBrandFamilies.FromManufacturer(maker);
+        bool toyota = family == CarBrandFamily.ToyotaLexus;
+        bool honda = family == CarBrandFamily.HondaAcura;
+        bool vag = family == CarBrandFamily.Vag;
+        bool mazdaFord = family == CarBrandFamily.MazdaFordEu;
         string? usual = module switch
         {
             "7E8" or "18DAF110" => "engine",
@@ -99,6 +101,16 @@ public static class BusTopologyBuilder
             "18DAF128" when honda => "brakes and stability control",
             "18DAF130" when honda => "power steering",
             "18DAF160" when honda => "instrument cluster",
+            "77D" when vag => "brakes and stability control",
+            "77E" when vag => "instrument cluster",
+            "77A" when vag => "CAN gateway",
+            "77C" when vag => "power steering",
+            "7B0" when vag => "heating and air conditioning",
+            "768" when mazdaFord => "brakes and stability control",
+            "728" when mazdaFord => "instrument cluster",
+            "72E" when mazdaFord => "body control",
+            "738" when mazdaFord => "power steering",
+            "73B" when mazdaFord => "heating and air conditioning",
             _ => null,
         };
         return usual is null ? "not known" : $"usually the {usual}";

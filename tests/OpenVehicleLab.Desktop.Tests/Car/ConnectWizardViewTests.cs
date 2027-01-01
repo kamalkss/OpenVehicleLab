@@ -495,14 +495,45 @@ public sealed partial class ConnectWizardViewTests
         PermissionPanelTests.Click(view.RecheckButton);
         await Settle(view);
         Assert.That(view.NextButton.IsEnabled);
-        using ConnectWizardView usbOnly = View(Short, Usb);
-        await usbOnly.LookAtPcAsync();
-        usbOnly.Cars.SelectedItem = CarProfile.HondaCivic;
-        Assert.That(usbOnly.NextButton.IsEnabled, Is.False, "only Bluetooth LE can look for its connection type");
+        using ConnectWizardView serialOnly = View(Short, Bluetooth);
+        await serialOnly.LookAtPcAsync();
+        serialOnly.Cars.SelectedItem = CarProfile.HondaCivic;
+        Assert.That(serialOnly.NextButton.IsEnabled, Is.False, "a serial Bluetooth adapter does not look for the connection type");
     });
 
     [Test]
-    public void ACarOfUnknownProtocolIsReadOverBluetoothLeOnly() => RunStaWpfTest(async () =>
+    public void TheMakeGroupIsAskedOnlyForTheCarOfAnyMakeAndTravelsWithIt() => RunStaWpfTest(async () =>
+    {
+        using ConnectWizardView view = View(Short, Ble, Bluetooth, Usb);
+        await view.LookAtPcAsync();
+        Assert.That(view.MakeGroup.Visibility, Is.EqualTo(Visibility.Collapsed));
+
+        view.Cars.SelectedItem = CarProfile.GenericObd;
+        view.MakeGroup.SelectedIndex = (int)CarBrandFamily.Vag;
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(view.MakeGroup.Visibility, Is.EqualTo(Visibility.Visible));
+            Assert.That(view.NextButton.IsEnabled);
+            Assert.That(view.Car, Is.EqualTo(CarProfile.GenericObd with { BrandFamily = CarBrandFamily.Vag }));
+        });
+    });
+
+    [Test]
+    public void TheSlowerCanSpeedIsTriedOnlyWhenThePersonTicksIt() => RunStaWpfTest(async () =>
+    {
+        using ConnectWizardView view = View(Short, Ble, Bluetooth, Usb);
+        await view.LookAtPcAsync();
+        view.Cars.SelectedItem = CarProfile.GenericObd;
+        bool before = view.Car!.Try250Kbit;
+
+        view.Try250.IsChecked = true;
+
+        Assert.That((view.Try250.Visibility, before, view.Car!.Try250Kbit), Is.EqualTo((Visibility.Visible, false, true)));
+    });
+
+    [Test]
+    public void ACarOfUnknownProtocolIsReadOverBluetoothLeOrUsbOnly() => RunStaWpfTest(async () =>
     {
         using ConnectWizardView view = View(Short, Ble, Bluetooth, Usb);
         await view.LookAtPcAsync();
@@ -513,7 +544,7 @@ public sealed partial class ConnectWizardViewTests
         foreach (object row in view.Adapters.Items)
         {
             view.Adapters.SelectedItem = row;
-            if (!row.ToString()!.Contains("Bluetooth LE: ", StringComparison.Ordinal))
+            if (row.ToString()!.Contains("Bluetooth: ", StringComparison.Ordinal))
             {
                 Assert.That(view.UseButton.IsEnabled, Is.False, row.ToString());
             }

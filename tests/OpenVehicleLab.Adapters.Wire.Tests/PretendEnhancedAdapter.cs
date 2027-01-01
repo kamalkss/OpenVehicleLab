@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.IO;
 using OpenVehicleLab.Core.Diagnostics;
 
 namespace OpenVehicleLab.Adapters.Wire.Tests;
@@ -18,6 +19,9 @@ internal sealed class PretendEnhancedAdapter : IElmTextTransport
 
     /// <summary>Raw adapter text for one command, used before anything else.</summary>
     public Dictionary<string, string> Raw { get; } = [];
+
+    /// <summary>For a module that does not answer eight above the address it is asked on.</summary>
+    public Dictionary<string, string> ReplyIds { get; } = [];
 
     public List<string> Commands { get; } = [];
     public List<string> Asked { get; } = [];
@@ -98,7 +102,7 @@ internal sealed class PretendEnhancedAdapter : IElmTextTransport
 
         string payload = turns.Count > 1 ? turns.Dequeue() : turns.Peek();
         string from = _header.Length == 3
-            ? (int.Parse(_header, NumberStyles.HexNumber, CultureInfo.InvariantCulture) + 8).ToString("X3", CultureInfo.InvariantCulture)
+            ? ReplyIds.GetValueOrDefault(_header) ?? (int.Parse(_header, NumberStyles.HexNumber, CultureInfo.InvariantCulture) + 8).ToString("X3", CultureInfo.InvariantCulture)
             : $"18 DA {_header[4..]} {_header[2..4]}";
         return string.Join('\r', Frames(Convert.FromHexString(payload), _extended.Length > 0).Select(f => $"{from} {(_extended.Length > 0 ? _extended + " " : "")}{f}"));
     }

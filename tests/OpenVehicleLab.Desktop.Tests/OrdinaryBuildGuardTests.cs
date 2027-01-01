@@ -6,7 +6,7 @@ namespace OpenVehicleLab.Desktop.Tests;
 [TestFixture]
 public sealed class OrdinaryBuildGuardTests
 {
-    private static readonly string[] CarOnlyTypes = ["PermissionWriter", "PermissionPanel", "WinRtBle", "BluetoothDeviceReader", "SerialPort", "BenchSerial", "Win32J2534", "J2534Route", "J2534AdapterView"];
+    private static readonly string[] CarOnlyTypes = ["PermissionWriter", "PermissionPanel", "WinRtBle", "BluetoothDeviceReader", "SerialPort", "BenchSerial", "Win32J2534", "J2534Route", "J2534AdapterView", "MultiModule", "ModuleFaultReader", "MakeGroupPicker", "EnhancedSensor", "EnhancedPack", "DualAnchorTrialModel", "BatteryGuard", "LinkReader", "Try250Kbit"];
 
     [Test]
     public void TheOrdinaryAppHasNoSerialBluetoothOrPermissionWritingCode()

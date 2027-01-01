@@ -106,6 +106,8 @@ internal static class ElmEnhancedReplyReader
         // How many bytes after the service byte a positive reply repeats.
         int repeated = request[0] switch
         {
+            0x03 or 0x07 or 0x18 => 0,
+            0x01 or 0x09 => 1,
             0x19 => request[1] is 0x04 or 0x06 ? 4 : 1,
             0x21 => 1,
             _ => 2,

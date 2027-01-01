@@ -41,6 +41,9 @@ public sealed record ElmConnectionProfile
     /// <summary>The car's protocol is unknown, so the connection looks for it instead of selecting one (ADR 0006).</summary>
     public bool DetectsProtocol => Car is { IsBlocked: true };
 
+    /// <summary>The settings tried, in order, when the car's protocol is unknown.</summary>
+    public ImmutableArray<ElmApprovedOperation> ProtocolCandidates { get; init; } = [];
+
     /// <summary>True when the other end must be the OpenVehicleLab car reader firmware.</summary>
     public bool IsCarReader => Car is not null;
 
@@ -106,7 +109,7 @@ public sealed record ElmConnectionProfile
         {
             Provenance = ElmSourceProvenance.LiveAdapter,
             SourceId = "ovl.acquisition.car-reader",
-            ScenarioId = target == CarReaderTarget.Car ? $"car-{car.Id}" : $"bench-pretend-{car.Id}",
+            ScenarioId = target == CarReaderTarget.Car ? $"car-{car.ScenarioKey}" : $"bench-pretend-{car.Id}",
             ClockKind = "host-monotonic",
             CommandTimeout = CarCommandTimeout,
             InitializationSequence =
@@ -137,49 +140,82 @@ public sealed record ElmConnectionProfile
         CreateCarReader(car, CarReaderTarget.Car) with
         {
             SourceId = "ovl.acquisition.bluetooth-elm",
-            ScenarioId = $"car-{car.Id}-bluetooth",
+            ScenarioId = $"car-{car.ScenarioKey}-bluetooth",
             IsGenericAdapter = true,
             UseMultiPidRequests = true,
             AdapterVoltageInterval = TimeSpan.FromSeconds(15),
         };
 
     public static ElmConnectionProfile CreateUsbObdAdapter(CarProfile car) =>
-        CreateBluetoothAdapter(car) with
+        Looking(car, Settings(car), static known => CreateBluetoothAdapter(known) with
         {
             SourceId = "ovl.acquisition.usb-elm",
-            ScenarioId = $"car-{car.Id}-usb",
-        };
+            ScenarioId = $"car-{known.ScenarioKey}-usb",
+        });
 
-    public static ElmConnectionProfile CreateBleAdapter(CarProfile car)
-    {
-        ArgumentNullException.ThrowIfNull(car);
-        bool detect = car is { IsBlocked: true, CanDetectProtocol: true };
-        ElmConnectionProfile profile = CreateBluetoothAdapter(
-            detect ? car with { ProtocolCommand = ElmOperationPolicy.AtProtocolCan11 } : car) with
+    public static ElmConnectionProfile CreateBleAdapter(CarProfile car) =>
+        Looking(car, Settings(car), static known => CreateBluetoothAdapter(known) with
         {
             SourceId = "ovl.acquisition.ble-elm",
-            ScenarioId = $"car-{car.Id}-ble",
+            ScenarioId = $"car-{known.ScenarioKey}-ble",
+        });
+
+    /// <summary>
+    /// A commercial J2534 interface, read with the same rules as a commercial adapter. Only the generic car is looked
+    /// for here, on CAN 500 kbit/s: the interface's K-line and the 250 kbit/s settings are not used.
+    /// </summary>
+    public static ElmConnectionProfile CreateJ2534Adapter(CarProfile car)
+    {
+        ArgumentNullException.ThrowIfNull(car);
+        static ElmConnectionProfile Build(CarProfile known) => CreateBluetoothAdapter(known) with
+        {
+            SourceId = "ovl.acquisition.j2534",
+            ScenarioId = $"car-{known.ScenarioKey}-j2534",
         };
 
-        // The session selects the protocol itself after the adapter is set up.
-        return !detect ? profile : profile with
+        return car.Id == CarProfile.GenericObd.Id
+            ? Looking(car, [ElmOperationPolicy.AtProtocolCan11, ElmOperationPolicy.AtProtocolCan29], Build)
+            : Build(car);
+    }
+
+    private static ImmutableArray<ElmApprovedOperation> Settings(CarProfile car)
+    {
+        ArgumentNullException.ThrowIfNull(car);
+        ImmutableArray<ElmApprovedOperation> slower = car.Try250Kbit
+            ? [ElmOperationPolicy.AtProtocolCan11At250, ElmOperationPolicy.AtProtocolCan29At250]
+            : [];
+        return
+        [
+            ElmOperationPolicy.AtProtocolCan11,
+            ElmOperationPolicy.AtProtocolCan29,
+            .. slower,
+            ElmOperationPolicy.AtProtocolKwpFast,
+            ElmOperationPolicy.AtProtocolIso9141,
+        ];
+    }
+
+    /// <summary>For a car the app may look for, the session selects the protocol itself after the adapter is set up.</summary>
+    private static ElmConnectionProfile Looking(
+        CarProfile car, ImmutableArray<ElmApprovedOperation> candidates, Func<CarProfile, ElmConnectionProfile> build)
+    {
+        ArgumentNullException.ThrowIfNull(car);
+        if (car is not { IsBlocked: true, CanDetectProtocol: true })
+        {
+            return build(car);
+        }
+
+        ElmConnectionProfile profile = build(car with { ProtocolCommand = candidates[0] });
+        return profile with
         {
             Car = car,
+            ProtocolCandidates = candidates,
             InitializationSequence =
             [
-                .. profile.InitializationSequence.Where(static op =>
-                    op != ElmOperationPolicy.AtProtocolCan11 && op != ElmOperationPolicy.AtDescribeProtocolNumber),
+                .. profile.InitializationSequence.Where(op =>
+                    op != candidates[0] && op != ElmOperationPolicy.AtDescribeProtocolNumber),
             ],
         };
     }
-
-    /// <summary>A commercial J2534 interface, read with the same rules as a commercial adapter.</summary>
-    public static ElmConnectionProfile CreateJ2534Adapter(CarProfile car) =>
-        CreateBluetoothAdapter(car) with
-        {
-            SourceId = "ovl.acquisition.j2534",
-            ScenarioId = $"car-{car.Id}-j2534",
-        };
 
     internal static ElmConnectionProfile CreateGeneric(
         ElmSourceProvenance provenance,

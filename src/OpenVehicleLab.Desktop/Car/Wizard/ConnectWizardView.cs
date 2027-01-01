@@ -89,6 +89,8 @@ internal sealed class ConnectWizardView : UserControl, IDisposable
 
         _prepare.Children.Add(new TextBlock { Text = "Which car?", Margin = new Thickness(0, 8, 0, 4) });
         _prepare.Children.Add(Cars);
+        _prepare.Children.Add(MakeGroup);
+        _prepare.Children.Add(Try250);
         _prepare.Children.Add(_pc);
         _find.Children.Add(Adapters);
 
@@ -133,9 +135,16 @@ internal sealed class ConnectWizardView : UserControl, IDisposable
         root.Children.Add(body);
         Content = root;
 
-        Cars.ItemsSource = CarProfile.All;
+        Cars.ItemsSource = CarProfile.Selectable;
         Cars.SelectedItem = host.LastCar.Load();
-        Cars.SelectionChanged += (_, _) => ShowPage();
+        Cars.SelectionChanged += (_, _) =>
+        {
+            MakeGroup.ShowFor(Cars.SelectedItem as CarProfile);
+            Try250.ShowFor(Cars.SelectedItem as CarProfile);
+            ShowPage();
+        };
+        MakeGroup.ShowFor(Cars.SelectedItem as CarProfile);
+        Try250.ShowFor(Cars.SelectedItem as CarProfile);
         Adapters.DisplayMemberPath = nameof(AdapterRow.Text);
         Adapters.SelectionChanged += (_, _) => ShowPage();
         Permission.Allowed += Check;
@@ -187,6 +196,10 @@ internal sealed class ConnectWizardView : UserControl, IDisposable
     internal PermissionPanel Permission { get; }
 
     internal ComboBox Cars { get; } = new() { MinWidth = 300, HorizontalAlignment = HorizontalAlignment.Left };
+
+    internal MakeGroupPicker MakeGroup { get; } = new();
+
+    internal Try250KbitOption Try250 { get; } = new();
 
     internal ListBox Adapters { get; } = new() { MaxHeight = 260, Margin = new Thickness(0, 8, 0, 8) };
 
@@ -277,7 +290,7 @@ internal sealed class ConnectWizardView : UserControl, IDisposable
         GC.SuppressFinalize(this);
     }
 
-    private CarProfile? Car => Cars.SelectedItem as CarProfile;
+    internal CarProfile? Car => Cars.SelectedItem is CarProfile car ? Try250.Apply(MakeGroup.Apply(car)) : null;
 
     private void Go(Action step)
     {
@@ -391,18 +404,18 @@ internal sealed class ConnectWizardView : UserControl, IDisposable
         {
             AdapterSearch search = await route.SearchAsync(token);
             _visit.Searched(route.Name, search);
-            return [.. search.Found.Select(a => new AdapterRow($"{route.Name}: {a.Description}", a, route.Name, route.FindsProtocol))];
+            return [.. search.Found.Select(a => new AdapterRow($"{route.Name}: {a.Description}", a, route))];
         }
         catch (Exception ex) when (ex is not OutOfMemoryException && !token.IsCancellationRequested)
         {
             _visit.SearchFailed(route.Name, ex.Message);
-            return [new AdapterRow($"{route.Name}: {ex.Message}", null, route.Name, route.FindsProtocol)];
+            return [new AdapterRow($"{route.Name}: {ex.Message}", null, route)];
         }
     }
 
-    private bool CanRead(CarProfile car) => !car.IsBlocked || (car.CanDetectProtocol && _routes.Any(static r => r.FindsProtocol));
+    private bool CanRead(CarProfile car) => !car.IsBlocked || _routes.Any(r => r.FindsProtocolFor(car));
 
-    private bool Fits(AdapterRow row) => Car is { IsBlocked: false } || row.FindsProtocol;
+    private bool Fits(AdapterRow row) => Car is { } car && (!car.IsBlocked || row.Route.FindsProtocolFor(car));
 
     private void UseAdapter()
     {
@@ -423,7 +436,7 @@ internal sealed class ConnectWizardView : UserControl, IDisposable
         }
 
         _adapter = row;
-        _visit.Chosen(row.Route, adapter.Name);
+        _visit.Chosen(row.Route.Name, adapter.Name);
         Permission.ClearRefusal();
         Go(Model.AdapterChosen);
     }
@@ -887,7 +900,7 @@ internal sealed class ConnectWizardView : UserControl, IDisposable
         _prepare.Visibility = Visible(page == WizardPage.Prepare);
         _find.Visibility = Visible(page == WizardPage.Find && Adapters.Items.Count > 0);
         Permission.Visibility = Visible(page == WizardPage.Allow || (page == WizardPage.Done && Permission.IsAllowed));
-        Permission.IsEnabled = Cars.IsEnabled = Adapters.IsEnabled = idle;
+        Permission.IsEnabled = Cars.IsEnabled = MakeGroup.IsEnabled = Try250.IsEnabled = Adapters.IsEnabled = idle;
         Tests.Offer(Model.EngineRunning);
         Tests.Choice.Visibility = Visible(page == WizardPage.Read && Tests.HasTests && !live);
         Tests.Choice.IsEnabled = idle;
@@ -946,7 +959,7 @@ internal sealed class ConnectWizardView : UserControl, IDisposable
         WizardPage.Find => ("Find your adapter",
             "Close phone apps that use the adapter: most adapters accept only one connection. For a USB adapter, connect its cable to this PC first." + Environment.NewLine +
             "Searching connects to nothing." +
-            (Car is { IsBlocked: true } ? Environment.NewLine + "For this car choose a Bluetooth LE adapter. The app then looks for the car's connection type." : string.Empty)),
+            (Car is { IsBlocked: true } ? Environment.NewLine + "For this car choose a Bluetooth LE or USB adapter. The app then looks for the car's connection type." : string.Empty)),
         WizardPage.Allow => ("Allow this adapter",
             "You decide whether the app may use this adapter and read this car. After Allow, the app checks the adapter and the battery voltage. It asks the car nothing yet."),
         WizardPage.Read when Model.EngineRunning => ("Read with the engine running",
@@ -976,5 +989,5 @@ internal sealed class ConnectWizardView : UserControl, IDisposable
     private static TextBlock Text() => new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) };
 
     /// <param name="Adapter">Null for a way that could not be searched.</param>
-    private sealed record AdapterRow(string Text, FoundAdapter? Adapter, string Route, bool FindsProtocol);
+    private sealed record AdapterRow(string Text, FoundAdapter? Adapter, IAdapterRoute Route);
 }

@@ -210,22 +210,24 @@ public static class ObdDtcParser
                 EvidenceReference: effectiveRef);
         }
 
-        // CAN SAE J1979 Services 03/07/0A format: [SID, DTC_CNT, dtc0_hi, dtc0_lo, ...].
-        if (rawResponse.Length < 2)
+        // K-line has no count byte: [SID, dtc0_hi, dtc0_lo, ...], filled up with zeros.
+        bool kLine = KLineResponseParser.IsKLineSource(normalizedEcu);
+        if (kLine ? rawResponse.Length % 2 == 0 : rawResponse.Length < 2)
         {
             return new ObdDtcParseResult(
                 [],
                 IsMalformed: true,
                 IsNegativeResponse: false,
                 NegativeResponseCode: null,
-                "Truncated OBD DTC response missing DTC count byte.",
+                kLine ? "The K-line code list is cut off." : "Truncated OBD DTC response missing DTC count byte.",
                 rawHex,
                 DiagnosticQueryOutcome.MalformedResponse,
                 EvidenceReference: effectiveRef);
         }
 
-        int declaredCount = rawResponse[1];
-        int expectedLength = checked(2 + (declaredCount * 2));
+        int first = kLine ? 1 : 2;
+        int declaredCount = kLine ? (rawResponse.Length - 1) / 2 : rawResponse[1];
+        int expectedLength = checked(first + (declaredCount * 2));
         if (rawResponse.Length != expectedLength)
         {
             return new ObdDtcParseResult(
@@ -242,7 +244,7 @@ public static class ObdDtcParser
         ImmutableArray<ParsedDiagnosticTroubleCode>.Builder codes = ImmutableArray.CreateBuilder<ParsedDiagnosticTroubleCode>(declaredCount);
         for (int i = 0; i < declaredCount; i++)
         {
-            int offset = 2 + (i * 2);
+            int offset = first + (i * 2);
             byte b0 = rawResponse[offset];
             byte b1 = rawResponse[offset + 1];
             if (b0 == 0 && b1 == 0)

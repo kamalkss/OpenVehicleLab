@@ -403,6 +403,23 @@ public static class OfflineDiagnosticInvestigator
                     missingInformation.Add($"{decoded.SignalId} on ECU '{ecuKey}' is Missing ({decoded.FailureReason}).");
                 }
             }
+            else if (envelope.ServiceId == 0x18)
+            {
+                ObdDtcParseResult kwp = KwpDtcDecoder.Parse(rawBytes, envelope.SourceEcu, evRef);
+                queryOutcomes.Add(kwp.QueryOutcome);
+                if (kwp.IsMalformed)
+                {
+                    malformedResponses.Add($"KWP Service 0x18 from '{ecuKey}': {kwp.ErrorDetail}");
+                }
+                else if (kwp.QueryOutcome != DiagnosticQueryOutcome.PositiveResponse)
+                {
+                    missingInformation.Add($"KWP Service 0x18 on ECU '{ecuKey}' ended with {kwp.QueryOutcome}: {kwp.ErrorDetail}");
+                }
+                else
+                {
+                    reportedDtcs.AddRange(kwp.Codes);
+                }
+            }
             else if (envelope.ServiceId == 0x19 && UdsDtcRecordDecoder.Handles(rawBytes, envelope.ExpectedSubFunction))
             {
                 UdsDtcRecordResult saved = UdsDtcRecordDecoder.Parse(

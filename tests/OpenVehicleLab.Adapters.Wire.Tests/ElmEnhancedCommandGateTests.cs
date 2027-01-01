@@ -42,6 +42,19 @@ public sealed class ElmEnhancedCommandGateTests
         Assert.That(Gate().Encode(command + "\r"), Has.Length.EqualTo(command.Length + 1));
     }
 
+    [TestCase("010C")]
+    [TestCase("0105")]
+    [TestCase("0904")]
+    [TestCase("090A")]
+    [TestCase("03")]
+    [TestCase("07")]
+    public void TheListedStandardReadsPassToTheEngineModuleOnly(string command)
+    {
+        Assert.DoesNotThrow(() => Gate(Engine).Encode(command + "\r"));
+        Assert.Throws<InvalidOperationException>(() => Gate("ATSP6").Encode(command + "\r"), "no module set means 7DF");
+        Assert.Throws<InvalidOperationException>(() => Gate(Tpms).Encode(command + "\r"));
+    }
+
     [Test]
     public void ReadsPassOnlyOnceAModuleIsFullyAddressed()
     {
@@ -79,7 +92,7 @@ public sealed class ElmEnhancedCommandGateTests
     [TestCase("3601")]
     [TestCase("37")]
     [TestCase("3E00")]
-    [TestCase("010C")]
+    [TestCase("0100")]
     [TestCase("0902")]
     [TestCase("22F190")]
     [TestCase("22F802")]

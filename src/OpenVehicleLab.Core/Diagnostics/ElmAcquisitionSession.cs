@@ -55,7 +55,29 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
     private readonly Dictionary<string, int> _misses = new(StringComparer.Ordinal);
     private readonly Dictionary<string, int> _damaged = new(StringComparer.Ordinal);
 
-    internal bool IsBlocked(ElmApprovedOperation operation) => _unanswered.Contains(operation.WireCommand);
+    // Mode 06 results are laid out for CAN. Reading a K-line answer that way would make up values.
+    internal bool IsBlocked(ElmApprovedOperation operation) =>
+        _unanswered.Contains(operation.WireCommand) || (IsKLine && operation.ExpectedService == 0x06);
+
+    /// <summary>The least quiet time between a K-line reply and the next question, so an old module is never flooded.</summary>
+    private static readonly TimeSpan KLineSpacing = TimeSpan.FromMilliseconds(150);
+
+    /// <summary>A K-line wake-up alone can take over five seconds.</summary>
+    private static readonly TimeSpan KLineReplyTimeout = TimeSpan.FromSeconds(12);
+
+    private TimeSpan? _lastKLineReply;
+
+    private ElmApprovedOperation? ActiveProtocol => _detectedProtocol ?? Profile.Car?.ProtocolCommand;
+
+    private bool IsKLine =>
+        ActiveProtocol == ElmOperationPolicy.AtProtocolKwpFast || ActiveProtocol == ElmOperationPolicy.AtProtocolIso9141;
+
+    private bool IsCan250 =>
+        ActiveProtocol == ElmOperationPolicy.AtProtocolCan11At250 || ActiveProtocol == ElmOperationPolicy.AtProtocolCan29At250;
+
+    internal TimeSpan ReplyTimeout => IsKLine && _commandTimeout < KLineReplyTimeout ? KLineReplyTimeout : _commandTimeout;
+
+    internal TimeSpan CarSpacing => _pacer.MinimumSpacing;
 
     // CAR-51. A count is used only after the same number of modules answered several times, and is checked again
     // now and then, because too low a number can leave a module's reply unread.
@@ -64,14 +86,20 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
     private readonly Dictionary<string, (int Count, int Times, int Bytes)> _replyCounts = new(StringComparer.Ordinal);
     private readonly HashSet<string> _noReplyCount = new(StringComparer.Ordinal);
 
-    internal bool UseReplyCount { get; set; }
+    private bool _useReplyCount;
+
+    internal bool UseReplyCount
+    {
+        get => _useReplyCount && !IsKLine;
+        set => _useReplyCount = value;
+    }
 
     private readonly RequestPacer _pacer = new();
     private TimeSpan? _lastCarRequest;
 
     private bool IsCommercialCarLink => Profile.IsCarReader && Profile.IsGenericAdapter;
 
-    internal bool CanBatch => IsCommercialCarLink && Profile.UseMultiPidRequests && BatchingStoppedReason is null;
+    internal bool CanBatch => IsCommercialCarLink && Profile.UseMultiPidRequests && !IsKLine && BatchingStoppedReason is null;
 
     /// <summary>Requests that carried several values, in this connection.</summary>
     public int BatchedRequests { get; private set; }
@@ -293,6 +321,7 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
                 _detectedProtocol = null;
                 _voltageUnanswered = false;
                 _lastCarRequest = null;
+                _lastKLineReply = null;
                 AdapterIdentity = "(initializing)";
                 ProtocolDescription = "Negotiating";
 
@@ -358,7 +387,7 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
                 {
                     cancellationToken.ThrowIfCancellationRequested();
                     (string rawReply, _) = await WriteAndReadRawLockedAsync(discOp, cancellationToken).ConfigureAwait(false);
-                    ElmResponseParseResult parsed = ElmResponseParser.ParseDiagnosticExchange(discOp, rawReply);
+                    ElmResponseParseResult parsed = ElmResponseParser.ParseDiagnosticExchange(discOp, rawReply, IsKLine);
                     long replyTicksUs = (LastReplyCompleteElapsed - TimelineOrigin).Ticks / (TimeSpan.TicksPerMillisecond / 1000);
                     DateTimeOffset stampedUtc = DateTimeOffset.UtcNow;
                     if (parsed.Status != ElmResponseStatus.Ok)
@@ -662,7 +691,10 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
             {
                 TimeSpan now = Clock.Elapsed;
                 var blocked = new ElmResponseParseResult(
-                    ElmResponseStatus.Stopped, [], string.Empty, "Not asked: this request got no complete answer before.");
+                    ElmResponseStatus.Stopped, [], string.Empty,
+                    _unanswered.Contains(operation.WireCommand)
+                        ? "Not asked: this request got no complete answer before."
+                        : "Not asked: this value is not read over K-line.");
                 var exchange = ElmExchangeResult.FromParseResult(operation, DateTimeOffset.UtcNow, new ElmExchangeTiming(now, now), blocked, ProtocolDescription);
                 LastExchangeResult = exchange;
                 return (exchange, blocked);
@@ -691,13 +723,14 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
                     (raw, timing) = await WriteAndReadRawLockedAsync(operation, cancellationToken).ConfigureAwait(false);
                 }
 
-                ElmResponseParseResult parsed = ElmResponseParser.ParseDiagnosticExchange(operation, raw);
+                ElmResponseParseResult parsed = ElmResponseParser.ParseDiagnosticExchange(operation, raw, IsKLine);
                 if (paced)
                 {
                     // One frame out, one for each reply line, and one to ask for the rest of each long reply.
                     int frames = 1 + raw.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries).Length
                         + parsed.Responders.Count(static r => r.IsIsoTpReassembled);
-                    _pacer.Note(timing.ReplyCompleteElapsed - timing.WriteCompleteElapsed, frames);
+                    // The pace is a share of a 500 kbit/s bus, so a frame on a 250 kbit/s bus counts twice.
+                    _pacer.Note(timing.ReplyCompleteElapsed - timing.WriteCompleteElapsed, IsCan250 ? frames * 2 : frames);
                 }
 
                 if (batch)
@@ -824,19 +857,30 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
             or ElmResponseStatus.AdapterReset;
 
     /// <summary>
-    /// Tries the two CAN 500 kbit/s settings, one question each, and keeps the one that answers (ADR 0006). The adapter's
-    /// own search is never used, so no other speed is tried.
+    /// Tries the profile's protocol settings in order, one question each, and keeps the first that answers (ADR 0006 and
+    /// ADR 0007). The adapter's own search is never used, so no setting outside this list is tried.
     /// </summary>
     private async Task DetectProtocolLockedAsync(CancellationToken cancellationToken)
     {
-        foreach (ElmApprovedOperation protocol in new[] { ElmOperationPolicy.AtProtocolCan11, ElmOperationPolicy.AtProtocolCan29 })
+        foreach (ElmApprovedOperation protocol in Profile.ProtocolCandidates)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            _detectedProtocol = null;
             (string selected, _) = await WriteAndReadRawLockedAsync(protocol, cancellationToken).ConfigureAwait(false);
             RequireAdapterReply(protocol, selected);
+            _detectedProtocol = protocol;
 
-            (string reply, _) = await WriteAndReadRawLockedAsync(ElmOperationPolicy.Discovery0100, cancellationToken).ConfigureAwait(false);
-            ElmResponseParseResult parsed = ElmResponseParser.ParseDiagnosticExchange(ElmOperationPolicy.Discovery0100, reply);
+            string reply;
+            try
+            {
+                (reply, _) = await WriteAndReadRawLockedAsync(ElmOperationPolicy.Discovery0100, cancellationToken).ConfigureAwait(false);
+            }
+            catch (TimeoutException)
+            {
+                continue; // The late reply is thrown away before the next setting is chosen.
+            }
+
+            ElmResponseParseResult parsed = ElmResponseParser.ParseDiagnosticExchange(ElmOperationPolicy.Discovery0100, reply, IsKLine);
             if (parsed.Status == ElmResponseStatus.AdapterReset)
             {
                 throw new InvalidOperationException(
@@ -846,7 +890,6 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
             if (parsed.Status == ElmResponseStatus.Ok
                 && parsed.Responders.Any(static r => r.ApplicationPayload is [0x41, 0x00, _, _, _, _, ..]))
             {
-                _detectedProtocol = protocol;
                 (string described, _) = await WriteAndReadRawLockedAsync(ElmOperationPolicy.AtDescribeProtocolNumber, cancellationToken).ConfigureAwait(false);
                 RequireAdapterReply(ElmOperationPolicy.AtDescribeProtocolNumber, described);
                 ProtocolDescription = described.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries)[^1].Trim();
@@ -854,8 +897,11 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
             }
         }
 
+        _detectedProtocol = null;
         throw new InvalidOperationException(
-            "No answer on CAN 500 kbit/s, 11-bit or 29-bit. Check that the ignition is on. The car may use K-line, which is not read yet.");
+            Profile.ProtocolCandidates.Contains(ElmOperationPolicy.AtProtocolIso9141)
+                ? "No answer on CAN (500 or 250 kbit/s) or K-line. Check that the ignition is on and the adapter is plugged in fully."
+                : "No answer on CAN 500 kbit/s, 11-bit or 29-bit. Check that the ignition is on. The car may use another speed or K-line, which this interface does not try.");
     }
 
     /// <summary>A clone that refuses a setup step would give replies the app cannot trust, so the connection stops.</summary>
@@ -868,7 +914,7 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
 
         string text = reply.Replace('\n', '\r').Trim('\r', ' ').Split('\r')[^1].Trim();
         bool accepted = operation == ElmOperationPolicy.AtDescribeProtocolNumber
-            ? text.TrimStart('A') == ((_detectedProtocol ?? Profile.Car!.ProtocolCommand) == ElmOperationPolicy.AtProtocolCan29 ? "7" : "6")
+            ? text.TrimStart('A') == ActiveProtocol!.WireCommand[^1..]
             : text == "OK";
         if (!accepted)
         {
@@ -974,8 +1020,15 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
             await DrainOwedReplyLockedAsync(transport, cancellationToken).ConfigureAwait(false);
         }
 
+        bool slowLine = IsKLine && !operation.IsAdapterConfig;
+        if (slowLine && _lastKLineReply is { } last && KLineSpacing - (Clock.Elapsed - last) is var rest && rest > TimeSpan.Zero)
+        {
+            await Task.Delay(rest, cancellationToken).ConfigureAwait(false);
+        }
+
+        TimeSpan limit = ReplyTimeout;
         using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        timeoutCts.CancelAfter(_commandTimeout);
+        timeoutCts.CancelAfter(limit);
 
         try
         {
@@ -992,6 +1045,10 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
             }
 
             _replyOwed = false;
+            if (slowLine)
+            {
+                _lastKLineReply = replyComplete;
+            }
 
             // Reject backward clock intervals (t4 < t2) rather than fabricating or reporting a negative half-width.
             if (replyComplete < writeComplete)
@@ -1011,7 +1068,7 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
         {
             // The reply stays owed: it may still arrive. Record when the owed window started.
             _owedSinceElapsed = Clock.Elapsed;
-            throw new TimeoutException($"ELM/STN operation '{operation.WireCommand}' exceeded {_commandTimeout.TotalSeconds:0.#}s deadline.");
+            throw new TimeoutException($"ELM/STN operation '{operation.WireCommand}' exceeded {limit.TotalSeconds:0.#}s deadline.");
         }
         catch (OperationCanceledException)
         {
@@ -1028,7 +1085,7 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
     /// </summary>
     private async Task DrainOwedReplyLockedAsync(IElmTextTransport transport, CancellationToken cancellationToken)
     {
-        TimeSpan remaining = _commandTimeout - (Clock.Elapsed - _owedSinceElapsed);
+        TimeSpan remaining = ReplyTimeout - (Clock.Elapsed - _owedSinceElapsed);
         if (remaining < TimeSpan.Zero)
         {
             remaining = TimeSpan.Zero;
@@ -1039,7 +1096,7 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
         if (remaining <= TimeSpan.Zero)
         {
             throw new ElmResyncFailedException(
-                $"Owed reply did not complete within {_commandTimeout.TotalSeconds:0.#}s of its timeout; resync failed.");
+                $"Owed reply did not complete within {ReplyTimeout.TotalSeconds:0.#}s of its timeout; resync failed.");
         }
 
         drainCts.CancelAfter(remaining);
@@ -1059,7 +1116,7 @@ public sealed class ElmAcquisitionSession : IAsyncDisposable
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested && drainCts.IsCancellationRequested)
         {
             throw new ElmResyncFailedException(
-                $"Owed reply did not complete within {_commandTimeout.TotalSeconds:0.#}s of its timeout; resync failed.");
+                $"Owed reply did not complete within {ReplyTimeout.TotalSeconds:0.#}s of its timeout; resync failed.");
         }
     }
 

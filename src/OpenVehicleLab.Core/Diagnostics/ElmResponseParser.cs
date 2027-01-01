@@ -31,7 +31,8 @@ public static class ElmResponseParser
 
     public static ElmResponseParseResult ParseDiagnosticExchange(
         ElmApprovedOperation operation,
-        string rawResponseText)
+        string rawResponseText,
+        bool kLine = false)
     {
         ArgumentNullException.ThrowIfNull(operation);
         ArgumentNullException.ThrowIfNull(rawResponseText);
@@ -89,6 +90,12 @@ public static class ElmResponseParser
                     $"The adapter restarted or reported a power problem: '{line}'.");
             }
 
+            // A K-line adapter reports its wake-up in front of the first reply.
+            if (kLine && line.StartsWith("BUS INIT", StringComparison.OrdinalIgnoreCase) && line.EndsWith("OK", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
             if (TryMatchErrorToken(line, out ElmResponseStatus matchedStatus, out string matchedMsg))
             {
                 errorStatus ??= matchedStatus;
@@ -96,7 +103,9 @@ public static class ElmResponseParser
                 continue;
             }
 
-            if (!TryParseCanLine(line, out string ecuKey, out byte[] frameBytes, out string? lineError))
+            if (!(kLine
+                ? KLineResponseParser.TryParseLine(line, out string ecuKey, out byte[] frameBytes, out string? lineError)
+                : TryParseCanLine(line, out ecuKey, out frameBytes, out lineError)))
             {
                 return new ElmResponseParseResult(
                     ElmResponseStatus.Malformed,
@@ -130,7 +139,7 @@ public static class ElmResponseParser
         {
             bool anonymous = ecuKey.StartsWith("__anon_", StringComparison.Ordinal);
             List<(byte[] Bytes, string RawLine)> frames = groupedFrames[ecuKey];
-            int waits = frames.RemoveAll(f => IsPleaseWait(f.Bytes, operation.ExpectedService, hasCanHeader: !anonymous));
+            int waits = frames.RemoveAll(f => IsPleaseWait(f.Bytes, operation.ExpectedService, hasCanHeader: !anonymous && !kLine));
 
             // Headerless lines cannot be told apart by module, so their waits share one limit.
             if (anonymous)
@@ -181,7 +190,10 @@ public static class ElmResponseParser
             string? publicEcu = ecuKey.StartsWith("__anon_", StringComparison.Ordinal) ? null : ecuKey;
             string joinedRaw = string.Join(" | ", frames.Select(static f => f.RawLine));
 
-            if (!TryAssembleEcuPayload(frames, publicEcu is not null, out ImmutableArray<byte> assembled, out bool isIsoTp, out string? isoTpError))
+            bool isIsoTp = false;
+            if (!(kLine
+                ? KLineResponseParser.TryAssemble([.. frames.Select(static f => f.Bytes)], out ImmutableArray<byte> assembled, out string? isoTpError)
+                : TryAssembleEcuPayload(frames, publicEcu is not null, out assembled, out isIsoTp, out isoTpError)))
             {
                 return new ElmResponseParseResult(
                     ElmResponseStatus.Malformed,

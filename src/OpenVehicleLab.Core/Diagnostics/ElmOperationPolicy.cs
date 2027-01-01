@@ -18,6 +18,16 @@ public static class ElmOperationPolicy
     public static ElmApprovedOperation AtAutoProtocol { get; } = new("at.auto_protocol", "ATSP0", "Auto Protocol Search", null, null, null, isAdapterConfig: true);
     public static ElmApprovedOperation AtProtocolCan11 { get; } = new("at.protocol_can11_500", "ATSP6", "CAN 500 kbit/s, 11-bit", null, null, null, isAdapterConfig: true);
     public static ElmApprovedOperation AtProtocolCan29 { get; } = new("at.protocol_can29_500", "ATSP7", "CAN 500 kbit/s, 29-bit", null, null, null, isAdapterConfig: true);
+
+    // ADR 0007: explicit settings for a commercial adapter only. The adapter's own search (ATSP0) stays forbidden.
+    public static ElmApprovedOperation AtProtocolCan11At250 { get; } = new("at.protocol_can11_250", "ATSP8", "CAN 250 kbit/s, 11-bit", null, null, null, isAdapterConfig: true);
+    public static ElmApprovedOperation AtProtocolCan29At250 { get; } = new("at.protocol_can29_250", "ATSP9", "CAN 250 kbit/s, 29-bit", null, null, null, isAdapterConfig: true);
+    public static ElmApprovedOperation AtProtocolKwpFast { get; } = new("at.protocol_kwp_fast", "ATSP5", "K-line, ISO 14230-4 fast wake-up", null, null, null, isAdapterConfig: true);
+    public static ElmApprovedOperation AtProtocolIso9141 { get; } = new("at.protocol_iso9141", "ATSP3", "K-line, ISO 9141-2", null, null, null, isAdapterConfig: true);
+
+    /// <summary>Settings our own reader does not know and is never sent.</summary>
+    public static bool IsCommercialAdapterOnly(ElmApprovedOperation operation) =>
+        operation == AtProtocolCan11At250 || operation == AtProtocolCan29At250 || operation == AtProtocolKwpFast || operation == AtProtocolIso9141;
     public static ElmApprovedOperation ReaderStatus { get; } = new("reader.status", "OVLS", "Car reader status", null, null, null, isAdapterConfig: true);
 
     // CAR-27: our reader only passes on what it receives anyway. Neither command sends anything on the car's network.
@@ -322,6 +332,10 @@ public static class ElmOperationPolicy
         builder.AddRange(InitializationSequence);
         builder.Add(AtProtocolCan11);
         builder.Add(AtProtocolCan29);
+        builder.Add(AtProtocolCan11At250);
+        builder.Add(AtProtocolCan29At250);
+        builder.Add(AtProtocolKwpFast);
+        builder.Add(AtProtocolIso9141);
         builder.Add(ReaderStatus);
         builder.Add(ReaderBroadcastsOn);
         builder.Add(ReaderBroadcastsOff);

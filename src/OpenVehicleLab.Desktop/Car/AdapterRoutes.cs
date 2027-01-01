@@ -16,7 +16,7 @@ internal interface IAdapterRoute
     Task<AdapterSearch> SearchAsync(CancellationToken cancellationToken);
 
     /// <summary>A car whose protocol is unknown may be read this way, because the app looks for it (ADR 0006).</summary>
-    bool FindsProtocol => false;
+    bool FindsProtocolFor(CarProfile car) => false;
 }
 
 /// <param name="HiddenCount">Nearby devices that gave no name and do not look like an adapter.</param>
@@ -56,7 +56,7 @@ internal sealed class BleRoute(Func<BleHostConfig> config) : IAdapterRoute
 
     public string Name => "Bluetooth LE";
 
-    public bool FindsProtocol => true;
+    public bool FindsProtocolFor(CarProfile car) => car.CanDetectProtocol;
 
     public Task<BleSearchResult> FindAsync(CancellationToken cancellationToken)
     {
@@ -96,6 +96,10 @@ internal sealed class BleRoute(Func<BleHostConfig> config) : IAdapterRoute
     public AdapterReading Reading(BleEndpoint endpoint) => new(
         ElmConnectionProfile.CreateBleAdapter,
         async token => await BleGattElmTransport.OpenReadAsync(config(), endpoint, CarLiveView.ConnectionLimit, token).ConfigureAwait(false));
+
+    /// <summary>A link for reading other modules. It needs its own permission (gate G4).</summary>
+    public async Task<IElmTextTransport> OpenModuleReadAsync(BleEndpoint endpoint, TimeSpan duration, CancellationToken cancellationToken) =>
+        await BleGattElmTransport.OpenEnhancedReadAsync(config(), endpoint, duration, cancellationToken).ConfigureAwait(false);
 }
 
 [SupportedOSPlatform("windows10.0.19041.0")]
@@ -105,6 +109,8 @@ internal sealed class J2534Route(Func<J2534HostConfig> config, IJ2534DriverCatal
     private static readonly ImmutableArray<OpenScope> Purposes = [OpenScope.G3J2534Adapter, OpenScope.G3J2534Read];
 
     public string Name => "J2534 Pass-Thru";
+
+    public bool FindsProtocolFor(CarProfile car) => car.IsGeneric;
 
     /// <summary>The installed drivers. Nothing is loaded, so no interface is touched.</summary>
     public Task<IReadOnlyList<J2534DriverEntry>> FindAsync(CancellationToken cancellationToken) =>
@@ -141,6 +147,19 @@ internal sealed class J2534Route(Func<J2534HostConfig> config, IJ2534DriverCatal
     public AdapterReading Reading(J2534Endpoint endpoint) => new(
         ElmConnectionProfile.CreateJ2534Adapter,
         async token => await J2534ReadOnlyTransport.OpenReadAsync(config(), endpoint, CarLiveView.ConnectionLimit, token).ConfigureAwait(false));
+
+    /// <summary>An executor for reading other modules. It needs its own permission (gate G4).</summary>
+    public EnhancedReadExecutor OpenModuleRead(
+        J2534Endpoint endpoint, CarBrandFamily family, uint canBaud, TimeSpan duration) =>
+        EnhancedReadExecutor.OpenForListedFaults(config(), endpoint, family, duration, new EnhancedReadOptions(canBaud));
+
+    public EnhancedReadExecutor OpenSensorRead(
+        J2534Endpoint endpoint, VehicleDefinitionValidationResult definition, uint canBaud, TimeSpan duration) =>
+        EnhancedReadExecutor.Open(config(), endpoint, definition, duration, new EnhancedReadOptions(canBaud));
+
+    public EnhancedReadExecutor OpenTrialRead(
+        J2534Endpoint endpoint, VehicleDefinitionValidationResult definition, string signalId, uint canBaud, TimeSpan duration) =>
+        EnhancedReadExecutor.OpenForTrial(config(), endpoint, definition, signalId, duration, new EnhancedReadOptions(canBaud));
 }
 
 /// <param name="search">For tests: the devices Windows reports instead of a real search.</param>
@@ -207,6 +226,8 @@ internal sealed class UsbObdRoute(
 
     public string Name => "USB";
 
+    public bool FindsProtocolFor(CarProfile car) => car.CanDetectProtocol;
+
     public IReadOnlyList<UsbObdAdapterChoice> Find() => UsbObdAdapters.List(inventory);
 
     // Windows cannot tell an adapter from another USB serial cable, so none of these "looks like" an adapter.
@@ -251,6 +272,10 @@ internal sealed class UsbObdRoute(
 
         return check.Adapter;
     }
+
+    /// <summary>A link for reading other modules. It needs its own permission (gate G4).</summary>
+    public IElmTextTransport OpenModuleRead(string port, TimeSpan duration) => CarReaderTransport.OpenUsbObdEnhancedRead(
+        config(), Endpoint(port), duration, speeds.TryGetValue(port, out int speed) ? speed : UsbObdAdapters.DefaultBaudRate);
 
     public AdapterReading Reading(string port) => new(ElmConnectionProfile.CreateUsbObdAdapter, _ =>
     {

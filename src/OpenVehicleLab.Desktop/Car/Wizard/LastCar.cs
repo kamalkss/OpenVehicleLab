@@ -23,7 +23,7 @@ internal sealed class LastCar(string path)
             if (file.Exists && file.Length <= MaxBytes)
             {
                 string? id = JsonSerializer.Deserialize<Saved>(File.ReadAllText(path))?.Car;
-                return CarProfile.All.FirstOrDefault(c => c.Id == id) ?? CarProfile.All[0];
+                return CarProfile.Selectable.FirstOrDefault(c => c.Id == id) ?? CarProfile.All[0];
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)

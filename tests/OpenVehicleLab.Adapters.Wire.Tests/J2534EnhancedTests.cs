@@ -68,6 +68,36 @@ public sealed partial class J2534AdapterTests
     }
 
     [Test]
+    public void AFaultScanReadsAListedModuleAndNothingElse()
+    {
+        using var world = new World(OpenScope.G4EnhancedRead);
+        using EnhancedReadExecutor executor = EnhancedReadExecutor.OpenForListedFaults(
+            world.Config, world.Endpoint, CarBrandFamily.Vag, TimeSpan.FromMinutes(1));
+        world.Library.Replies.Enqueue([Reply(0x77D, "5902FF")]);
+
+        EnhancedReadOutcome brakes = executor.ReadModuleDtcs(new("713", "77D"), includeSnapshotsAndExtended: true, maxDtcs: 4).Single();
+
+        Assert.That(brakes.Status, Is.EqualTo(EnhancedReadStatus.Answered));
+        Assert.Throws<InvalidOperationException>(() => executor.Read(Tpms, [0x19, 0x02, 0xFF]));
+        Assert.Throws<InvalidOperationException>(() => executor.Read(Engine, [0x22, 0x10, 0x00]));
+        Assert.That(world.Library.Written, Has.Count.EqualTo(1));
+    }
+
+    [Test]
+    public void AModuleWithoutService19IsAskedOnceTheOlderWayOverJ2534()
+    {
+        using var world = new World(OpenScope.G4EnhancedRead);
+        using EnhancedReadExecutor executor = EnhancedReadExecutor.OpenForListedFaults(
+            world.Config, world.Endpoint, CarBrandFamily.ToyotaLexus, TimeSpan.FromMinutes(1));
+        world.Library.Replies.Enqueue([Reply(0x7E8, "7F1911")]);
+        world.Library.Replies.Enqueue([Reply(0x7E8, "580152012F")]);
+
+        var outcomes = executor.ReadModuleDtcs(Engine, includeSnapshotsAndExtended: true, maxDtcs: 4);
+
+        Assert.That(outcomes.Select(static o => o.Record.RequestedService), Is.EqualTo((byte?[])[0x19, 0x18]));
+    }
+
+    [Test]
     public void TheGatewayFilterNamesTheModulesOwnByte()
     {
         using var world = new World(OpenScope.G4EnhancedRead);

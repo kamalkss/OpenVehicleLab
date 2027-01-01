@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using OpenVehicleLab.Core.Diagnostics;
+using OpenVehicleLab.Core.Diagnostics.Enhanced;
 
 namespace OpenVehicleLab.Adapters.Wire.Enhanced;
 
@@ -86,7 +87,9 @@ internal sealed class ElmEnhancedCommandGate(Func<DateTimeOffset> clock, DateTim
 
         if (command.StartsWith("ATCRA ", StringComparison.Ordinal))
         {
-            return now.Tx is { } asked && command[6..] == ReplyId(asked) ? now with { Rx = command[6..] } : null;
+            return now.Tx is { } asked && (command[6..] == ReplyId(asked) || command[6..] == BrandSafeModuleCatalog.UnusualReply(asked))
+                ? now with { Rx = command[6..] }
+                : null;
         }
 
         return IsRead(command) ? now : null;
@@ -113,8 +116,14 @@ internal sealed class ElmEnhancedCommandGate(Func<DateTimeOffset> clock, DateTim
     private bool IsRead(string command)
     {
         State now = _state;
-        return now is { Tx: { } tx, Rx: { } rx } && command.Length % 2 == 0 && command.All(IsHex)
-            && EnhancedReadGuard.Refusal(new EnhancedTarget(tx, rx, now.Extended), Convert.FromHexString(command)) is null;
+        if (now is not { Tx: { } tx, Rx: { } rx } || command.Length % 2 != 0 || !command.All(IsHex))
+        {
+            return false;
+        }
+
+        var target = new EnhancedTarget(tx, rx, now.Extended);
+        byte[] request = Convert.FromHexString(command);
+        return EnhancedReadGuard.Refusal(target, request) is null || EnhancedReadGuard.IsStandardRead(target, request);
     }
 
     private static string ReplyId(string tx) => tx.Length == 3

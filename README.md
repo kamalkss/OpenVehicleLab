@@ -36,6 +36,7 @@ Nothing else to install. To read your own car, follow the [setup guide](docs/set
 - 64-bit Windows 10 (version 2004 or newer) or Windows 11.
 - To read a car: an ELM327-type OBD-II adapter (Bluetooth LE, Bluetooth or USB).
 - Car details are included for the Lexus IS250 (2011), Honda Civic (2008, UK) and Honda CR-V (2015).
+- Other Japanese and European cars: standard readings only.
 
 ## Safety
 

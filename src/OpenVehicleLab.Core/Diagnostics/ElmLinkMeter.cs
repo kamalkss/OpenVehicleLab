@@ -49,6 +49,7 @@ public sealed class ElmLinkMeter(TimeProvider? clock = null)
         private long? _firstCarQuestion;
         private long _lastCarAnswer;
         private bool _lost;
+        private bool _kLine;
 
         public async ValueTask WriteCommandAsync(string commandWithTerminator, CancellationToken cancellationToken)
         {
@@ -57,6 +58,11 @@ public sealed class ElmLinkMeter(TimeProvider? clock = null)
                 GiveUp();
                 _asked = commandWithTerminator.Trim();
                 _askedAt = clock.GetTimestamp();
+                if (_asked.StartsWith("ATSP", StringComparison.Ordinal))
+                {
+                    _kLine = _asked is "ATSP3" or "ATSP5";
+                }
+
                 if (!IsForAdapter(_asked))
                 {
                     _firstCarQuestion ??= _askedAt;
@@ -159,7 +165,7 @@ public sealed class ElmLinkMeter(TimeProvider? clock = null)
             }
             else
             {
-                ElmReplyKind kind = KindOfCarReply(_asked, _reply.ToString());
+                ElmReplyKind kind = KindOfCarReply(_asked, _reply.ToString(), _kLine);
                 _car.Add(kind, milliseconds);
                 if (kind == ElmReplyKind.Answered)
                 {
@@ -193,7 +199,7 @@ public sealed class ElmLinkMeter(TimeProvider? clock = null)
         private static ElmReplyKind KindOfAdapterReply(string reply) =>
             reply.Trim() is var text && (text == "?" || text.EndsWith("\r?", StringComparison.Ordinal)) ? ElmReplyKind.NotUnderstood : ElmReplyKind.Answered;
 
-        private static ElmReplyKind KindOfCarReply(string command, string reply)
+        private static ElmReplyKind KindOfCarReply(string command, string reply, bool kLine)
         {
             string request = ElmOperationPolicy.IsReplyCountForm(command) ? command[..4] : command;
             if (!ElmOperationPolicy.TryGetApprovedByCommand(request, out ElmApprovedOperation? operation))
@@ -201,7 +207,7 @@ public sealed class ElmLinkMeter(TimeProvider? clock = null)
                 return ElmReplyKind.Problem;
             }
 
-            ElmResponseParseResult parsed = ElmResponseParser.ParseDiagnosticExchange(operation!, reply);
+            ElmResponseParseResult parsed = ElmResponseParser.ParseDiagnosticExchange(operation!, reply, kLine);
             return parsed.Status switch
             {
                 ElmResponseStatus.Ok => parsed.Responders.All(static r => r.ApplicationPayload is [0x7F, ..]) ? ElmReplyKind.Refused : ElmReplyKind.Answered,
